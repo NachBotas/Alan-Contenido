@@ -1,45 +1,76 @@
 # Reel: así logro retirar operando solo una hora al día
 
-Formato: Alan graba la pantalla de TradingView (Nasdaq) y cierra en selfie, ~50 s.
-Tipo: Solución. Ángulo: poco tiempo + estrategia de 3 confirmaciones. CTA: HORA.
-Versión 3 (13/12/26), reescrita con el skill humanizer a pedido del usuario.
+Formato: Pizarra, Alan graba la pantalla de TradingView (Nasdaq) y cierra en selfie, ~50 s.
+Tipo: Solución. Ángulo: poco tiempo + C3. CTA: HORA.
+Versión 4 (13/12/26), escrita con playbooks/voz-alan-reels.md (molde F290).
 
 ```
-CARTEL EN PANTALLA: ASÍ RETIRO OPERANDO SOLO 1 HORA AL DÍA ⏱️
+TÍTULO ENCIMA DE ALAN: ASÍ RETIRO OPERANDO SOLO 1 HORA AL DÍA ⏱️
 
-[FORMATO: ALAN GRABANDO LA PANTALLA DE TRADINGVIEW CON EL CELULAR]
+[ALAN GRABANDO CON EL CELULAR LA PANTALLA DE TRADINGVIEW, NASDAQ]
 
 Así logro retirar todos los días operando solamente una hora al día.
 
-Abro el gráfico a las 9:30 de Nueva York, lo cierro a las 10:30 y sigo con mi día.
+Abro el gráfico en la apertura de Nueva York, opero una hora y lo cierro.
 
-Con eso hice retiros como este de X dólares, este de X y este otro de X.
+Y no quiero que me creas, quiero que lo compruebes.
 
-[EDITOR: MOSTRAR LOS COMPROBANTES MIENTRAS LOS NOMBRA + SFX KA-CHING]
+Porque es la misma estrategia que me permitió hacer retiros como este de X dólares, este de X y este otro de X.
 
-No uso Smart Money ni ICT. En el Nasdaq busco tres cosas, y si falta una no opero.
+[EDITOR: MOSTRAR LOS COMPROBANTES DE RETIRO EN PANTALLA, UNO POR UNO, MIENTRAS ALAN NOMBRA CADA MONTO + SFX KA-CHING]
 
-Primero espero que el precio se quede encerrado en una zona. Marco el máximo y el mínimo y me quedo quieto, aunque la mayoría ya está entrando.
+Sin Smart Money. Sin ICT. Sin estar ocho horas mirando el gráfico.
+
+Lo mejor es que solo busco 3 cosas. Mirá.
+
+Primero quiero que el precio se quede encerrado en una zona.
+
+Marco el máximo y el mínimo.
+
+Esto me da la acumulación.
 
 [ALAN MARCA EL RANGO EN TRADINGVIEW]
 
-Después espero que rompa uno de los extremos y vuelva para adentro. Esa falsa ruptura es la manipulación, y es donde a casi todos los saca por stop.
+Y ahora viene la trampa.
 
-[ALAN SEÑALA LA FALSA RUPTURA]
+Quiero que el precio rompa uno de los extremos y parezca que se va...
 
-Ahí tampoco entro. Espero que el precio salga con fuerza para el lado contrario, que es la expansión, y recién en ese momento busco la entrada: stop detrás de la falsa ruptura y take profit a cuatro veces lo que arriesgo.
+pero que falle y vuelva para adentro.
 
-[MOSTRAR LA OPERACIÓN LLEGANDO AL TP + SFX KA-CHING]
+Ahí tengo la manipulación.
 
-Si me quedo más tiempo frente al gráfico, termino tomando entradas que no cumplen las tres. Por eso opero una hora y cierro.
+Pero ojo, porque acá todavía no voy a entrar.
 
-Hay un detalle más en la primera vela de las 9:30. Si no lo filtrás, te come la cuenta.
+Me falta la confirmación que me dice hacia dónde realmente quiere ir el precio.
+
+Quiero que salga con fuerza hacia el lado contrario.
+
+Ahí tengo la expansión.
+
+Y recién ahí busco mi entrada.
+
+[MOSTRAR TRADE CORRIENDO HASTA EL TP + SFX KA-CHING]
+
+Si falta una de las tres, no opero. Cierro el gráfico y sigo con mi día.
+
+Por eso no necesito más horas. Si me quedo más tiempo, termino entrando en operaciones que no cumplen las tres.
+
+Ahora, encontrar las 3 es solamente una parte.
+
+Porque después tenés que saber qué zonas sirven y en qué momento exacto de la apertura las busco.
+
+Y explicarte todo eso acá haría eterno el video.
 
 [ALAN PASA A MODO SELFIE]
 
-Grabé una clase donde explico ese filtro y el horario exacto que uso. Comentá HORA y te la mando por privado en menos de un minuto.
+Así que grabé una clase con la estrategia completa y el horario exacto que uso.
+
+Si la querés, comentá "HORA" y te la mando directo al DM en menos de un minuto.
 ```
 
 Descripción: Comenta HORA ⤵️
 
-A confirmar con Alan: si "retirar todos los días" es literal (en el Sheet los reels dicen "todas las semanas"), el horario 9:30 a 10:30, el ratio 1:4 y el detalle de la primera vela.
+A confirmar con Alan:
+- "Retirar todos los días": en el Sheet dice "todas las semanas" (F290). Si no es diario, cambiar.
+- Que la hora que opera sea la apertura de Nueva York (F382 dice 9:30 en el Nasdaq).
+- La clase con el horario exacto tiene que existir.
