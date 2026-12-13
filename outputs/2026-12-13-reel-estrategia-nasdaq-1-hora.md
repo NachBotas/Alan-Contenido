@@ -22,28 +22,26 @@ Y me permitió hacer todos estos retiros.
 
 [EDITOR: MOSTRAR LOS COMPROBANTES DE RETIRO EN PANTALLA, UNO POR UNO, MIENTRAS ALAN NOMBRA CADA MONTO + SFX KA-CHING]
 
-Retiros como este, de más de 1.200 dólares.
+Retiros como este, de X dólares.
 
-O este otro, de 800 dólares.
+Este otro, de X dólares.
 
-Este de 400.
+Y este, de X dólares.
 
-Y este de 2.000 dólares.
-
-Lo mejor de todo es que es una estrategia simple y mecánica.
+Y lo mejor de todo es que la estrategia es simple y mecánica.
 
 [ALAN PASA A MODO SELFIE]
 
 Si querés aprender más sobre esta estrategia,
 
-comentá [PALABRA] acá abajo
+comentá TP acá abajo
 
 y te mando toda la información para que puedas formar parte de la sala en la que operamos todos los días junto a mi comunidad.
 
-[EDITOR: TEXTO EN PANTALLA "COMENTÁ [PALABRA] ⤵️"]
+[EDITOR: TEXTO EN PANTALLA "COMENTÁ TP ⤵️"]
 
 ---
 
-**CTA:** [PALABRA] — en el audio se entiende "P". Confirmar (¿P, PRO, NQ?).
-**Descripción:** Comenta [PALABRA] ⤵️
-**Montos:** los mismos que dice Alan en el reel original (1.200, 800, 400 y 2.000 USD). Tienen que coincidir con los comprobantes que se muestran.
+**CTA:** TP
+**Descripción:** Comenta TP ⤵️
+**Montos:** X — Alan completa con los comprobantes que muestre.
