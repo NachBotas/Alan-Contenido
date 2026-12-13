@@ -2,7 +2,7 @@
 
 Formato: Pizarra, Alan graba la pantalla de TradingView (Nasdaq) y cierra en selfie, ~50 s.
 Tipo: Solución. Ángulo: poco tiempo + C3. CTA: HORA.
-Versión 4 (13/12/26), escrita con playbooks/voz-alan-reels.md (molde F290).
+Versión 5 (13/12/26): versión 4 (playbooks/voz-alan-reels.md, molde F290) pasada por el humanizer.
 
 ```
 TÍTULO ENCIMA DE ALAN: ASÍ RETIRO OPERANDO SOLO 1 HORA AL DÍA ⏱️
@@ -11,7 +11,7 @@ TÍTULO ENCIMA DE ALAN: ASÍ RETIRO OPERANDO SOLO 1 HORA AL DÍA ⏱️
 
 Así logro retirar todos los días operando solamente una hora al día.
 
-Abro el gráfico en la apertura de Nueva York, opero una hora y lo cierro.
+Abro el gráfico en la apertura de Nueva York y a la hora lo cierro.
 
 Y no quiero que me creas, quiero que lo compruebes.
 
@@ -19,9 +19,7 @@ Porque es la misma estrategia que me permitió hacer retiros como este de X dól
 
 [EDITOR: MOSTRAR LOS COMPROBANTES DE RETIRO EN PANTALLA, UNO POR UNO, MIENTRAS ALAN NOMBRA CADA MONTO + SFX KA-CHING]
 
-Sin Smart Money. Sin ICT. Sin estar ocho horas mirando el gráfico.
-
-Lo mejor es que solo busco 3 cosas. Mirá.
+Y sin Smart Money ni ICT. Solo busco 3 cosas en el gráfico. Mirá.
 
 Primero quiero que el precio se quede encerrado en una zona.
 
@@ -33,17 +31,15 @@ Esto me da la acumulación.
 
 Y ahora viene la trampa.
 
-Quiero que el precio rompa uno de los extremos y parezca que se va...
+El precio rompe uno de los extremos y parece que se va...
 
-pero que falle y vuelva para adentro.
+pero falla y vuelve para adentro.
 
 Ahí tengo la manipulación.
 
 Pero ojo, porque acá todavía no voy a entrar.
 
-Me falta la confirmación que me dice hacia dónde realmente quiere ir el precio.
-
-Quiero que salga con fuerza hacia el lado contrario.
+Me falta ver hacia dónde quiere ir el precio de verdad, y eso me lo dice cuando sale con fuerza hacia el lado contrario.
 
 Ahí tengo la expansión.
 
@@ -53,7 +49,7 @@ Y recién ahí busco mi entrada.
 
 Si falta una de las tres, no opero. Cierro el gráfico y sigo con mi día.
 
-Por eso no necesito más horas. Si me quedo más tiempo, termino entrando en operaciones que no cumplen las tres.
+Si me quedo más tiempo, termino entrando en operaciones que no cumplen las tres.
 
 Ahora, encontrar las 3 es solamente una parte.
 
