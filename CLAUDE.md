@@ -93,3 +93,10 @@ nunca un número, caso ni ejemplo.
 
 - No tomar decisiones ni actuar sin pedido. Sugerir está bien.
 - Tono directo, sin relleno.
+
+## Sheet de contenido (Google Sheets, pestaña "Reels")
+
+- Planilla: https://docs.google.com/spreadsheets/d/1EnaKQNp6-TRr1M8m2YrOzOQ0o1_MXxsg8rvzUb7GtcU (pestaña Reels).
+- Nunca reemplazar contenido existente: solo completar las filas vacías de la semana indicada en la columna A (ej. "Dic Sem 3").
+- 2 contenidos por día, de lunes a domingo (columna B, valores del desplegable: Lunes, Martes, Miercoles, Jueves, Viernes, Sabado, Domingo).
+- Horas (columna C) en formato 24 h: primer contenido del día 17:00, segundo 21:00. Siempre en **negrita**.
