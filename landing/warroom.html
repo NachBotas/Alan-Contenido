@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#B8F400">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>War Room · Clase 10/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap">
+<style>
+:root{
+  --yellow:#B8F400; --blue:#151515; --blue-dark:#000000;
+  --ink:#333; --ink-strong:#111; --muted:#737373; --line:#E6E6E6;
+  --bg:#EDEDED; --card:#fff; --red:#E0352B; --red-bg:#FDECEA; --green:#00A650; --green-bg:#E6F7EE;
+  --amber:#B26B00; --amber-bg:#FFF4D6;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05);
+  font-family:"Nunito Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* Barra superior */
+.top{position:sticky;top:0;z-index:5;background:var(--yellow);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.top-in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:900;color:var(--ink-strong);letter-spacing:-.2px}
+.brand small{font-weight:700;color:#3D5200;margin-left:6px}
+.who{margin-left:auto;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.link{background:none;border:0;padding:0;color:var(--blue-dark);font-weight:700;text-decoration:underline;font-size:14px}
+
+.wrap{max-width:880px;margin:0 auto;padding:14px 16px 80px}
+
+/* Login */
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.login h1{margin:0 0 4px;font-size:20px;font-weight:900;color:var(--ink-strong)}
+.login p{margin:0 0 16px;color:var(--muted);font-size:14px}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-weight:700;font-size:13px;margin-bottom:5px}
+.input,select.input,textarea.input{width:100%;padding:10px 12px;border:1px solid #CFCFCF;border-radius:8px;background:#fff}
+.input:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+.names{display:grid;gap:8px}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:800;background:var(--blue);color:#fff}
+.btn:hover{background:var(--blue-dark)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.full{width:100%}
+.btn.ghost{background:#fff;color:var(--ink-strong);border:1px solid #CFCFCF}
+.btn.ghost:hover{background:#F5F5F5}
+.btn.warn{background:#fff;color:var(--red);border:1px solid #F1B5B0}
+.btn.warn.armed,.btn.ghost.armed{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.sm{padding:7px 11px;font-size:13.5px}
+.err{color:var(--red);font-weight:700;font-size:13.5px;min-height:18px;margin-top:8px}
+
+/* Herramientas */
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.search{flex:1;position:relative}
+.search input{padding-left:34px}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tab{border:1px solid #CFCFCF;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}
+.tab[aria-selected="true"]{background:var(--ink-strong);border-color:var(--ink-strong);color:#fff}
+.tab .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:rgba(0,0,0,.08);font-size:12px;text-align:center}
+.tab[aria-selected="true"] .n{background:rgba(255,255,255,.2)}
+.tab .n.hot{background:var(--red);color:#fff}
+.subtabs .tab{padding:5px 12px;font-size:13px}
+.meta{color:var(--muted);font-size:12.5px;margin:2px 0 10px}
+
+/* Tarjetas */
+.group{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 2px 6px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+.card-h{display:flex;gap:10px;align-items:center;padding:12px 14px;width:100%;text-align:left;background:none;border:0}
+.card-h .main{flex:1;min-width:0}
+.name{font-weight:900;color:var(--ink-strong);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--muted);font-size:13px;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;background:#F0F0F0;color:#444}
+.tag.red{background:var(--red-bg);color:var(--red)}
+.tag.green{background:var(--green-bg);color:#007A3D}
+.tag.amber{background:var(--amber-bg);color:var(--amber)}
+.tag.blue{background:#EEF7DD;color:var(--blue-dark)}
+.tag.ventas{background:var(--yellow);color:var(--ink-strong)}
+.tag.p1{background:var(--red);color:#fff}
+.tag.p2{background:#F5B700;color:var(--ink-strong)}
+.tag.p3{background:#E0E0E0;color:#444}
+.age.late{color:var(--red);font-weight:800}
+.chev{width:18px;height:18px;color:var(--muted);transition:transform .15s;flex:none}
+.card.open .chev{transform:rotate(180deg)}
+.card-b{border-top:1px solid var(--line);padding:12px 14px 14px}
+.contact{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.contact a{text-decoration:none}
+.btn.call{background:var(--ink-strong)}
+.btn.wa{background:#25D366;color:#0B3D1E}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.row label,.row .lbl{font-weight:700;font-size:14px}
+.seg{display:inline-flex;border:1px solid #CFCFCF;border-radius:8px;overflow:hidden;flex:none}
+.seg button{border:0;background:#fff;padding:7px 12px;font-weight:800;font-size:13.5px;border-left:1px solid #CFCFCF}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.seg button.no[aria-pressed="true"]{background:var(--ink-strong)}
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.stepper button{width:34px;height:34px;border-radius:8px;border:1px solid #CFCFCF;background:#fff;font-weight:900;font-size:18px;line-height:1}
+.stepper b{min-width:22px;text-align:center;font-size:17px}
+.row select,.row input[type="datetime-local"]{max-width:230px}
+.notes{margin-top:10px}
+.notes textarea{min-height:76px;resize:vertical}
+.foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.card-act{padding:0 14px 12px;display:flex;justify-content:flex-end}
+.empty{text-align:center;color:var(--muted);padding:40px 16px;background:var(--card);border-radius:var(--radius)}
+.busy{opacity:.6;pointer-events:none}
+
+/* Modal y aviso */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .box{background:#fff;border-radius:var(--radius);padding:20px;width:100%;max-width:420px}
+.modal h2{margin:0 0 14px;font-size:18px;font-weight:900}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink-strong);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;font-size:14px;z-index:30;max-width:calc(100% - 32px)}
+.toast.bad{background:var(--red)}
+
+.modo{display:inline-flex;background:#fff;border:1px solid #CFCFCF;border-radius:10px;padding:3px;margin-bottom:12px}
+.modo button{border:0;background:none;padding:7px 18px;border-radius:7px;font-weight:900;font-size:14px}
+.modo button[aria-pressed="true"]{background:var(--yellow);color:var(--ink-strong)}
+.when{font-weight:900;color:var(--ink-strong)}
+.mini{display:grid;gap:8px;margin:4px 0 6px;padding:10px;border-radius:8px;background:#F7F7F7}
+.mini .foot{margin-top:2px}
+.money{display:flex;gap:8px;align-items:center}
+.money input{max-width:140px}
+@media (max-width:560px){
+  .row{flex-wrap:wrap}
+  .row select,.row input[type="datetime-local"]{max-width:none;width:100%}
+  .kbd{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <span class="brand">War Room<small>Clase 10/12 · Trading AM</small></span>
+    <span class="who" id="who" hidden><span id="who-name"></span><button class="link" id="logout">Salir</button></span>
+  </div>
+</header>
+
+<!-- Entrada: clave del equipo y nombre -->
+<section class="login" id="login" hidden>
+  <h1>Entrar al War Room</h1>
+  <p>Clave del equipo y tu nombre. Queda guardado en este dispositivo.</p>
+  <form id="key-form">
+    <label class="field"><span>Clave del equipo</span><input class="input" id="key" type="password" autocomplete="current-password" required></label>
+    <button class="btn full" id="key-btn">Entrar</button>
+  </form>
+  <div id="pick" hidden>
+    <span class="field"><span>¿Quién sos?</span></span>
+    <div class="names" id="names"></div>
+  </div>
+  <div class="err" id="login-err"></div>
+</section>
+
+<main class="wrap" id="app" hidden>
+  <div class="modo" id="modo" role="group" aria-label="Modo"><button type="button" data-modo="sdr">SDR</button><button type="button" data-modo="closer">Closer</button></div>
+  <div class="tools">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input class="input" id="q" type="search" placeholder="Buscar nombre, mail, teléfono o notas" aria-label="Buscar"><span class="kbd">/</span></label>
+    <button class="btn" id="new-btn">+ Nuevo lead</button>
+  </div>
+  <div class="tabs" id="sdr-tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="por">Por asignar<span class="n" id="n-por">0</span></button>
+    <button class="tab" role="tab" data-tab="mios">Mis leads<span class="n" id="n-mios">0</span></button>
+  </div>
+  <div class="tabs subtabs" id="subtabs" role="tablist">
+    <button class="tab" role="tab" data-sub="prog">En progreso<span class="n" id="n-prog">0</span></button>
+    <button class="tab" role="tab" data-sub="fin">Finalizados<span class="n" id="n-fin">0</span></button>
+  </div>
+  <div class="tabs" id="closer-tabs" role="tablist">
+    <button class="tab" role="tab" data-ctab="prox">Próximas<span class="n" id="n-prox">0</span></button>
+    <button class="tab" role="tab" data-ctab="cfin">Finalizadas<span class="n" id="n-cfin">0</span></button>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div id="list"></div>
+</main>
+
+<!-- Alta manual -->
+<div class="modal" id="modal" hidden>
+  <form class="box" id="new-form">
+    <h2>Nuevo lead</h2>
+    <label class="field"><span>Nombre</span><input class="input" name="name" required></label>
+    <label class="field"><span>WhatsApp (con código de país)</span><input class="input" name="phone" required placeholder="+54 9 11 1234 5678"></label>
+    <label class="field"><span>Mail (opcional)</span><input class="input" name="email" type="email"></label>
+    <!-- Las opciones salen de api/_lib/marca.js (PREGUNTA) -->
+    <label class="field"><span id="new-resp-lbl">Respuesta</span>
+      <select class="input" name="ventas_dia" id="new-resp"><option value="">No sé</option></select></label>
+    <label class="field"><span>¿De dónde vino?</span>
+      <select class="input" name="origen"><option>Referido</option><option>DM de Instagram</option><option>WhatsApp</option><option>Evento</option><option>Otro</option></select></label>
+    <div class="foot"><button type="button" class="btn ghost" id="new-cancel">Cancelar</button><button class="btn">Crear y asignarme</button></div>
+  </form>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+  var TZ = "America/Argentina/Buenos_Aires";
+  var S = { key:"", sdr:"", equipo:{sdrs:[],closers:[]}, marca:{ opciones:[], planes:[], medios:[] }, leads:[], tab:"por", sub:"prog", modo:"sdr", ctab:"prox", form:{}, pin:{}, q:"", open:{}, ts:null }; // pin: tarjetas abiertas que no cambian de lista hasta cerrarlas
+  // Planes y medios de pago: api/_lib/marca.js (llegan con los leads). PLANES = [nombre, monto] + "Otro".
+  var PLANES = [["Otro", null]], MEDIOS = [];
+  function usarMarca(m){
+    S.marca = m || S.marca;
+    PLANES = (S.marca.planes || []).map(function(p){ return [p.nombre, p.monto]; }).concat([["Otro", null]]);
+    MEDIOS = (S.marca.medios || []).slice();
+  }
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- Guardado en el dispositivo ---------- */
+  function guardar(){ try { localStorage.setItem("warroom", JSON.stringify({ key:S.key, sdr:S.sdr, tab:S.tab, sub:S.sub, modo:S.modo, ctab:S.ctab })); } catch(e){} }
+  function recuperar(){ try { var v = JSON.parse(localStorage.getItem("warroom") || "{}"); S.key=v.key||""; S.sdr=v.sdr||""; S.tab=v.tab||"por"; S.sub=v.sub||"prog"; S.modo=v.modo||"sdr"; S.ctab=v.ctab||"prox"; } catch(e){} }
+
+  /* ---------- API ---------- */
+  function api(path, body){
+    return fetch(path, {
+      method: body ? "POST" : "GET",
+      headers: { "Content-Type":"application/json", "x-dash-key": S.key },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function(r){
+      return r.json().catch(function(){ return { ok:false, error:"Respuesta inválida" }; }).then(function(j){
+        if (r.status === 401) { salir("La clave cambió o es incorrecta."); throw new Error("401"); }
+        j.status = r.status; return j;
+      });
+    });
+  }
+  function accion(acc, id, campos){
+    return api("/api/warroom/accion", { accion:acc, sdr:S.sdr, id:id, campos:campos }).then(function(j){
+      if (j.lead) reemplazar(j.lead);
+      if (!j.ok) aviso(j.error || "No se pudo guardar", true);
+      render(); return j;
+    }).catch(function(e){ if (e.message !== "401") aviso("Sin conexión. Probá de nuevo.", true); });
+  }
+  function closerAccion(acc, id, extra){
+    return api("/api/warroom/closer", Object.assign({ accion:acc, closer:S.sdr, id:id }, extra)).then(function(j){
+      if (j.lead) reemplazar(j.lead);
+      if (!j.ok) aviso(j.error || "No se pudo guardar", true);
+      render(); return j;
+    }).catch(function(e){ if (e.message !== "401") aviso("Sin conexión. Probá de nuevo.", true); });
+  }
+  function reemplazar(lead){
+    var i = S.leads.findIndex(function(l){ return l.id === lead.id; });
+    if (i === -1) S.leads.unshift(lead); else S.leads[i] = lead;
+  }
+  function cargar(){
+    return api("/api/warroom/leads").then(function(j){
+      if (!j.ok) { aviso(j.error || "No se pudo leer", true); return; }
+      S.equipo = j.equipo; usarMarca(j.marca); S.leads = j.leads; S.ts = new Date();
+      if (S.sdr && S.equipo.sdrs.indexOf(S.sdr) === -1) S.sdr = "";
+      if (!S.sdr) return elegirNombre();
+      mostrarApp(); render();
+    }).catch(function(e){ if (e.message !== "401") aviso("Sin conexión con el servidor.", true); });
+  }
+
+  /* ---------- Fechas en hora de Argentina ---------- */
+  var fDia = new Intl.DateTimeFormat("en-CA", { timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit" });
+  var fCorta = new Intl.DateTimeFormat("es-AR", { timeZone:TZ, weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false });
+  function diaKey(d){ return fDia.format(d); }
+  function haceTxt(iso){
+    var m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+    if (m < 60) return "hace " + m + " min";
+    var h = Math.floor(m / 60); if (h < 24) return "hace " + h + " h";
+    return "hace " + Math.floor(h / 24) + " d";
+  }
+  function minutos(iso){ return (Date.now() - new Date(iso)) / 60000; }
+  function aInput(iso){ // ISO → "YYYY-MM-DDTHH:mm" en hora argentina
+    if (!iso) return "";
+    var p = {}; new Intl.DateTimeFormat("en-CA", { timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false })
+      .formatToParts(new Date(iso)).forEach(function(x){ p[x.type] = x.value; });
+    return p.year + "-" + p.month + "-" + p.day + "T" + (p.hour === "24" ? "00" : p.hour) + ":" + p.minute;
+  }
+  function deInput(v){ return v ? new Date(v + ":00-03:00").toISOString() : null; } // Argentina no tiene horario de verano
+
+  /* ---------- Reglas del flujo ---------- */
+  // Prioridad: sale de las opciones de api/_lib/marca.js (llegan con los leads, en j.marca).
+  // Busca en orden de prioridad (P1 primero) si la respuesta contiene el texto de la opción o un alias. Sin coincidencia: P3.
+  function prioridad(l){
+    var v = String(l.ventas_dia || "").toLowerCase();
+    var ops = ((S.marca && S.marca.opciones) || []).slice().sort(function(a, b){ return a.prioridad - b.prioridad; });
+    for (var i = 0; i < ops.length; i++) {
+      var textos = [ops[i].texto].concat(ops[i].alias || []);
+      for (var k = 0; k < textos.length; k++) {
+        var t = String(textos[k] || "").trim().toLowerCase();
+        if (t && v.indexOf(t) !== -1) return ops[i].prioridad;
+      }
+    }
+    return 3;
+  }
+  function porPrioridad(a, b){ return prioridad(a) - prioridad(b) || (a.created_at < b.created_at ? 1 : -1); }
+  function finalizado(l){
+    var t = l.tracking || {};
+    return !!t.no_contar || l.calificado_real === false || l.sdr_qualification === "nutricion" || (l.agendo === true && !!l.assigned_closer && !!l.call_at); // agendado completo: closer + día y hora
+  }
+  function origen(l){
+    var t = l.tracking || {};
+    if (t.origen_manual) return "Manual · " + t.origen_manual + (t.creado_por ? " (cargó " + t.creado_por + ")" : "");
+    if (t.utm_content) return "Anuncio " + t.utm_content + (t.utm_campaign ? " · " + t.utm_campaign : "");
+    if (t.utm_source) return "Fuente: " + t.utm_source;
+    if (t.referrer) { try { return "Desde " + new URL(t.referrer).hostname; } catch(e) {} }
+    return "Directo / sin pauta";
+  }
+  function digitos(s){ return String(s || "").replace(/\D/g, ""); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+
+  /* ---------- Pantallas ---------- */
+  function mostrarLogin(msg){
+    $("app").hidden = true; $("who").hidden = true; $("login").hidden = false;
+    $("key-form").hidden = false; $("pick").hidden = true; $("login-err").textContent = msg || "";
+    $("key").value = ""; $("key").focus();
+  }
+  function elegirNombre(){
+    $("app").hidden = true; $("login").hidden = false; $("key-form").hidden = true; $("pick").hidden = false; $("login-err").textContent = "";
+    $("names").innerHTML = S.equipo.sdrs.map(function(n){ return '<button class="btn ghost full" data-name="' + esc(n) + '">' + esc(n) + "</button>"; }).join("");
+  }
+  function mostrarApp(){
+    $("login").hidden = true; $("app").hidden = false; $("who").hidden = false; $("who-name").textContent = S.sdr;
+  }
+  function salir(msg){ S.key = ""; S.sdr = ""; S.leads = []; guardar(); mostrarLogin(msg); }
+
+  function render(){
+    if ($("app").hidden) return;
+    var esCloser = S.equipo.closers.indexOf(S.sdr) !== -1;
+    if (!esCloser) S.modo = "sdr";
+    $("modo").hidden = !esCloser;
+    document.querySelectorAll("[data-modo]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.modo === S.modo)); });
+    $("sdr-tabs").hidden = S.modo !== "sdr"; $("closer-tabs").hidden = S.modo !== "closer"; $("new-btn").hidden = S.modo !== "sdr";
+    if (S.modo === "closer") { $("subtabs").hidden = true; return renderCloser(); }
+    var mios = S.leads.filter(function(l){ return l.assigned_sdr === S.sdr; });
+    var por = S.leads.filter(function(l){ return !l.assigned_sdr; }).sort(porPrioridad);
+    var prog = mios.filter(function(l){ return !finalizado(l) || S.pin[l.id]; });
+    var fin = mios.filter(function(l){ return finalizado(l) && !S.pin[l.id]; });
+    $("n-por").textContent = por.length; $("n-por").classList.toggle("hot", por.length > 0);
+    $("n-mios").textContent = mios.length; $("n-prog").textContent = prog.length; $("n-fin").textContent = fin.length;
+    document.querySelectorAll("[data-tab]").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)); });
+    document.querySelectorAll("[data-sub]").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.sub === S.sub)); });
+    $("subtabs").hidden = S.tab !== "mios" || !!S.q;
+    $("meta").textContent = S.ts ? "Actualizado " + fCorta.format(S.ts).replace(",", "") + " · se actualiza solo cada 30 s" : "";
+
+    var html = "";
+    if (S.q) {
+      var q = S.q.toLowerCase(), qd = digitos(S.q);
+      var res = S.leads.filter(function(l){
+        return [l.name, l.email, l.notas].join(" ").toLowerCase().indexOf(q) !== -1 || (qd.length >= 4 && digitos(l.phone).indexOf(qd) !== -1);
+      });
+      html = res.length ? res.map(tarjeta).join("") : vacio("No hay leads que coincidan con «" + S.q + "».");
+    } else if (S.tab === "por") {
+      html = por.length ? por.map(tarjeta).join("") : vacio("No hay leads sin asignar. Cuando entre uno nuevo, aparece acá primero.");
+    } else if (S.sub === "prog") {
+      html = prog.length ? agrupar(prog) : vacio("No tenés leads en progreso. Tomá uno de «Por asignar».");
+    } else {
+      html = fin.length ? fin.map(tarjeta).join("") : vacio("Todavía no finalizaste ninguno.");
+    }
+    var activo = document.activeElement && document.activeElement.id;
+    $("list").innerHTML = html;
+    if (activo && activo.indexOf("nt-") === 0 && $(activo)) $(activo).focus();
+  }
+  /* ---------- Modo closer ---------- */
+  function cerrada(l){ return l.outcome === "cerrado" || l.outcome === "no_cerrado" || l.show_up === false; }
+  function renderCloser(){
+    var mias = S.leads.filter(function(l){ return l.assigned_closer === S.sdr && l.agendo === true; });
+    var prox = mias.filter(function(l){ return !cerrada(l) || S.pin[l.id]; }).sort(function(a, b){ return (a.call_at || "9") < (b.call_at || "9") ? -1 : 1; });
+    var fin = mias.filter(function(l){ return cerrada(l) && !S.pin[l.id]; }).sort(function(a, b){ return (a.call_at || "") < (b.call_at || "") ? 1 : -1; });
+    $("n-prox").textContent = prox.length; $("n-cfin").textContent = fin.length;
+    var pend = prox.filter(sinCargar).length; $("n-prox").classList.toggle("hot", pend > 0);
+    document.querySelectorAll("[data-ctab]").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.ctab === S.ctab)); });
+    $("closer-tabs").hidden = !!S.q;
+    $("meta").textContent = S.ts ? "Actualizado " + fCorta.format(S.ts).replace(",", "") + " · se actualiza solo cada 30 s" : "";
+    var html;
+    if (S.q) {
+      var q = S.q.toLowerCase(), qd = digitos(S.q);
+      var res = mias.filter(function(l){ return [l.name, l.email, l.notas].join(" ").toLowerCase().indexOf(q) !== -1 || (qd.length >= 4 && digitos(l.phone).indexOf(qd) !== -1); });
+      html = res.length ? res.map(tarjetaCloser).join("") : vacio("No tenés llamadas que coincidan con «" + S.q + "».");
+    } else if (S.ctab === "prox") {
+      html = prox.length ? agruparLlamadas(prox) : vacio("No tenés llamadas agendadas. Cuando un SDR te agende una, aparece acá.");
+    } else {
+      html = fin.length ? fin.map(tarjetaCloser).join("") : vacio("Todavía no cerraste ninguna llamada.");
+    }
+    var activo = document.activeElement && document.activeElement.id;
+    $("list").innerHTML = html;
+    if (activo && activo.indexOf("nt-") === 0 && $(activo)) $(activo).focus();
+  }
+  function sinCargar(l){ return l.call_at && new Date(l.call_at) < Date.now() - 15 * 60000 && l.show_up == null && !(l.tracking && l.tracking.asistencia && l.tracking.asistencia.estado === "si"); }
+  function agruparLlamadas(arr){
+    var hoy = diaKey(new Date()), man = diaKey(new Date(Date.now() + 864e5));
+    var g = { pend:[], hoy:[], man:[], luego:[], sin:[] };
+    arr.forEach(function(l){
+      if (!l.call_at) return g.sin.push(l);
+      if (sinCargar(l)) return g.pend.push(l);
+      var k = diaKey(new Date(l.call_at));
+      (k <= hoy ? g.hoy : k === man ? g.man : g.luego).push(l);
+    });
+    return [["pend","Ya pasaron: cargá cómo fue"],["hoy","Hoy"],["man","Mañana"],["luego","Más adelante"],["sin","Sin hora"]].map(function(x){
+      return g[x[0]].length ? '<div class="group">' + x[1] + "</div>" + g[x[0]].map(tarjetaCloser).join("") : "";
+    }).join("");
+  }
+  function cuandoTxt(iso){
+    var m = Math.round((new Date(iso) - Date.now()) / 60000);
+    if (m >= 0) return m < 60 ? "en " + m + " min" : m < 1440 ? "en " + Math.round(m / 60) + " h" : "en " + Math.round(m / 1440) + " d";
+    return haceTxt(iso);
+  }
+  var ASIS = { si:["Se presentó","green"], no_show:["No-show","red"], cancelo:["Canceló","red"], reagendo:["Reagendó","amber"] };
+  function tarjetaCloser(l){
+    var t = l.tracking || {}, tags = [], a = t.asistencia, der = (t.derivaciones || []).slice(-1)[0];
+    if (l.call_at) tags.push('<span class="when">' + esc(fCorta.format(new Date(l.call_at))) + '</span><span class="age' + (sinCargar(l) ? " late" : "") + '">' + cuandoTxt(l.call_at) + "</span>");
+    else tags.push('<span class="tag red">Sin hora</span>');
+    if (l.ventas_dia) tags.push('<span class="tag ventas">' + esc(l.ventas_dia) + "</span>");
+    if (a && ASIS[a.estado]) tags.push('<span class="tag ' + ASIS[a.estado][1] + '">' + ASIS[a.estado][0] + "</span>");
+    if (l.outcome === "cerrado") tags.push('<span class="tag green">Cerrado' + (l.monto ? " · USD " + Number(l.monto).toLocaleString("es-AR") : "") + "</span>");
+    if (l.outcome === "no_cerrado") tags.push('<span class="tag">No cerrado</span>');
+    if (l.outcome === "seguimiento") tags.push('<span class="tag amber">Seguimiento</span>');
+    if (S.pin[l.id] && cerrada(l)) tags.push('<span class="tag green">Lista · pasa a Finalizadas al cerrar</span>');
+    if (der && der.to === S.sdr) tags.push('<span class="tag blue">Te lo derivó ' + esc(der.from) + "</span>");
+    var abierto = !!S.open[l.id];
+    var head = '<div class="main"><div class="name">' + esc(l.name) + '</div><div class="sub">' + tags.join("") + '</div><div class="sub">SDR: ' + esc(l.assigned_sdr || "—") + " · " + esc(origen(l)) + "</div></div>";
+    return '<div class="card' + (abierto ? " open" : "") + '" data-id="' + l.id + '"><button class="card-h" data-act="toggle" aria-expanded="' + abierto + '">' + head +
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' + (abierto ? cuerpoCloser(l) : "") + "</div>";
+  }
+  function botones(attr, valor, opciones){
+    return '<span class="seg">' + opciones.map(function(o){ return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (valor === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</span>";
+  }
+  function cuerpoCloser(l){
+    var t = l.tracking || {}, ph = digitos(l.phone), a = t.asistencia || {}, form = S.form[l.id];
+    var h = '<div class="card-b"><div class="contact">';
+    if (ph) h += '<a class="btn call sm" href="tel:+' + ph + '">Llamar</a><a class="btn wa sm" href="https://wa.me/' + ph + '" target="_blank" rel="noopener">WhatsApp</a>';
+    h += '<span class="sub">' + esc(l.phone || "Sin teléfono") + (l.email && l.email.indexOf("@sin-email.local") === -1 ? " · " + esc(l.email) : "") + "</span></div>";
+    h += '<div class="row"><span class="lbl">¿Se presentó?</span>' + botones("data-asis", a.estado, [["si","Sí"],["no_show","No-show"],["cancelo","Canceló"],["reagendo","Reagendó"]]) + "</div>";
+    if (form === "cancelo" || form === "reagendo") {
+      h += '<div class="mini">' + (form === "reagendo" ? '<label class="field"><span>Nuevo día y hora (ARG)</span><input class="input" type="datetime-local" id="ra-' + l.id + '"></label>' : "") +
+        '<label class="field"><span>Motivo' + (form === "cancelo" ? "" : " (opcional)") + '</span><input class="input" id="mo-' + l.id + '" placeholder="' + (form === "cancelo" ? "Por qué canceló" : "Por qué se movió") + '"></label>' +
+        '<div class="foot"><button type="button" class="btn ghost sm" data-act="asis-cancelar">Cancelar</button><button type="button" class="btn sm" data-act="asis-guardar" data-estado="' + form + '">Guardar</button></div></div>';
+    } else if (a.motivo) {
+      h += '<div class="sub" style="margin:-4px 0 6px">Motivo: ' + esc(a.motivo) + "</div>";
+    }
+    if (l.show_up === true) {
+      h += '<div class="row"><span class="lbl">Resultado</span>' + botones("data-out", l.outcome, [["cerrado","Cerrado"],["no_cerrado","No cerrado"],["seguimiento","Seguimiento"]]) + "</div>";
+    }
+    if (l.outcome === "cerrado") {
+      h += '<div class="row"><label for="pr-' + l.id + '">Programa</label><select class="input" id="pr-' + l.id + '" data-cfield="programa"><option value="">Elegí…</option>' +
+        PLANES.map(function(p){ return '<option' + (p[0] === l.programa ? " selected" : "") + ">" + esc(p[0]) + "</option>"; }).join("") + "</select></div>";
+      h += '<div class="row"><label for="mt-' + l.id + '">Monto cobrado (USD)</label><span class="money"><input class="input" type="number" min="0" step="1" inputmode="decimal" id="mt-' + l.id + '" data-cfield="monto" value="' + (l.monto == null ? "" : esc(l.monto)) + '"></span></div>';
+      h += '<div class="row"><span class="lbl">Forma de pago</span>' + botones("data-forma", (t.venta || {}).forma_pago, [["completo","Completo"],["sena","Seña"]]) + "</div>";
+      h += '<div class="row"><label for="me-' + l.id + '">Medio de pago</label><select class="input" id="me-' + l.id + '" data-cfield="medio_pago"><option value="">Elegí…</option>' +
+        MEDIOS.map(function(m){ return "<option" + (m === l.medio_pago ? " selected" : "") + ">" + m + "</option>"; }).join("") + "</select></div>";
+      h += '<label class="field notes"><span>Comprobante (link o número de operación)</span><input class="input" id="cp-' + l.id + '" data-cfield="comprobante" value="' + esc(l.comprobante || "") + '" placeholder="https://… o N.º de operación"></label>';
+    }
+    h += '<label class="field notes"><span>Notas (las ve el SDR)</span><textarea class="input" id="nt-' + l.id + '" data-cfield="notas">' + esc(l.notas || "") + "</textarea></label>";
+    var otros = S.equipo.closers.filter(function(c){ return c !== S.sdr; });
+    if (otros.length) h += '<div class="foot"><select class="input" id="dv-' + l.id + '" style="max-width:180px">' + otros.map(function(c){ return "<option>" + esc(c) + "</option>"; }).join("") +
+      '</select><button type="button" class="btn ghost sm" data-confirm="derivar">Derivar llamada</button></div>';
+    return h + "</div>";
+  }
+
+  function vacio(t){ return '<div class="empty">' + esc(t) + "</div>"; }
+  function agrupar(arr){
+    var hoy = diaKey(new Date()), ayer = diaKey(new Date(Date.now() - 864e5));
+    var g = { hoy:[], ayer:[], antes:[] };
+    arr.forEach(function(l){ var k = diaKey(new Date(l.created_at)); (k === hoy ? g.hoy : k === ayer ? g.ayer : g.antes).push(l); });
+    return [["hoy","Hoy"],["ayer","Ayer"],["antes","Anteriores"]].map(function(x){
+      return g[x[0]].length ? '<div class="group">' + x[1] + "</div>" + g[x[0]].map(tarjeta).join("") : "";
+    }).join("");
+  }
+
+  function tarjeta(l){
+    var t = l.tracking || {}, mio = l.assigned_sdr === S.sdr, libre = !l.assigned_sdr;
+    var tags = [];
+    tags.push('<span class="tag p' + prioridad(l) + '">P' + prioridad(l) + "</span>");
+    if (l.ventas_dia) tags.push('<span class="tag ventas">' + esc(l.ventas_dia) + "</span>");
+    if (t.p3) tags.push('<span class="tag amber">P3: ' + esc(t.p3.detalle || t.p3.origen || "") + "</span>");
+    var tarde = libre ? minutos(l.created_at) > 30 : (l.contacted !== true && minutos(l.assigned_at || l.created_at) > 120);
+    tags.push('<span class="age' + (tarde ? " late" : "") + '">' + haceTxt(l.created_at) + "</span>");
+    if (!libre && l.contacted !== true) tags.push('<span class="tag red">Sin contactar</span>');
+    if (!libre && !mio) tags.push('<span class="tag">de ' + esc(l.assigned_sdr) + "</span>");
+    if (t.no_contar) tags.push('<span class="tag red">No cuenta</span>');
+    if (l.calificado_real === false) tags.push('<span class="tag">No calificado</span>');
+    if (l.sdr_qualification === "nutricion") tags.push('<span class="tag amber">Nutrición</span>');
+    if (l.agendo && l.assigned_closer) tags.push('<span class="tag green">Agendado · ' + esc(l.assigned_closer) + (l.call_at ? " · " + esc(fCorta.format(new Date(l.call_at))) : "") + "</span>");
+    if (S.pin[l.id] && finalizado(l)) tags.push('<span class="tag green">Listo · pasa a Finalizados al cerrar</span>');
+    if (l.dials) tags.push('<span class="tag blue">' + l.dials + (l.dials === 1 ? " llamada" : " llamadas") + "</span>");
+
+    var head = '<div class="main"><div class="name">' + esc(l.name) + '</div><div class="sub">' + tags.join("") + '</div><div class="sub">' + esc(origen(l)) + "</div></div>";
+    if (libre) {
+      return '<div class="card" data-id="' + l.id + '"><div class="card-h">' + head + '</div><div class="card-act"><button class="btn" data-act="claim">Asignarme</button></div></div>';
+    }
+    if (!mio) return '<div class="card"><div class="card-h">' + head + "</div></div>";
+    var abierto = !!S.open[l.id];
+    return '<div class="card' + (abierto ? " open" : "") + '" data-id="' + l.id + '">' +
+      '<button class="card-h" data-act="toggle" aria-expanded="' + abierto + '">' + head +
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+      (abierto ? cuerpo(l) : "") + "</div>";
+  }
+
+  function seg(campo, valor, opciones){
+    return '<span class="seg">' + opciones.map(function(o){
+      return '<button type="button" class="' + (o[0] === false ? "no" : "") + '" data-set="' + campo + '" data-val=\'' + JSON.stringify(o[0]) + '\' aria-pressed="' + (valor === o[0]) + '">' + o[1] + "</button>";
+    }).join("") + "</span>";
+  }
+  var SI_NO = [[true, "Sí"], [false, "No"]];
+
+  function cuerpo(l){
+    var t = l.tracking || {}, ph = digitos(l.phone);
+    var h = '<div class="card-b"><div class="contact">';
+    if (ph) h += '<a class="btn call sm" href="tel:+' + ph + '">Llamar</a><a class="btn wa sm" href="https://wa.me/' + ph + '" target="_blank" rel="noopener">WhatsApp</a>';
+    h += '<span class="sub">' + esc(l.phone || "Sin teléfono") + (l.email && l.email.indexOf("@sin-email.local") === -1 ? " · " + esc(l.email) : "") + "</span></div>";
+
+    h += '<div class="row"><span class="lbl">Llamadas</span><span class="stepper"><button type="button" data-step="-1" aria-label="Una llamada menos">−</button><b>' + (l.dials || 0) + '</b><button type="button" data-step="1" aria-label="Una llamada más">+</button></span></div>';
+    h += '<div class="row"><span class="lbl">¿Contestó?</span>' + seg("contacted", l.contacted, SI_NO) + "</div>";
+    if (l.contacted === true) {
+      h += '<div class="row"><span class="lbl">¿Conversación de +2 min?</span>' + seg("meaningful", l.meaningful, SI_NO) + "</div>";
+      h += '<div class="row"><span class="lbl">¿Es realmente calificado?</span>' + seg("calificado_real", l.calificado_real, SI_NO) + "</div>";
+    }
+    if (l.calificado_real === true) {
+      h += '<div class="row"><span class="lbl">¿Preventa o nutrición?</span>' + seg("sdr_qualification", l.sdr_qualification, [["preventa", "Preventa"], ["nutricion", "Nutrición"]]) + "</div>";
+    }
+    if (l.sdr_qualification === "preventa") {
+      h += '<div class="row"><span class="lbl">¿Agendó con un closer?</span>' + seg("agendo", l.agendo, SI_NO) + "</div>";
+    }
+    if (l.agendo === true) {
+      h += '<div class="row"><label for="c-' + l.id + '">Closer</label><select class="input" id="c-' + l.id + '" data-field="assigned_closer"><option value="">Elegí…</option>' +
+        S.equipo.closers.map(function(c){ return "<option" + (c === l.assigned_closer ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + "</select></div>";
+      h += '<div class="row"><label for="d-' + l.id + '">Día y hora de la llamada (ARG)</label><input class="input" type="datetime-local" id="d-' + l.id + '" data-field="call_at" value="' + aInput(l.call_at) + '"></div>';
+    }
+    h += '<label class="field notes"><span>Notas para el closer</span><textarea class="input" id="nt-' + l.id + '" data-field="notas" placeholder="Qué vende, cuánto factura, qué lo frena, qué le interesó…">' + esc(l.notas || "") + "</textarea></label>";
+    h += '<div class="foot"><button type="button" class="btn ghost sm" data-confirm="release">Liberar</button>' +
+      '<button type="button" class="btn warn sm" data-confirm="no_contar">' + (t.no_contar ? "Volver a contar" : "No contar (datos mal)") + "</button></div></div>";
+    return h;
+  }
+
+  /* ---------- Eventos ---------- */
+  function aviso(msg, malo){
+    var t = $("toast"); t.textContent = msg; t.className = "toast" + (malo ? " bad" : ""); t.hidden = false;
+    clearTimeout(aviso.t); aviso.t = setTimeout(function(){ t.hidden = true; }, 3500);
+  }
+  function leadDe(el){ var c = el.closest("[data-id]"); return c && S.leads.find(function(l){ return l.id === c.dataset.id; }); }
+  function ocupado(el, on){ var c = el.closest(".card"); if (c) c.classList.toggle("busy", on); }
+
+  $("key-form").addEventListener("submit", function(e){
+    e.preventDefault(); S.key = $("key").value.trim(); $("key-btn").disabled = true;
+    api("/api/warroom/leads").then(function(j){
+      $("key-btn").disabled = false;
+      if (!j.ok) { $("login-err").textContent = j.error || "No se pudo entrar"; return; }
+      S.equipo = j.equipo; usarMarca(j.marca); S.leads = j.leads; S.ts = new Date(); guardar(); elegirNombre();
+    }).catch(function(){ $("key-btn").disabled = false; });
+  });
+  $("names").addEventListener("click", function(e){
+    var b = e.target.closest("[data-name]"); if (!b) return;
+    S.sdr = b.dataset.name; guardar(); mostrarApp(); render();
+  });
+  $("logout").addEventListener("click", function(){ salir(); });
+
+  document.querySelectorAll("[data-tab]").forEach(function(b){ b.addEventListener("click", function(){ S.tab = b.dataset.tab; S.q = ""; $("q").value = ""; repin(); guardar(); render(); }); });
+  document.querySelectorAll("[data-sub]").forEach(function(b){ b.addEventListener("click", function(){ S.sub = b.dataset.sub; repin(); guardar(); render(); }); });
+  document.querySelectorAll("[data-modo]").forEach(function(b){ b.addEventListener("click", function(){ S.modo = b.dataset.modo; S.q = ""; $("q").value = ""; repin(); guardar(); render(); }); });
+  document.querySelectorAll("[data-ctab]").forEach(function(b){ b.addEventListener("click", function(){ S.ctab = b.dataset.ctab; repin(); guardar(); render(); }); });
+  $("q").addEventListener("input", function(){ S.q = this.value.trim(); render(); });
+  document.addEventListener("keydown", function(e){
+    var tipo = (e.target.tagName || "").toLowerCase();
+    if (e.key === "/" && ["input","textarea","select"].indexOf(tipo) === -1) { e.preventDefault(); $("q").focus(); }
+    if (e.key === "Escape") { if (!$("modal").hidden) $("modal").hidden = true; else if (document.activeElement === $("q")) { $("q").value = ""; S.q = ""; render(); } }
+  });
+
+  $("list").addEventListener("click", function(e){
+    var el = e.target.closest("button"); if (!el) return;
+    var l = leadDe(el); if (!l) return;
+    if (el.dataset.act === "toggle") {
+      S.open[l.id] = !S.open[l.id];
+      if (S.open[l.id] && ((S.modo === "sdr" && S.tab === "mios" && S.sub === "prog") || (S.modo === "closer" && S.ctab === "prox"))) S.pin[l.id] = true;
+      else delete S.pin[l.id];
+      render(); return;
+    }
+    if (S.modo === "closer") return clickCloser(el, l);
+    if (el.dataset.act === "claim") {
+      ocupado(el, true);
+      accion("claim", l.id).then(function(j){ if (j && j.ok) { S.open[l.id] = true; S.pin[l.id] = true; aviso("Es tuyo. Llamalo ya: el más reciente es el que más atiende."); } });
+      return;
+    }
+    if (el.dataset.step) {
+      var n = Math.max(0, (l.dials || 0) + Number(el.dataset.step));
+      ocupado(el, true); accion("update", l.id, { dials:n }); return;
+    }
+    if (el.dataset.set) {
+      var v = JSON.parse(el.dataset.val), campos = {};
+      campos[el.dataset.set] = l[el.dataset.set] === v ? null : v; // tocar de nuevo lo deja vacío
+      ocupado(el, true); accion("update", l.id, campos); return;
+    }
+    if (el.dataset.confirm) {
+      if (!el.classList.contains("armed")) { // confirmación en dos clics (nunca confirm() del navegador)
+        el.classList.add("armed"); var txt = el.textContent; el.textContent = "¿Seguro? Tocá de nuevo";
+        setTimeout(function(){ if (el.isConnected) { el.classList.remove("armed"); el.textContent = txt; } }, 4000);
+        return;
+      }
+      ocupado(el, true);
+      if (el.dataset.confirm === "release") accion("release", l.id).then(function(j){ if (j && j.ok) aviso("Liberado: volvió a «Por asignar»."); });
+      else accion("update", l.id, { no_contar: !(l.tracking || {}).no_contar });
+    }
+  });
+  // Al cambiar de pestaña: quedan fijas solo las tarjetas abiertas que todavía no terminaron
+  function repin(){
+    S.pin = {};
+    S.leads.forEach(function(l){
+      if (!S.open[l.id]) return;
+      if (S.modo === "sdr" && l.assigned_sdr === S.sdr && !finalizado(l)) S.pin[l.id] = true;
+      if (S.modo === "closer" && l.assigned_closer === S.sdr && !cerrada(l)) S.pin[l.id] = true;
+    });
+  }
+  function clickCloser(el, l){
+    var a = (l.tracking || {}).asistencia || {};
+    if (el.dataset.asis) {
+      var est = el.dataset.asis;
+      if (a.estado === est) { delete S.form[l.id]; ocupado(el, true); return closerAccion("asistencia", l.id, { estado:null }); }
+      if (est === "cancelo" || est === "reagendo") { S.form[l.id] = est; render(); var i = $((est === "reagendo" ? "ra-" : "mo-") + l.id); if (i) i.focus(); return; }
+      delete S.form[l.id]; ocupado(el, true);
+      return closerAccion("asistencia", l.id, { estado:est }).then(function(j){ if (j && j.ok && est === "si") aviso("Cargá el resultado cuando termines la llamada."); });
+    }
+    if (el.dataset.act === "asis-cancelar") { delete S.form[l.id]; render(); return; }
+    if (el.dataset.act === "asis-guardar") {
+      var ra = $("ra-" + l.id), mo = $("mo-" + l.id);
+      var extra = { estado: el.dataset.estado, motivo: mo ? mo.value : "" };
+      if (ra) extra.call_at = deInput(ra.value);
+      ocupado(el, true);
+      return closerAccion("asistencia", l.id, extra).then(function(j){ if (j && j.ok) { delete S.form[l.id]; render(); } });
+    }
+    if (el.dataset.out) { ocupado(el, true); return closerAccion("update", l.id, { campos:{ outcome: l.outcome === el.dataset.out ? null : el.dataset.out } }); }
+    if (el.dataset.forma) { ocupado(el, true); var fp = ((l.tracking || {}).venta || {}).forma_pago; return closerAccion("update", l.id, { campos:{ forma_pago: fp === el.dataset.forma ? null : el.dataset.forma } }); }
+    if (el.dataset.confirm === "derivar") {
+      if (!el.classList.contains("armed")) {
+        el.classList.add("armed"); var txt = el.textContent; el.textContent = "¿Seguro? Tocá de nuevo";
+        setTimeout(function(){ if (el.isConnected) { el.classList.remove("armed"); el.textContent = txt; } }, 4000);
+        return;
+      }
+      var a2 = $("dv-" + l.id).value; ocupado(el, true);
+      return closerAccion("derivar", l.id, { a:a2 }).then(function(j){ if (j && j.ok) aviso("Derivada a " + a2 + "."); });
+    }
+  }
+  function cambioCloser(el, l, salir){
+    var k = el.dataset.cfield, campos = {};
+    if (k === "notas" || k === "comprobante") { if (!salir || (l[k] || "") === el.value) return; }
+    else if (salir) return;
+    campos[k] = el.value === "" ? null : el.value;
+    if (k === "programa" && l.monto == null) { var p = PLANES.find(function(x){ return x[0] === el.value; }); if (p && p[1]) campos.monto = p[1]; }
+    closerAccion("update", l.id, { campos:campos }).then(function(j){
+      if (j && j.ok && j.lead && j.lead.outcome === "cerrado" && j.lead.monto > 0 && (j.lead.tracking || {}).festejado && !(l.tracking || {}).festejado) aviso("🎉 ¡Venta cargada! Se avisó al equipo.");
+      else if (j && j.ok && salir) aviso("Guardado.");
+    });
+  }
+  $("list").addEventListener("change", function(e){
+    var el = e.target;
+    if (el.dataset.cfield) { var lc = leadDe(el); if (lc) cambioCloser(el, lc, false); return; }
+    if (!el.dataset.field || el.dataset.field === "notas") return;
+    var l = leadDe(el); if (!l) return;
+    var campos = {}; campos[el.dataset.field] = el.dataset.field === "call_at" ? deInput(el.value) : (el.value || null);
+    accion("update", l.id, campos);
+  });
+  $("list").addEventListener("focusout", function(e){
+    var el = e.target;
+    if (el.dataset.cfield) { var lc = leadDe(el); if (lc) cambioCloser(el, lc, true); return; }
+    if (el.dataset.field !== "notas") return;
+    var l = leadDe(el); if (!l || (l.notas || "") === el.value) return;
+    accion("update", l.id, { notas: el.value }).then(function(j){ if (j && j.ok) aviso("Notas guardadas."); });
+  });
+
+  $("new-btn").addEventListener("click", function(){
+    $("new-resp-lbl").textContent = S.marca.etiquetaRespuesta || "Respuesta";
+    $("new-resp").innerHTML = '<option value="">No sé</option>' + (S.marca.opciones || []).map(function(o){ return "<option>" + esc(o.texto) + "</option>"; }).join("");
+    $("new-form").reset(); $("modal").hidden = false; $("new-form").elements["name"].focus();
+  });
+  $("new-cancel").addEventListener("click", function(){ $("modal").hidden = true; });
+  $("modal").addEventListener("click", function(e){ if (e.target === this) this.hidden = true; });
+  $("new-form").addEventListener("submit", function(e){
+    e.preventDefault(); var f = this, campos = {};
+    ["name","phone","email","ventas_dia","origen"].forEach(function(k){ campos[k] = f.elements[k].value.trim(); });
+    accion("crear", null, campos).then(function(j){
+      if (j && j.ok) { $("modal").hidden = true; S.tab = "mios"; S.sub = "prog"; S.open[j.lead.id] = true; S.pin[j.lead.id] = true; guardar(); render(); aviso("Lead creado y asignado a vos."); }
+    });
+  });
+
+  // Se actualiza solo, salvo que estés escribiendo
+  setInterval(function(){
+    var a = document.activeElement, tipo = a && a.tagName ? a.tagName.toLowerCase() : "";
+    if ($("app").hidden || !$("modal").hidden || (tipo === "textarea" || (tipo === "input" && a.id !== "q") || tipo === "select")) return;
+    cargar();
+  }, 30000);
+
+  recuperar();
+  if (S.key) cargar(); else mostrarLogin();
+})();
+</script>
+</body>
+</html>

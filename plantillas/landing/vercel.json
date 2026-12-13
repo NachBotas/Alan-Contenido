@@ -1,0 +1,76 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/grabacion",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/grabacion.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/grupo",
+      "destination": "{{LINK_GRUPO_WHATSAPP}}",
+      "permanent": false
+    },
+    {
+      "source": "/calendario",
+      "destination": "{{LINK_CALENDARIO}}",
+      "permanent": false
+    },
+    {
+      "source": "/video-1",
+      "destination": "{{LINK_VIDEO_1}}",
+      "permanent": false
+    },
+    {
+      "source": "/video-2",
+      "destination": "{{LINK_VIDEO_2}}",
+      "permanent": false
+    },
+    {
+      "source": "/video-3",
+      "destination": "{{LINK_VIDEO_3}}",
+      "permanent": false
+    },
+    {
+      "source": "/recurso-1",
+      "destination": "{{LINK_RECURSO_1}}",
+      "permanent": false
+    },
+    {
+      "source": "/recurso-2",
+      "destination": "{{LINK_RECURSO_2}}",
+      "permanent": false
+    },
+    {
+      "source": "/recurso-3",
+      "destination": "{{LINK_RECURSO_3}}",
+      "permanent": false
+    }
+  ],
+  "functions": {
+    "api/atribucion.js": {
+      "maxDuration": 30
+    },
+    "api/resultados.js": {
+      "maxDuration": 20
+    },
+    "api/diagnostico-ghl.js": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/gracias-{{SLUG_LANZAMIENTO}}",
+      "destination": "/gracias"
+    },
+    {
+      "source": "/clase",
+      "destination": "/api/clase"
+    }
+  ]
+}

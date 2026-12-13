@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFE600">
+<title>{{RECURSOS_TITULO_PESTANA}}</title>
+<meta name="description" content="{{RECURSOS_META_DESCRIPCION}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{
+  --yellow:#FFE600; --blue:#3483FA; --blue-dark:#2968C8;
+  --ink:#333; --ink-strong:#111; --muted:#666; --line:#E6E6E6;
+  --bg:#EDEDED; --card:#fff; --green:#00A650;
+  --radius:12px; --shadow:0 1px 2px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,-apple-system,sans-serif}
+.top{background:var(--yellow);padding-top:env(safe-area-inset-top,0px)}
+.top-in{max-width:720px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px))}
+.eyebrow{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#5c5200}
+h1{margin:6px 0 8px;font-size:clamp(26px,6vw,36px);line-height:1.15;font-weight:900;color:var(--ink-strong);text-wrap:balance}
+.lead{margin:0;color:#3d3700;font-size:17px;max-width:56ch}
+.wrap{max-width:720px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.num{width:40px;height:40px;border-radius:10px;background:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:18px;color:var(--ink-strong)}
+.card h2{margin:0 0 4px;font-size:19px;line-height:1.25;font-weight:900;color:var(--ink-strong)}
+.card p{margin:0 0 14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:8px}
+.btn:hover{background:var(--blue-dark)}
+.btn:focus-visible{outline:3px solid var(--ink-strong);outline-offset:2px}
+.tip{background:#fff;border-radius:var(--radius);padding:16px 20px;border:1px dashed #CFCFCF;color:var(--ink)}
+.tip b{color:var(--ink-strong)}
+.clase{background:var(--ink-strong);color:#fff;border-radius:var(--radius);padding:20px}
+.clase h2{margin:0 0 6px;font-size:19px;font-weight:900}
+.clase p{margin:0 0 14px;color:#ddd}
+.clase .when{font-weight:900;color:var(--yellow);font-size:18px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn.light{background:var(--yellow);color:var(--ink-strong)}
+.btn.light:hover{background:#ffef4d}
+.btn.ghost{background:transparent;border:2px solid #555;color:#fff}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+@media (max-width:480px){.card{grid-template-columns:1fr}.num{width:34px;height:34px;font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="eyebrow">{{RECURSOS_ANTETITULO}}</div>
+  <h1>{{RECURSOS_TITULAR}}</h1>
+  <p class="lead">{{RECURSOS_BAJADA}}</p>
+</div></header>
+
+<main class="wrap">
+  <article class="card">
+    <div class="num">1</div>
+    <div>
+      <h2>{{RECURSO_1_TITULO}}</h2>
+      <p>{{RECURSO_1_TEXTO}}</p>
+      <a class="btn" href="/recurso-1" target="_blank" rel="noopener">{{RECURSO_1_BOTON}}</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="num">2</div>
+    <div>
+      <h2>{{RECURSO_2_TITULO}}</h2>
+      <p>{{RECURSO_2_TEXTO}}</p>
+      <a class="btn" href="/recurso-2" target="_blank" rel="noopener">{{RECURSO_2_BOTON}}</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="num">3</div>
+    <div>
+      <h2>{{RECURSO_3_TITULO}}</h2>
+      <p>{{RECURSO_3_TEXTO}}</p>
+      <a class="btn" href="/recurso-3" target="_blank" rel="noopener">{{RECURSO_3_BOTON}}</a>
+    </div>
+  </article>
+
+  <section class="clase">
+    <h2>La clase en vivo</h2>
+    <div class="when">{{FECHA_HORA_CLASE}}</div>
+    <p>{{REGALO_EN_VIVO}}</p>
+    <div class="row">
+      <a class="btn light" href="/calendario" target="_blank" rel="noopener">Agendar la clase</a>
+      <a class="btn ghost" href="/grupo" target="_blank" rel="noopener">Entrar al grupo de WhatsApp</a>
+    </div>
+  </section>
+
+  <p class="foot">¿Todavía no te registraste a la clase? <a href="/">Registrate acá</a>.</p>
+</main>
+</body>
+</html>

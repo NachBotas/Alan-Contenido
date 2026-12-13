@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Registros vs GHL</title>
+<style>
+:root{--bg:#EDEDED;--card:#fff;--ink:#222;--muted:#666;--red:#E0352B;--green:#00A650;--amber:#B7791F;--line:#ddd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+button{padding:10px 16px;border:0;border-radius:8px;background:#3483FA;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.kpi.bad b{color:var(--red)}.kpi.ok b{color:var(--green)}.kpi.warn b{color:var(--amber)}
+h2{font-size:16px;margin:0 0 10px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+.err{color:var(--red);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Registros vs GHL</h1>
+  <p class="sub">Compara los registros guardados en la base del War Room con los contactos de GHL. Solo lee: no cambia nada.</p>
+  <div class="card">
+    <form class="row" id="f">
+      <input id="key" type="password" placeholder="Clave de Resultados" autocomplete="current-password">
+      <button id="go">Revisar</button>
+    </form>
+    <p id="msg" class="sub" style="margin:10px 0 0"></p>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var f = new Intl.DateTimeFormat("es-AR", { timeZone:"America/Argentina/Buenos_Aires", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" });
+  try { var v = JSON.parse(localStorage.getItem("resultados") || "{}"); if (v.key) $("#key").value = v.key; } catch(e){}
+  function tabla(filas, cols){
+    if (!filas.length) return '<p class="sub">Ninguno.</p>';
+    return '<div class="tbl"><table><tr>' + cols.map(function(c){ return "<th>" + c[0] + "</th>"; }).join("") + "</tr>" +
+      filas.map(function(r){ return "<tr>" + cols.map(function(c){ return "<td>" + esc(c[1](r)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></div>";
+  }
+  function conteo(obj){
+    var k = Object.keys(obj).sort();
+    return k.length ? tabla(k.map(function(x){ return [x, obj[x]]; }), [["Cuándo", function(r){ return r[0]; }], ["Cuántos", function(r){ return r[1]; }]]) : '<p class="sub">Ninguno.</p>';
+  }
+  $("#f").addEventListener("submit", function(e){
+    e.preventDefault();
+    var key = $("#key").value.trim(); if (!key) return;
+    $("#go").disabled = true; $("#msg").textContent = "Revisando… puede tardar hasta un minuto."; $("#out").innerHTML = "";
+    fetch("/api/diagnostico-ghl", { headers:{ "x-dash-key":key } }).then(function(r){ return r.json(); }).then(function(d){
+      $("#go").disabled = false;
+      if (!d.ok) { $("#msg").innerHTML = '<span class="err">' + esc(d.error || "No se pudo revisar") + "</span>"; return; }
+      $("#msg").textContent = "Listo.";
+      var c = d.cruce;
+      var cols = [["Fecha", function(r){ return f.format(new Date(r.fecha)); }], ["Nombre", function(r){ return r.nombre; }], ["Mail", function(r){ return r.email; }], ["Teléfono", function(r){ return r.telefono; }], ["Respuesta", function(r){ return r.respuesta; }], ["Calificado", function(r){ return r.calificado ? "Sí" : "No"; }]];
+      $("#out").innerHTML =
+        '<div class="kpis">' +
+          '<div class="kpi"><b>' + d.base.registros_completos + '</b><span>registros completos en la base</span></div>' +
+          '<div class="kpi ok"><b>' + c.en_ghl_con_etiqueta + '</b><span>en GHL con la etiqueta de registro</span></div>' +
+          '<div class="kpi ' + (c.en_ghl_sin_etiqueta ? "warn" : "ok") + '"><b>' + c.en_ghl_sin_etiqueta + '</b><span>en GHL sin la etiqueta</span></div>' +
+          '<div class="kpi ' + (c.no_estan_en_ghl ? "bad" : "ok") + '"><b>' + c.no_estan_en_ghl + '</b><span>no están en GHL</span></div>' +
+        "</div>" +
+        '<p class="sub" style="margin-top:10px">Incompletos en la base: ' + d.base.incompletos + " · Contactos totales en GHL: " + d.ghl.contactos_totales + " · Encontrados por teléfono (otro mail en GHL): " + c.encontrados_por_telefono + "</p>" +
+        (d.otros_ghl ? '<div class="card"><h2>Contactos de GHL que no vienen de la landing: ' + d.otros_ghl.total + '</h2>' +
+          '<p class="sub">Con teléfono: ' + d.otros_ghl.con_telefono + ' · con mail: ' + d.otros_ghl.con_mail + '</p>' +
+          '<h2>Por origen</h2>' + conteo(d.otros_ghl.por_origen) +
+          '<h2>Etiquetas más comunes</h2>' + conteo(d.otros_ghl.etiquetas_mas_comunes) +
+          '<h2>Por día de alta</h2>' + conteo(d.otros_ghl.por_dia_de_alta) + '</div>' : '') +
+        '<div class="card"><h2>No están en GHL, por día</h2>' + conteo(d.faltan_por_dia) + "</div>" +
+        '<div class="card"><h2>No están en GHL, por hora (último día con faltantes)</h2>' + conteo(d.faltan_por_hora_ultimo_dia) + "</div>" +
+        '<div class="card"><h2>En GHL sin la etiqueta, por día</h2>' + conteo(d.sin_etiqueta_por_dia) + "</div>" +
+        '<div class="card"><h2>No están en GHL (los más recientes primero)</h2>' + tabla(d.faltan, cols) + "</div>" +
+        '<div class="card"><h2>En GHL sin la etiqueta</h2>' + tabla(d.sin_etiqueta, cols.concat([["Etiquetas que tiene", function(r){ return r.etiquetas; }]])) + "</div>";
+    }).catch(function(){ $("#go").disabled = false; $("#msg").innerHTML = '<span class="err">No respondió el servidor. Probá de nuevo.</span>'; });
+  });
+})();
+</script>
+</body>
+</html>

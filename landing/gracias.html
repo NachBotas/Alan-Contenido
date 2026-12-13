@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gracias · Clase en vivo de Alan Miqueas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B8F400">
+<script>
+  /* Solo para registrados: el formulario deja una marca en este navegador al registrarse.
+     Sin marca (alguien que llegó por /clase, /gracias o un link compartido), va al formulario. */
+  (function(){
+    var ok = false;
+    try { ok = !!localStorage.getItem("reg10dic"); } catch (e) {}
+    if (!ok) ok = /(?:^|;\s*)reg10dic=1/.test(document.cookie || "");
+    if (!ok && /[?&]preview=1\b/.test(location.search)) ok = true;
+    if (!ok) location.replace("/" + location.search + "#registro");
+  })();
+</script>
+<link rel="preconnect" href="https://scripts.converteai.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap"></noscript>
+<script>
+  /* Píxel de Meta: stub acá, el script real carga diferido al final (META_PIXEL_ID en el CONFIG).
+     Lead: la optin ya lo dispara en el botón. Esta línea queda apagada; activar SOLO si el optin no lo dispara ya:
+     // fbq('track','Lead');
+     Hyros: va una sola vez, la carga el script del final (HYROS_SCRIPT_URL en el CONFIG). */
+  !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+</script>
+<style>
+/* Layout: barra fija con contador y "Agendar"; columna central con la confirmación, el video y los 3 pasos como tarjetas blancas sobre el gris con textura.
+   Colores de la marca: cambiar las variables de :root (--yellow = acento, --blue = botones). */
+:root{
+  color-scheme:light;
+  --yellow:#B8F400; --yellow-deep:#9ED000;
+  --blue:#151515; --blue-deep:#000000; --blue-soft:#EEF7DD; --blue-rgb:21,21,21;
+  --red:#E62B3D; --glow-y:rgba(184,244,0,.35);
+  --green:#00A650; --green-soft:#E6F6EE;
+  --bg:#EDEDED; --card:#FFFFFF; --line:#E2E2E2; --field:#BFBFBF;
+  --dot:rgba(0,0,0,.075); --glow:rgba(184,244,0,.30);
+  --ink:#333333; --ink-strong:#1A1A1A; --muted:#666666; --muted-2:#8C8C8C;
+  --error:#E0263A;
+  --display:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --shadow:0 1px 2px rgba(0,0,0,.12);
+  --shadow-lg:0 6px 24px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.08);
+  --top-h:64px;
+}
+
+body{margin:0;color:var(--ink);font:400 16px/1.55 var(--body);background-color:var(--bg);
+  background-image:radial-gradient(120% 560px at 50% 0,var(--glow),transparent 72%),radial-gradient(var(--dot) 1px,transparent 1.4px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0 0 0 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:100% 100%,18px 18px,180px 180px;background-repeat:no-repeat,repeat,repeat}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--yellow)}
+
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--yellow)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+::selection{background:var(--yellow);color:var(--ink-strong)}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+
+/* Barra fija */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--yellow);box-shadow:0 1px 0 rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding-block:8px}
+.wordmark{font:900 15px/1 var(--display);letter-spacing:.2em;color:var(--ink-strong);white-space:nowrap}
+.wordmark span{background:var(--ink-strong);color:var(--yellow);padding:2px 6px;border-radius:4px;margin-left:4px;letter-spacing:.08em}
+.bar-count{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums;color:var(--ink-strong);text-align:center;min-width:0}
+.bar-count small{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.bar-count b{font:900 15px/1.15 var(--display);white-space:nowrap}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;text-decoration:none;font:800 14px/1 var(--body);padding:10px 14px;border-radius:6px;white-space:nowrap;position:relative;overflow:hidden}
+.btn-sm::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:35%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6) 50%,transparent);animation:sweep 3.4s ease-in-out infinite}
+
+/* Hero */
+.hero{text-align:center;padding-block:22px 6px}
+.tag-ok{display:inline-flex;align-items:center;gap:7px;background:var(--green);color:#fff;font:800 13px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:8px 13px;border-radius:999px;box-shadow:0 0 20px rgba(0,166,80,.4);position:relative;overflow:hidden}
+.tag-ok svg{width:15px;height:15px}
+.tag-ok::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55) 50%,transparent);animation:sweep 3s ease-in-out infinite;pointer-events:none}
+h1{font:900 clamp(25px,7vw,44px)/1.15 var(--display);letter-spacing:-.015em;color:var(--ink-strong);margin:14px auto 0;max-width:680px;text-wrap:balance}
+.hl{border-radius:4px;padding:0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl-3{background:var(--red);color:#fff}
+.hl-1{background:var(--yellow);color:var(--ink-strong)}
+.lede{max-width:560px;margin:12px auto 0;color:var(--muted);font-size:clamp(15px,4vw,18px);line-height:1.5;text-wrap:balance}
+.lede b{color:var(--ink-strong)}
+.vsl{position:relative;max-width:640px;width:100%;margin:18px auto 0;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#1F1F1F}
+.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl-slot{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;color:#fff;text-align:center;padding:16px;background:radial-gradient(120% 90% at 50% 0%,#3a3a3a,#1a1a1a)}
+.vsl-slot .play{width:60px;height:60px;border-radius:50%;background:var(--yellow);display:grid;place-items:center}
+.vsl-slot .play svg{width:22px;height:22px;margin-left:4px;color:var(--ink-strong)}
+.vsl-slot b{font:800 15px/1.2 var(--display)}
+.vsl-slot small{font-size:12.5px;color:#BDBDBD}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;color:var(--ink-strong);box-shadow:var(--shadow)}
+.chip svg{width:15px;height:15px;flex:none}
+.chip .flag{width:18px;height:12px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.chip.free{color:var(--green)}
+.count{display:flex;justify-content:center;gap:10px;margin-top:18px;font-variant-numeric:tabular-nums}
+.unit{min-width:66px;background:var(--ink-strong);color:#fff;border-radius:8px;padding:10px 6px 8px;box-shadow:0 8px 20px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12);position:relative;overflow:hidden}
+.unit::before{content:"";position:absolute;inset:0 0 50%;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent)}
+.unit b{display:block;font:900 28px/1 var(--display);color:var(--yellow)}
+.unit span{display:block;margin-top:5px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#BDBDBD}
+.hero-ctas{display:grid;gap:10px;justify-items:center;margin-top:22px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:420px;background:var(--blue);color:#fff;text-decoration:none;border:0;cursor:pointer;font:800 16px/1.15 var(--body);padding:16px 20px;border-radius:6px}
+.cta:hover{background:var(--blue-deep)}
+.cta svg{width:20px;height:20px;flex:none}
+.cta.wa{background:#1FAF55;box-shadow:0 6px 18px rgba(31,175,85,.35)}
+.cta.wa:hover{background:#178F45}
+.cta-soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;background:var(--blue-soft);color:var(--blue);text-decoration:none;font:800 15px/1 var(--body);padding:15px 20px;border-radius:6px}
+.cta-soft:hover{background:#D3E3FA}
+.cta-soft svg{width:18px;height:18px}
+.cta.off{background:#BDBDBD;box-shadow:none;animation:none;cursor:not-allowed}
+.cta.off::after{display:none}
+
+/* Bloques */
+.block{margin-top:34px}
+.kicker{display:block;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h2{font:900 clamp(24px,6.4vw,34px)/1.15 var(--display);color:var(--ink-strong);text-align:center;margin:8px auto 0;max-width:620px;text-wrap:balance}
+.analogy{max-width:560px;margin:14px auto 0;padding:14px 16px;border-radius:6px;background:#F1FFD0;font:800 16.5px/1.4 var(--display);color:var(--ink-strong);text-align:center}
+.steps{display:grid;gap:14px;margin-top:22px}
+.step{background:var(--card);border-radius:8px;box-shadow:var(--shadow);padding:20px 18px;min-width:0;transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.10),0 0 0 1px rgba(var(--blue-rgb),.25)}
+.step.key{border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--yellow),var(--red),var(--yellow),#fff,var(--yellow)) border-box;animation:spin 5s linear infinite,halo 3s ease-in-out infinite}
+.step-head{display:flex;align-items:center;gap:10px}
+.step-n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--yellow);font:900 16px/1 var(--display);color:var(--ink-strong);box-shadow:0 0 16px rgba(184,244,0,.6);flex:none}
+.badge{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:4px;padding:5px 8px;box-shadow:0 0 14px rgba(230,43,61,.45);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.step h3{font:900 21px/1.2 var(--display);color:var(--ink-strong);margin:0}
+.step p{margin:10px 0 0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.step p b{color:var(--ink-strong)}
+.subject{display:block;margin-top:8px;padding:11px 13px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;background:#FAFAFA;font-weight:800;color:var(--ink-strong);word-break:break-word}
+.word{display:inline-block;background:var(--yellow);color:var(--ink-strong);font-weight:900;letter-spacing:.06em;padding:1px 8px;border-radius:4px}
+.missing{display:inline-block;border:1.5px dashed var(--red);color:var(--red);background:#FFF1F2;font-weight:800;font-size:13.5px;padding:3px 8px;border-radius:6px}
+.subject.is-missing{border-left-color:var(--red)}
+.hint{font-size:13.5px!important;color:var(--muted-2)!important}
+.step .cta,.step .cta-soft{margin-top:16px;max-width:none}
+.note{text-align:center;margin:18px auto 0;max-width:560px;font-size:14.5px;color:var(--muted)}
+.note b{color:var(--ink-strong)}
+.gift{display:flex;gap:12px;align-items:flex-start;max-width:620px;margin:18px auto 0;background:var(--green-soft);border-radius:8px;padding:14px 16px;color:#0B6B3A;font-size:15px;font-weight:600}
+.gift svg{width:22px;height:22px;flex:none;margin-top:1px}
+.vip{margin-top:16px;background:var(--card);border-radius:8px;box-shadow:var(--shadow);padding:20px 18px;text-align:center}
+.vip h3{font:900 20px/1.2 var(--display);margin:0;color:var(--ink-strong)}
+.vip p{color:var(--muted);margin:8px 0 14px}
+
+/* Cierre */
+.close{text-align:center;margin-top:34px;background:var(--card);border-radius:8px;box-shadow:var(--shadow);padding:30px 18px}
+.when{font:900 clamp(22px,6vw,32px)/1.2 var(--display);color:var(--ink-strong);margin:0;text-wrap:balance}
+.when span{background-image:linear-gradient(100deg,var(--yellow) 40%,#F1FFD0 50%,var(--yellow) 60%);background-color:var(--yellow);background-size:250% 100%;animation:shimmer 4s ease-in-out infinite;border-radius:4px;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.close p{color:var(--muted);max-width:520px;margin:12px auto 18px}
+.close .cta-soft{margin-inline:auto}
+
+footer{text-align:center;padding-block:36px 50px;color:var(--muted-2);font-size:12.5px;line-height:1.6}
+.wa-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.wa-bar .cta{max-width:520px;padding:17px 16px;font-size:clamp(14px,3.9vw,17px);letter-spacing:0;white-space:nowrap}
+body{padding-bottom:88px}
+footer .wordmark{display:block;margin-bottom:10px}
+footer .wordmark span{background:var(--yellow);color:var(--ink-strong)}
+
+@media (min-width:768px){
+  .hero{padding-top:34px}
+  .step{padding:24px 26px}
+  .hero-ctas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;margin-inline:auto}
+  .hero-ctas.one{grid-template-columns:minmax(0,420px);justify-content:center}
+}
+@media (max-width:380px){.bar-count small{display:none}.unit{min-width:58px}}
+/* ===== Efectos vivos: reflejos, brillos y luz ===== */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+@keyframes sweep{0%{transform:translateX(-160%) skewX(-20deg)}60%,100%{transform:translateX(420%) skewX(-20deg)}}
+@keyframes shimmer{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
+@keyframes ring{0%{box-shadow:0 6px 18px rgba(var(--blue-rgb),.35),0 0 0 0 rgba(var(--blue-rgb),.55)}70%,100%{box-shadow:0 6px 18px rgba(var(--blue-rgb),.35),0 0 0 14px rgba(var(--blue-rgb),0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,77,77,.75)}100%{box-shadow:0 0 0 7px rgba(255,77,77,0)}}
+@keyframes playring{0%{box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 0 0 rgba(184,244,0,.7)}100%{box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 0 20px rgba(184,244,0,0)}}
+@keyframes halo{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.6),0 10px 30px rgba(var(--blue-rgb),.16),0 0 34px var(--glow-y)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.8),0 12px 44px rgba(var(--blue-rgb),.3),0 0 70px var(--glow-y)}}
+@keyframes drift{0%{transform:translate3d(-8%,-6%,0) scale(1)}100%{transform:translate3d(8%,6%,0) scale(1.15)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes tick{0%{transform:scale(1.2);color:var(--blue)}100%{transform:scale(1)}}
+
+/* Luz de fondo que se mueve detrás del titular, con destellos */
+.hero{position:relative;isolation:isolate}
+.aura{position:absolute;inset:-30px 0 0;z-index:-1;overflow:hidden;pointer-events:none}
+.aura::before,.aura::after{content:"";position:absolute;width:75vw;max-width:560px;aspect-ratio:1;border-radius:50%;filter:blur(46px);animation:drift 11s ease-in-out infinite alternate}
+.aura::before{top:-12%;left:-8%;background:radial-gradient(circle,rgba(184,244,0,.75),transparent 66%)}
+.aura::after{top:18%;right:-12%;background:radial-gradient(circle,rgba(var(--blue-rgb),.38),transparent 66%);animation-duration:14s;animation-direction:alternate-reverse}
+.spark{position:absolute;z-index:1;width:var(--s,18px);height:var(--s,18px);color:var(--c,var(--yellow-deep));filter:drop-shadow(0 0 6px currentColor);animation:twinkle var(--d,2.6s) ease-in-out infinite;animation-delay:var(--w,0s)}
+.spark svg{width:100%;height:100%;display:block}
+
+/* Reflejo que cruza: botones, banner, encabezado del form, stat amarilla, regalo */
+.top{overflow:hidden}
+.cta,.cta-soft,.form-head,.stat:first-child,.gift{position:relative;overflow:hidden}
+.cta::after,.cta-soft::after,.form-head::after,.stat:first-child::after,.top::after,.gift::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:35%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.6) 50%,transparent);animation:sweep 3.4s ease-in-out infinite}
+.top::after{animation-duration:6s;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8) 50%,transparent)}
+.form-head::after{animation-delay:.8s}
+.stat:first-child::after{animation-duration:4.2s;animation-delay:1.4s}
+.gift::after{animation-duration:5s;animation-delay:2s}
+.cta{box-shadow:0 6px 18px rgba(var(--blue-rgb),.35);animation:ring 2.4s ease-out infinite;transition:background .15s,transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.form-card .cta{animation:nudge 2.8s ease-in-out infinite,ring 2.4s ease-out infinite}
+
+/* Resaltados con reflejo */
+.hl-1,.hl-2,.hl-3,.proof-title b,.sub .pill{background-size:250% 100%;animation:shimmer 4s ease-in-out infinite}
+.hl-1,.proof-title b{background-image:linear-gradient(100deg,var(--yellow) 40%,#F1FFD0 50%,var(--yellow) 60%)}
+.hl-1{box-shadow:inset 0 -.12em 0 var(--yellow-deep),0 0 20px rgba(184,244,0,.55)}
+.hl-2,.sub .pill{background-image:linear-gradient(100deg,var(--blue) 40%,#9CC4FF 50%,var(--blue) 60%);box-shadow:0 0 20px rgba(var(--blue-rgb),.35)}
+.hl-3{background-image:linear-gradient(100deg,var(--red) 40%,#FF95A0 50%,var(--red) 60%);box-shadow:0 0 22px rgba(230,43,61,.45)}
+.hl-2,.hl-3,.sub .pill{text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.hl-2{animation-delay:.5s}.hl-3{animation-delay:1s}.sub .pill{animation-delay:1.5s}.proof-title b{animation-delay:.3s}
+
+/* Bordes con luz que gira: video y form */
+.vsl{border:3px solid transparent;background:linear-gradient(#1F1F1F,#1F1F1F) padding-box,conic-gradient(from var(--a),var(--yellow),var(--blue),var(--yellow),#fff,var(--yellow)) border-box;animation:spin 5s linear infinite,halo 3s ease-in-out infinite}
+.vsl-slot::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 40%);pointer-events:none}
+.vsl-slot .play{animation:playring 1.8s ease-out infinite}
+.form-card{border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--yellow),var(--blue),var(--yellow),#fff,var(--yellow)) border-box;animation:spin 6s linear infinite,halo 3.4s ease-in-out infinite}
+
+/* Detalles vivos */
+.live::before{animation:pulse 1.6s infinite,ping 1.6s ease-out infinite}
+.count-nums b{display:inline-block}
+.count-nums b.tick{animation:tick .45s ease-out}
+.progress-bar i{background-image:linear-gradient(100deg,var(--green) 40%,#7BE6AE 50%,var(--green) 60%);background-size:250% 100%;animation:fill .7s ease-out,shimmer 2.2s ease-in-out infinite}
+.card,.shot,.stat{transition:transform .2s,box-shadow .2s}
+.card:hover,.shot:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.10),0 0 0 1px rgba(var(--blue-rgb),.28),0 0 26px rgba(var(--blue-rgb),.14)}
+.stat:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.stat:first-child{box-shadow:0 0 24px rgba(184,244,0,.55)}
+.tag{background-image:linear-gradient(100deg,var(--blue-soft) 40%,#FFFFFF 50%,var(--blue-soft) 60%);background-size:250% 100%;animation:shimmer 3.6s ease-in-out infinite}
+.card:nth-child(2) .tag{animation-delay:.6s}.card:nth-child(3) .tag{animation-delay:1.2s}
+
+
+/* Botón del grupo: siempre verde, con su propio anillo y reflejo (también sin link en la vista previa) */
+@keyframes ringwa{0%{box-shadow:0 6px 18px rgba(31,175,85,.4),0 0 0 0 rgba(31,175,85,.55)}70%,100%{box-shadow:0 6px 18px rgba(31,175,85,.4),0 0 0 14px rgba(31,175,85,0)}}
+.cta.wa,.cta.wa.off{background:linear-gradient(180deg,#2BD66A,#1FAF55);color:#fff;text-transform:uppercase;letter-spacing:.02em;font-weight:900;animation:ringwa 2.4s ease-out infinite}
+.cta.wa:hover{background:#178F45}
+.cta.wa.off{cursor:default}
+.cta.wa.off::after{display:block}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <header class="nav wrap">
+    <span class="wordmark">Trading<span>AM</span></span>
+    <span class="bar-count" aria-live="off"><small id="bar-label">La clase empieza en</small><b id="bar-count">--D --H --M --S</b></span>
+  </header>
+</div>
+
+<main>
+  <!-- Bloque 1: confirmación -->
+  <section class="hero wrap">
+    <div class="aura" aria-hidden="true">
+      <span class="spark" style="top:6%;left:6%;--s:20px;--c:var(--yellow-deep);--w:0s;--d:2.6s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span>
+      <span class="spark" style="top:12%;left:88%;--s:16px;--c:var(--blue);--w:1.1s;--d:3s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span>
+      <span class="spark" style="top:40%;left:2%;--s:14px;--c:var(--green);--w:1.8s;--d:2.4s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span>
+      <span class="spark" style="top:48%;left:93%;--s:22px;--c:var(--yellow-deep);--w:.6s;--d:2.8s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span>
+      <span class="spark" style="top:74%;left:10%;--s:12px;--c:var(--red);--w:2.2s;--d:3.2s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span>
+      <span class="spark" style="top:80%;left:86%;--s:14px;--c:var(--yellow-deep);--w:1.5s;--d:2.5s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span>
+    </div>
+
+    <span class="tag-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Registro confirmado</span>
+    <h1 id="headline">Listo. Tu lugar está reservado. <span class="hl hl-3">Falta un paso para asegurarlo.</span></h1>
+    <p class="lede" id="lede">El jueves 10 de diciembre a las 19 hs (ARG) te muestro en vivo, en mi gráfico, las 3 confirmaciones que miro antes de entrar. Mirá el video y hacé los pasos de abajo.</p>
+    <a class="cta" id="live-btn" href="#" target="_blank" rel="noopener" hidden>Entrar a la clase</a>
+
+    <div class="vsl" id="video">
+      <div class="vsl-slot">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <b>Espacio para el video de gracias</b>
+        <small>Video 16:9. Se carga desde VIDEO_EMBED en el CONFIG.</small>
+      </div>
+    </div>
+
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="chip-date">Jueves 10 de diciembre</span></span>
+      <span class="chip"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#f6b40e"/></svg><span id="chip-time">19:00 hs, hora argentina</span></span>
+      <span class="chip free">100% gratis y en vivo</span>
+    </div>
+
+    <div class="count" id="count" aria-label="Tiempo que falta para la clase">
+      <div class="unit"><b id="c-d">--</b><span>Días</span></div>
+      <div class="unit"><b id="c-h">--</b><span>Horas</span></div>
+      <div class="unit"><b id="c-m">--</b><span>Min</span></div>
+      <div class="unit"><b id="c-s">--</b><span>Seg</span></div>
+    </div>
+
+    <div class="hero-ctas one" id="hero-ctas">
+      <a class="cta wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Entrar al grupo de WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Bloque 3: los pasos -->
+  <section class="block wrap" id="pasos">
+    <span class="kicker">Hacé esto ahora, te toma 2 minutos</span>
+    <h2 id="steps-title">Asegurá tu lugar en 2 pasos</h2>
+    <p class="analogy">Es como una entrada: si no respetás el plan, no importa lo buena que sea. Estos pasos son tu plan para no perderte la clase.</p>
+    <div class="steps">
+      <article class="step key">
+        <div class="step-head"><span class="step-n">1</span><h3>Revisá tu mail</h3><span class="badge">Importante</span></div>
+        <p>Te acaba de llegar un mail nuestro con este asunto:<span class="subject" id="mail-subject"></span></p>
+        <p>Abrilo: ahí tenés el link al grupo de WhatsApp y para agendar la clase.</p>
+        <p class="hint">Si no aparece, buscá en promociones o spam.</p>
+      </article>
+      <article class="step" id="step-wa">
+        <div class="step-head"><span class="step-n">2</span><h3>Unite al grupo</h3></div>
+        <p>Ahí te llega el link para entrar el jueves y los avisos del día.</p>
+        <a class="cta wa js-wa" id="wa-btn" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Entrar al grupo de WhatsApp</a>
+      </article>
+    </div>
+
+    <!-- Bloque 3b: asiento VIP (solo si VIP_URL no es "#") -->
+    <article class="vip" id="vip" hidden>
+      <h3>Asiento VIP</h3>
+      <p id="vip-text"></p>
+      <a class="cta" id="vip-btn" href="#" target="_blank" rel="noopener">Ver el asiento VIP</a>
+    </article>
+  </section>
+
+  <!-- Bloque 4: cierre -->
+  <section class="wrap">
+    <div class="close">
+      <p class="when">Nos vemos el <span id="close-date">Jueves 10 de diciembre</span> a las <span id="close-time">19:00</span> hs (ARG)</p>
+      <p>Llegá con tu gráfico abierto y con lo que te tiene trabado hoy. Esa clase es para eso.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Botón de WhatsApp fijo abajo: se ve todo el tiempo -->
+<div class="wa-bar" id="wa-bar"><a class="cta wa js-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Entrar al grupo de WhatsApp</a></div>
+
+<footer class="wrap">
+  <span class="wordmark">Trading<span>AM</span></span>
+  © <span id="year">2026</span> Trading AM<br>
+  El trading implica riesgo de pérdida. Los resultados mostrados son casos individuales y no garantizan resultados futuros. Este sitio no forma parte de Meta ni de Facebook.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================== CONFIG ===========================
+     Toda fecha, hora, contador y link de la página sale de acá.
+     EVENT_DATE          Fecha y hora con offset de zona (Argentina = -03:00).
+     EVENT_DURATION_MIN  Duración para el calendario.
+     EVENT_TITLE         Título del evento en el calendario.
+     EVENT_DETAILS       Descripción del evento en el calendario.
+     EVENT_LOCATION      Ubicación del evento en el calendario.
+     CALENDAR_URL        "/calendario" = redirección de vercel.json (hoy va a AddEvent, que cuenta cuántos agendaron). "" = usa el link de Google Calendar armado con los datos de arriba.
+     WHATSAPP_URL        Link del grupo. "/grupo" = redirección de vercel.json (el link real se cambia ahí). "#" = se ocultan los botones y el paso 2 (quedan 2 pasos).
+     MAIL_SUBJECT        Asunto EXACTO del mail de confirmación.
+     VIP_URL / VIP_TEXT  Asiento VIP. "#" = la tarjeta no aparece.
+     LIVE_URL            Link de la sala. Se muestra cuando la clase ya empezó.
+     VIDEO_EMBED         URL del embed del video. "" = no se muestra (en la vista previa se ve el espacio reservado).
+     VIDEO_EMBED_HTML    Código de inserción completo (vturb). Si tiene algo, se usa este y se ignora VIDEO_EMBED.
+     META_PIXEL_ID       Dejarlo vacío: el ID se toma de Vercel (META_PIXEL_ID) vía /api/config. Si se escribe acá, pisa al de Vercel.
+     HYROS_SCRIPT_URL    Script universal de Hyros. "" = no carga.
+     PREVIEW             true = vista previa: muestra los espacios que faltan y no carga tracking. En la versión publicada va false.
+  ================================================================ */
+  var CONFIG = {
+    EVENT_DATE: "2026-12-10T19:00:00-03:00",
+    EVENT_DURATION_MIN: 90,
+    EVENT_TITLE: "Clase en vivo: Sistema C3 con Alan Miqueas",
+    EVENT_DETAILS: "Clase en vivo y gratis. Las tres confirmaciones del Sistema C3 sobre un gráfico real, el plan para encarar una prueba de fondeo y el bot de psicotrading que uso.\n\nEntrás desde este link: https://clase.alanmiqueas.com/clase (también te llega por mail). Conectate 5 minutos antes.",
+    EVENT_LOCATION: "https://clase.alanmiqueas.com/clase",
+    CALENDAR_URL: "/calendario",
+    WHATSAPP_URL: "/grupo",
+    MAIL_SUBJECT: "Tu lugar está confirmado. Te falta un solo paso 👇",
+    VIP_URL: "#",
+    VIP_TEXT: "",
+    LIVE_URL: "/clase",
+    VIDEO_EMBED: "",
+    VIDEO_EMBED_HTML: "<script type=\"text/javascript\"> var s=document.createElement(\"script\"); s.src=\"https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js\", s.async=!0,document.head.appendChild(s); <\/script> <div id=\"ifr_6b11d533ddd68e68476c0cd5_wrapper\" style=\"margin: 0 auto; width: 100%; max-width: 400px;\"> <div style=\"position: relative; padding: 177.77777777777777% 0 0 0;\" id=\"ifr_6b11d533ddd68e68476c0cd5_aspect\"> <iframe frameborder=\"0\" allowfullscreen src=\"about:blank\" id=\"ifr_6b11d533ddd68e68476c0cd5\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%;\" referrerpolicy=\"origin\" onload=\" this.onload=null, this.src='https://scripts.converteai.net/a6675774-57d6-488e-b595-aceba772485f/players/6b11d533ddd68e68476c0cd5/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)\"><\/iframe> <\/div> <\/div>",
+    META_PIXEL_ID: "",
+    HYROS_SCRIPT_URL: "",
+    PREVIEW: false
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var TZ = "America/Argentina/Buenos_Aires";
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  var start = new Date(CONFIG.EVENT_DATE);
+
+  /* Fecha y hora escritas desde EVENT_DATE */
+  function fillDates(){
+    try {
+      var day = new Intl.DateTimeFormat("es-AR", { timeZone: TZ, weekday: "long", day: "numeric", month: "long" }).format(start).replace(",", "");
+      var time = new Intl.DateTimeFormat("es-AR", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false }).format(start);
+      $("chip-date").textContent = cap(day);
+      $("chip-time").textContent = time + " hs, hora argentina";
+      $("close-date").textContent = day;
+      $("close-time").textContent = time;
+      $("year").textContent = start.getFullYear();
+    } catch(e) {}
+  }
+
+  /* Link de calendario: AddEvent si está cargado; si no, Google Calendar armado desde el CONFIG */
+  function calUrl(){
+    if (CONFIG.CALENDAR_URL) return CONFIG.CALENDAR_URL;
+    function utc(d){ return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+    var end = new Date(start.getTime() + CONFIG.EVENT_DURATION_MIN * 60000);
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(CONFIG.EVENT_TITLE) +
+      "&dates=" + utc(start) + "/" + utc(end) +
+      "&details=" + encodeURIComponent(CONFIG.EVENT_DETAILS) +
+      "&location=" + encodeURIComponent(CONFIG.EVENT_LOCATION);
+  }
+
+  function fillLinks(){
+    var cal = calUrl();
+    document.querySelectorAll(".js-cal").forEach(function(a){ a.href = cal; });
+
+    var hasWa = CONFIG.WHATSAPP_URL && CONFIG.WHATSAPP_URL !== "#";
+    document.querySelectorAll(".js-wa").forEach(function(a){
+      if (hasWa) { a.href = CONFIG.WHATSAPP_URL; return; }
+      if (CONFIG.PREVIEW) { a.classList.add("off"); a.removeAttribute("href"); a.lastChild.textContent = "Falta el link del grupo"; return; }
+      a.hidden = true;
+    });
+    if (!hasWa && !CONFIG.PREVIEW) {
+      $("step-wa").hidden = true;
+      $("steps-title").textContent = "Asegurá tu lugar";
+      $("wa-bar").hidden = true;
+    }
+
+    /* Asunto del mail: si falta el dato, se ve marcado */
+    var subj = $("mail-subject");
+    if (CONFIG.MAIL_SUBJECT) subj.textContent = CONFIG.MAIL_SUBJECT;
+    else { subj.classList.add("is-missing"); subj.innerHTML = '<span class="missing">Falta: asunto exacto del mail</span>'; }
+
+    if (CONFIG.VIP_URL && CONFIG.VIP_URL !== "#") {
+      $("vip").hidden = false; $("vip-btn").href = CONFIG.VIP_URL; $("vip-text").textContent = CONFIG.VIP_TEXT;
+    }
+  }
+
+  /* Inserta un código de inserción (vturb u otro con script) y ejecuta sus scripts */
+  function mountEmbedHtml(box, html){
+    box.innerHTML = html;
+    box.style.aspectRatio = "auto";
+    box.style.overflow = "visible";
+    var w = box.querySelector("[id$='_wrapper']");
+    if (w && w.style.maxWidth) box.style.maxWidth = w.style.maxWidth;
+    Array.prototype.forEach.call(box.querySelectorAll("script"), function(old){
+      var s = document.createElement("script");
+      Array.prototype.forEach.call(old.attributes, function(a){ s.setAttribute(a.name, a.value); });
+      s.text = old.text;
+      old.parentNode.replaceChild(s, old);
+    });
+  }
+
+  function fillVideo(){
+    var box = $("video");
+    if (CONFIG.VIDEO_EMBED_HTML) { mountEmbedHtml(box, CONFIG.VIDEO_EMBED_HTML); return; }
+    if (!CONFIG.VIDEO_EMBED) { if (!CONFIG.PREVIEW) box.hidden = true; return; }
+    var f = document.createElement("iframe");
+    f.src = CONFIG.VIDEO_EMBED;
+    var pv = /[?&]v=([\w-]+)/.exec(f.src); if (pv) f.id = "panda-" + pv[1];
+    f.setAttribute("fetchpriority", "high");
+    f.title = "Video: qué hacer antes de la clase";
+    f.allow = "accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture";
+    f.allowFullscreen = true;
+    box.innerHTML = ""; box.appendChild(f);
+  }
+
+  /* Contador (barra y hero). Cuando la clase empieza, cambia el titular y aparece el link del vivo. */
+  function startCountdown(){
+    var ids = ["c-d","c-h","c-m","c-s"].map($);
+    var timer;
+    function live(){
+      clearInterval(timer);
+      $("count").hidden = true;
+      $("bar-label").textContent = "La clase";
+      $("bar-count").textContent = "ya empezó";
+      $("headline").textContent = "La clase ya empezó. Entrá por acá";
+      if (CONFIG.LIVE_URL && CONFIG.LIVE_URL !== "#") { $("live-btn").href = CONFIG.LIVE_URL; $("live-btn").hidden = false; }
+    }
+    function tick(){
+      var diff = start.getTime() - Date.now();
+      if (diff <= 0) { live(); return; }
+      var d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24,
+          m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
+      [d,h,m,s].forEach(function(v,i){ ids[i].textContent = pad(v); });
+      ids[3].classList.remove("tick"); void ids[3].offsetWidth; ids[3].classList.add("tick");
+      $("bar-count").textContent = pad(d) + "D " + pad(h) + "H " + pad(m) + "M " + pad(s) + "S";
+    }
+    tick(); timer = setInterval(tick, 1000);
+  }
+
+  /* Marca que esta persona ya se registró (la optin puede mostrar "Ya reservaste tu lugar").
+     Snippet para la optin, antes de </body>:
+     <script>
+       try { if (localStorage.getItem("registrado") === "1") {
+         var b = document.createElement("a"); b.href = "/gracias"; b.textContent = "Ya reservaste tu lugar. Ver los pasos";
+         b.style.cssText = "display:block;text-align:center;padding:10px;background:#151515;color:#fff;font-weight:800;text-decoration:none";
+         document.body.insertBefore(b, document.body.firstChild); } } catch(e) {}
+     <\/script>  */
+  function markRegistered(){ try { localStorage.setItem("registrado", "1"); } catch(e) {} }
+
+  /* ID del píxel: el del CONFIG si está escrito; si no, el de Vercel (META_PIXEL_ID) vía /api/config */
+  function withPixelId(cb){
+    if (CONFIG.META_PIXEL_ID) return cb(CONFIG.META_PIXEL_ID);
+    fetch("/api/config")
+      .then(function(r){ return r.ok ? r.json() : {}; })
+      .then(function(c){ cb((c && c.metaPixelId) || ""); }, function(){ cb(""); });
+  }
+
+  /* Tracking diferido: 300 ms después del load, con red de seguridad a 3500 ms */
+  function loadTracking(){
+    if (loadTracking.done) return; loadTracking.done = true;
+    if (CONFIG.PREVIEW) return;
+    withPixelId(function(id){
+      if (!id) return;
+      var s = document.createElement("script");
+      s.async = true; s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(s);
+      fbq("init", id);
+      fbq("track", "PageView");
+    });
+    if (CONFIG.HYROS_SCRIPT_URL) {
+      var h = document.createElement("script");
+      h.async = true; h.src = CONFIG.HYROS_SCRIPT_URL;
+      document.head.appendChild(h);
+    }
+  }
+
+  function init(){
+    fillDates(); fillLinks(); fillVideo(); startCountdown(); markRegistered();
+    window.addEventListener("load", function(){ setTimeout(loadTracking, 300); });
+    setTimeout(loadTracking, 3500);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+</body>
+</html>

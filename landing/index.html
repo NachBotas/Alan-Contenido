@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clase en vivo de Alan Miqueas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Clase en vivo y gratis con Alan Miqueas: el Sistema C3 para operar 1 a 2 horas por día, sin indicadores. Jueves 10 de diciembre, 19 hs (ARG).">
+<meta name="theme-color" content="#B8F400">
+<link rel="preconnect" href="https://scripts.converteai.net">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap"></noscript>
+<script>
+  /* Stub del píxel de Meta: el script real carga diferido al final */
+  !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
+</script>
+<style>
+/* Layout: banner fijo arriba, columna central angosta (titular, VSL, form) y bloques blancos sobre gris.
+   Una sola apariencia clara a propósito: la marca se ve igual en cualquier dispositivo.
+   Colores de la marca: cambiar las variables de :root (--yellow = color de acento, --blue = color de los botones). */
+:root{
+  color-scheme:light;
+  --yellow:#B8F400; --yellow-deep:#9ED000;
+  --blue:#151515; --blue-deep:#000000; --blue-soft:#EEF7DD; --blue-rgb:21,21,21;
+  --red:#E62B3D; --glow-y:rgba(184,244,0,.35);
+  --green:#00A650; --green-soft:#E6F6EE;
+  --bg:#EDEDED; --card:#FFFFFF; --line:#E2E2E2; --field:#BFBFBF;
+  --dot:rgba(0,0,0,.075); --glow:rgba(184,244,0,.30);
+  --ink:#333333; --ink-strong:#1A1A1A; --muted:#666666; --muted-2:#8C8C8C;
+  --error:#E0263A;
+  --display:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --shadow:0 1px 2px rgba(0,0,0,.12);
+  --shadow-lg:0 6px 24px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.08);
+  --top-h:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;color:var(--ink);font:400 16px/1.55 var(--body);background-color:var(--bg);
+  background-image:radial-gradient(120% 560px at 50% 0,var(--glow),transparent 72%),radial-gradient(var(--dot) 1px,transparent 1.4px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0 0 0 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:100% 100%,18px 18px,180px 180px;background-repeat:no-repeat,repeat,repeat}
+/* Contenedor de toda la página: ocupa el ancho completo de la pantalla aunque un constructor (GHL) la meta en una columna angosta */
+body{overflow-x:clip}
+.lp-page{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);overflow-x:clip;color:var(--ink);font:400 16px/1.55 var(--body);text-align:left;
+  background-color:var(--bg);
+  background-image:radial-gradient(120% 560px at 50% 0,var(--glow),transparent 72%),radial-gradient(var(--dot) 1px,transparent 1.4px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0 0 0 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:100% 100%,18px 18px,180px 180px;background-repeat:no-repeat,repeat,repeat}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--yellow)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+::selection{background:var(--yellow);color:var(--ink-strong)}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* Banner fijo: fecha y hora por país */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--yellow);box-shadow:0 1px 0 rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06)}
+.banner{min-height:var(--top-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-block:8px;text-align:center;color:var(--ink-strong)}
+.b-date{display:inline-flex;align-items:center;gap:7px;font:900 15px/1 var(--display)}
+.b-date .ic{width:16px;height:16px;flex:none}
+.live{display:inline-flex;align-items:center;gap:5px;margin-left:4px;padding:4px 8px;border-radius:999px;background:var(--ink-strong);color:#fff;font:800 10.5px/1 var(--body);letter-spacing:.1em;text-transform:uppercase}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#FF4D4D;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.b-times{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-size:clamp(11px,3.2vw,14px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.tz{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.tz .h{margin-left:3px}
+.flag{width:16px;height:11px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+
+/* Hero */
+.hero{text-align:center;padding-block:18px 0}
+h1{font:900 clamp(25px,6.6vw,44px)/1.15 var(--display);letter-spacing:-.015em;color:var(--ink-strong);margin:0 auto;max-width:900px;text-wrap:balance}
+.hl{border-radius:4px;padding:0 .16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl-1{background:var(--yellow);color:var(--ink-strong);box-shadow:inset 0 -.12em 0 var(--yellow-deep)}
+.hl-2{background:var(--blue);color:#fff}
+.hl-3{background:var(--red);color:#fff}
+.sub{max-width:620px;margin:12px auto 0;color:var(--muted);font-size:clamp(14px,3.8vw,19px);line-height:1.5;text-wrap:balance}
+.sub b{color:var(--ink-strong)}
+.sub .todo{font-weight:900;color:var(--ink-strong)}
+.sub .pill{display:inline-block;background:var(--blue);color:#fff;font-weight:800;border-radius:6px;padding:0 .3em;line-height:1.45;white-space:nowrap}
+
+/* VSL: entre el subtítulo y el form */
+.vsl{position:relative;max-width:640px;width:100%;margin:16px auto 0;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#1F1F1F;box-shadow:var(--shadow-lg)}
+.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl-slot{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;color:#fff;text-align:center;padding:16px;
+  background:radial-gradient(120% 90% at 50% 0%,#3a3a3a,#1a1a1a)}
+.vsl-slot .play{width:64px;height:64px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.vsl-slot .play svg{width:24px;height:24px;margin-left:4px;color:var(--ink-strong)}
+.vsl-slot b{font:800 15px/1.2 var(--display)}
+.vsl-slot small{font-size:12.5px;color:#BDBDBD}
+
+/* Formulario */
+.form-zone{padding-block:20px 26px;text-align:left}
+.hero-main{display:block}
+.form-card{max-width:460px;margin:0 auto;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:var(--shadow-lg);scroll-margin-top:calc(var(--top-h) + 20px)}
+.form-head{margin:0;padding:14px 16px;background:var(--yellow);color:var(--ink-strong);text-align:center;font:900 clamp(17px,5vw,21px)/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.form-body{padding:16px 16px 18px}
+.field{display:grid;gap:5px;margin-top:12px}
+.step > .field:first-child{margin-top:0}
+.field label{font-size:13px;font-weight:700;color:var(--ink)}
+.field input{width:100%;font:500 16px var(--body);color:var(--ink-strong);background:#fff;border:1px solid var(--field);border-radius:6px;padding:12px 14px;appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:#A6A6A6}
+.field input:focus,.field input:focus-visible{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(var(--blue-rgb),.2)}
+.phone{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:8px}
+.cc{position:relative}
+.cc select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;z-index:1;font-size:16px}
+.cc-show{display:flex;align-items:center;gap:7px;height:100%;min-height:48px;font:700 16px var(--body);color:var(--ink-strong);background:#fff;border:1px solid var(--field);border-radius:6px;padding:0 28px 0 12px;white-space:nowrap;position:relative}
+.cc-show::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cc select:focus-visible + .cc-show,.cc select:focus + .cc-show{border-color:var(--blue);box-shadow:0 0 0 3px rgba(var(--blue-rgb),.2)}
+.cc-flag{font-size:19px;line-height:1;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;background:var(--blue);color:#fff;text-decoration:none;border:0;cursor:pointer;
+  font:800 16px/1.1 var(--body);padding:16px 22px;border-radius:6px;transition:background .15s}
+.cta:hover{background:var(--blue-deep)}
+.form-card .cta{max-width:none;margin-top:16px;padding:17px 18px;font-size:17px;animation:nudge 2.8s ease-in-out infinite}
+@keyframes nudge{0%,88%,100%{transform:scale(1)}94%{transform:scale(1.025)}}
+.cta[disabled]{opacity:.75;cursor:wait;animation:none}
+.cta-soft{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:440px;background:linear-gradient(180deg,#D4FF3D 0%,var(--yellow) 48%,var(--yellow-deep) 100%);color:#151515;text-decoration:none;font:900 16.5px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:21px 26px;border-radius:10px;border:1px solid var(--yellow-deep);
+  box-shadow:0 0 0 5px rgba(184,244,0,.18),0 12px 30px rgba(158,208,0,.55),0 0 44px rgba(184,244,0,.45),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .15s,box-shadow .15s,filter .15s;animation:glowpulse 2.6s ease-in-out infinite}
+.cta-soft:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 0 0 6px rgba(184,244,0,.24),0 16px 36px rgba(158,208,0,.6),0 0 56px rgba(184,244,0,.55),inset 0 1px 0 rgba(255,255,255,.65)}
+@keyframes glowpulse{50%{box-shadow:0 0 0 8px rgba(184,244,0,.10),0 12px 30px rgba(158,208,0,.55),0 0 64px rgba(184,244,0,.6),inset 0 1px 0 rgba(255,255,255,.65)}}
+@media (prefers-reduced-motion:reduce){.cta-soft{animation:none}}
+.note-form{font-size:13px;text-align:center;color:var(--muted);margin:14px 0 0}
+.legal{font-size:11.5px;text-align:center;color:var(--muted-2);margin:6px 0 0;line-height:1.45}
+.error{display:none;font-size:13.5px;font-weight:700;color:var(--error);text-align:center;margin:10px 0 0}
+.error.on{display:block}
+.field.bad input,.field.bad .cc-show{border-color:var(--error)}
+.free{display:flex;justify-content:center;gap:6px;align-items:center;margin-top:12px;color:var(--green);font-weight:800;font-size:14px}
+.free svg{width:16px;height:16px}
+
+/* Countdown dentro del form */
+.count{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
+.count-label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.count-nums{display:flex;justify-content:center;align-items:baseline;gap:14px;margin-top:6px;font-variant-numeric:tabular-nums}
+.count-nums b{font:900 32px/1 var(--display);color:var(--ink-strong)}
+.count-nums small{font:900 13px/1 var(--display);color:var(--blue);margin-left:2px}
+
+/* Paso 2 del form */
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.progress-top b{font:900 15px/1 var(--display);color:var(--green)}
+.progress-bar{height:8px;margin-top:7px;background:#ECECEC;border-radius:999px;overflow:hidden}
+.progress-bar i{display:block;height:100%;width:90%;border-radius:inherit;background:var(--green);animation:fill .7s ease-out}
+@keyframes fill{from{width:70%}}
+.opts{border:0;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.opts legend{padding:0;margin-bottom:10px;font:500 16.5px/1.45 var(--body);color:var(--ink-strong)}
+.opts legend b{font-weight:800}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--field);border-radius:6px;padding:14px;font-weight:700;font-size:16px;transition:border-color .15s,background .15s}
+.opt span::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:2px solid #BDBDBD;background:#fff;transition:all .15s}
+.opt:hover span{border-color:var(--blue)}
+.opt input:checked + span{border-color:var(--blue);background:var(--blue-soft)}
+.opt input:checked + span::before{border-color:var(--blue);background:radial-gradient(var(--blue) 45%,#fff 50%)}
+.opt input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.opts.bad .opt span{border-color:var(--error)}
+#step2{margin-top:16px}
+.done{text-align:center;padding:10px 4px}
+.done b{display:block;font:900 20px/1.25 var(--display);color:var(--ink-strong)}
+.done p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+
+/* Bloques */
+.block{background:var(--card);border-radius:8px;box-shadow:var(--shadow);padding:32px 18px 30px;margin-top:20px}
+.eyebrow{display:block;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.block h2{font:900 clamp(24px,6vw,36px)/1.15 var(--display);color:var(--ink-strong);text-align:center;margin:8px auto 0;max-width:720px;text-wrap:balance}
+.block-cta{display:flex;justify-content:center;margin-top:26px}
+
+/* Pruebas pegadas al form */
+.proof{padding-block:4px 6px}
+.proof-title{text-align:center;font:900 clamp(19px,5.4vw,26px)/1.25 var(--display);color:var(--ink-strong);margin:0 auto;max-width:640px;text-wrap:balance}
+.proof-title b{background:var(--yellow);border-radius:4px;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.proof-title.small{font:800 clamp(15px,4vw,18px)/1.3 var(--display)}
+.marquee{margin-top:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:18px;width:max-content;padding:8px 0 12px;animation:marquee 90s linear infinite;will-change:transform;backface-visibility:hidden;pointer-events:none}
+/* Sin pausa al tocar ni al pasar el mouse: en el celu el toque dejaba el carrusel trabado. */
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - 9px),0,0)}}
+.pay{margin:0;flex:none;height:120px;border-radius:8px;overflow:hidden;background:#0B0B0B;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.pay img{height:100%;width:auto;display:block}
+@media (min-width:768px){.pay{height:140px}}
+@media (prefers-reduced-motion:reduce){
+  .marquee{-webkit-mask-image:none;mask-image:none;overflow-x:auto;scrollbar-width:none;padding-inline:16px}
+  .marquee::-webkit-scrollbar{display:none}
+  .marquee-track{animation:none}
+  .marquee-track>[aria-hidden="true"]{display:none}
+}
+.ph{position:relative;background:#F5F5F5;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.fit img{object-fit:contain}
+.portrait .ph img{object-position:50% 20%}
+.ph.missing img{display:none}
+.ph.missing::after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:var(--muted-2);font-size:13px;font-weight:700;line-height:1.35;
+  background:repeating-linear-gradient(135deg,#F7F7F7 0 12px,#EFEFEF 12px 24px)}
+
+
+/* Todo lo que incluye */
+.incluye h2{font-size:clamp(24px,6.4vw,38px);line-height:1.2}
+.hl-inc{border-radius:6px;padding:.02em .2em .06em;display:inline-block;margin-top:.12em}
+.nowrap{white-space:nowrap}
+.arrow{display:inline-block;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.inc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin-top:26px}
+.inc{min-width:0}
+.inc-img{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#FBFBF8;border:1px solid #ECECE6;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 26px rgba(0,0,0,.08);transition:transform .25s,box-shadow .25s}
+.inc-img img{width:100%;height:100%;object-fit:cover;display:block}
+.inc:hover .inc-img{transform:translateY(-4px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 34px rgba(0,0,0,.12),0 0 0 2px var(--yellow)}
+.inc-n{display:inline-block;margin-top:10px;font:900 12.5px/1 var(--display);color:var(--ink-strong);background:var(--yellow);border-radius:4px;padding:3px 6px}
+.inc h3{font:800 15px/1.3 var(--display);color:var(--ink-strong);margin:6px 0 0}
+@media (min-width:768px){.inc-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 18px}.inc h3{font-size:15.5px}}
+@media (prefers-reduced-motion:reduce){.arrow{animation:none}}
+
+/* Testimonios de alumnos */
+.alumnos h2{font-size:clamp(22px,6vw,34px);line-height:1.25;max-width:760px;margin:0 auto}
+.testi-grid{columns:2;column-gap:10px;margin-top:24px}
+.testi{display:block;width:100%;break-inside:avoid;margin:0 0 10px;padding:0;border:0;border-radius:10px;overflow:hidden;background:#0B0B0B;cursor:zoom-in;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 22px rgba(0,0,0,.10);transition:transform .2s,box-shadow .2s}
+.testi img{width:100%;height:auto;display:block}
+.testi:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.14),0 0 0 2px var(--yellow)}
+.testi:focus-visible{outline:3px solid var(--yellow-deep);outline-offset:2px}
+.testi-hint{text-align:center;color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:min(100%,720px);max-height:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#151515;font:900 22px/1 var(--display);cursor:pointer}
+@media (min-width:768px){.testi-grid{columns:3;column-gap:16px}.testi{margin-bottom:16px}.testi-hint{display:none}}
+
+/* Anfitrión */
+.host{display:grid;gap:26px;margin-top:24px;align-items:start}
+.portrait{margin:0 auto;width:100%;max-width:300px}
+.portrait .ph{aspect-ratio:4/5;border-radius:8px}
+.portrait figcaption{margin-top:10px;text-align:center;font-size:14px;font-weight:700;color:var(--muted)}
+.bio{min-width:0}
+.bio h3{font:900 26px/1.2 var(--display);color:var(--ink-strong);margin:0 0 12px}
+.bio p{margin:0 0 12px;color:var(--muted);font-size:16px;line-height:1.65}
+.bio p b{color:var(--ink-strong)}
+.quote{margin:18px 0;padding:14px 16px;border-radius:6px;background:#F1FFD0;font:800 19px/1.35 var(--display);color:var(--ink-strong)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:14px 10px 12px;text-align:center;min-width:0}
+.stat b{display:block;font:900 clamp(20px,5.6vw,26px)/1.1 var(--display);color:var(--ink-strong);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat small{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.3}
+.stat:first-child{background:var(--yellow);border-color:var(--yellow)}
+.stat:first-child small{color:var(--ink)}
+
+/* Preguntas frecuentes */
+.faq{display:grid;max-width:720px;margin:22px auto 0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 2px;font:800 16.5px/1.3 var(--display);color:var(--ink-strong)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--blue);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq p{margin:0 0 10px;padding-inline:2px;color:var(--muted);font-size:15.5px;line-height:1.6}
+.faq .go{display:inline-block;margin:0 2px 16px;color:var(--blue);font-weight:800;text-decoration:none}
+
+/* Final */
+.final{text-align:center}
+.final p{color:var(--muted);max-width:560px;margin:14px auto 0}
+.final p b{color:var(--ink-strong)}
+.final .cta{margin-top:22px}
+.final small{display:block;color:var(--muted-2);font-size:13px;margin-top:12px}
+
+footer{text-align:center;padding-block:40px 110px;color:var(--muted-2);font-size:12.5px;line-height:1.6}
+.wordmark{display:block;font:900 17px/1 var(--display);letter-spacing:.2em;color:var(--ink-strong);margin-bottom:10px}
+.wordmark span{background:var(--yellow);padding:2px 6px;border-radius:4px;margin-left:4px;letter-spacing:.08em}
+
+/* CTA sticky en mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(to top,rgba(237,237,237,.97) 70%,rgba(237,237,237,0));transition:transform .25s}
+.sticky .cta{max-width:none;padding:15px}
+.sticky.off{transform:translateY(110%)}
+/* Botón debajo de la VSL: en celular el form queda abajo de la primera pantalla */
+
+/* ===== Efectos vivos: reflejos, brillos y luz ===== */
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+@keyframes sweep{0%{transform:translateX(-160%) skewX(-20deg)}60%,100%{transform:translateX(420%) skewX(-20deg)}}
+@keyframes shimmer{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
+@keyframes ring{0%{box-shadow:0 6px 18px rgba(var(--blue-rgb),.35),0 0 0 0 rgba(var(--blue-rgb),.55)}70%,100%{box-shadow:0 6px 18px rgba(var(--blue-rgb),.35),0 0 0 14px rgba(var(--blue-rgb),0)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,77,77,.75)}100%{box-shadow:0 0 0 7px rgba(255,77,77,0)}}
+@keyframes playring{0%{box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 0 0 rgba(184,244,0,.7)}100%{box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 0 20px rgba(184,244,0,0)}}
+@keyframes halo{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.6),0 10px 30px rgba(var(--blue-rgb),.16),0 0 34px var(--glow-y)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.8),0 12px 44px rgba(var(--blue-rgb),.3),0 0 70px var(--glow-y)}}
+@keyframes drift{0%{transform:translate3d(-8%,-6%,0) scale(1)}100%{transform:translate3d(8%,6%,0) scale(1.15)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@keyframes tick{0%{transform:scale(1.2);color:var(--blue)}100%{transform:scale(1)}}
+
+/* Luz de fondo que se mueve detrás del titular, con destellos */
+.hero{position:relative;isolation:isolate}
+.aura{position:absolute;top:-30px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.aura::before,.aura::after{content:"";position:absolute;width:75vw;max-width:560px;aspect-ratio:1;border-radius:50%;filter:blur(46px);animation:drift 11s ease-in-out infinite alternate}
+.aura::before{top:-12%;left:max(calc(50% - 600px),-8%);background:radial-gradient(circle,rgba(184,244,0,.75),transparent 66%)}
+.aura::after{top:18%;right:max(calc(50% - 620px),-12%);background:radial-gradient(circle,rgba(var(--blue-rgb),.38),transparent 66%);animation-duration:14s;animation-direction:alternate-reverse}
+.spark{position:absolute;z-index:1;width:var(--s,18px);height:var(--s,18px);color:var(--c,var(--yellow-deep));filter:drop-shadow(0 0 6px currentColor);animation:twinkle var(--d,2.6s) ease-in-out infinite;animation-delay:var(--w,0s)}
+.spark svg{width:100%;height:100%;display:block}
+
+/* Reflejo que cruza: botones, banner, encabezado del form, stat amarilla, regalo */
+.top{overflow:hidden}
+.cta,.cta-soft,.form-head,.stat:first-child{position:relative;overflow:hidden}
+.cta::after,.cta-soft::after,.form-head::after,.stat:first-child::after,.top::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:35%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.6) 50%,transparent);animation:sweep 3.4s ease-in-out infinite}
+.top::after{animation-duration:6s;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8) 50%,transparent)}
+.form-head::after{animation-delay:.8s}
+.stat:first-child::after{animation-duration:4.2s;animation-delay:1.4s}
+.cta{box-shadow:0 6px 18px rgba(var(--blue-rgb),.35);animation:ring 2.4s ease-out infinite;transition:background .15s,transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.form-card .cta{animation:nudge 2.8s ease-in-out infinite,ring 2.4s ease-out infinite}
+
+/* Resaltados con reflejo */
+.hl-1,.hl-2,.hl-3,.proof-title b,.sub .pill{background-size:250% 100%;animation:shimmer 4s ease-in-out infinite}
+.hl-1,.proof-title b{background-image:linear-gradient(100deg,var(--yellow) 40%,#F1FFD0 50%,var(--yellow) 60%)}
+.hl-1{box-shadow:inset 0 -.12em 0 var(--yellow-deep),0 0 20px rgba(184,244,0,.55)}
+.hl-2,.sub .pill{background-image:linear-gradient(100deg,var(--blue) 40%,#9CC4FF 50%,var(--blue) 60%);box-shadow:0 0 20px rgba(var(--blue-rgb),.35)}
+.hl-3{background-image:linear-gradient(100deg,var(--red) 40%,#FF95A0 50%,var(--red) 60%);box-shadow:0 0 22px rgba(230,43,61,.45)}
+.hl-2,.hl-3,.sub .pill{text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.hl-2{animation-delay:.5s}.hl-3{animation-delay:1s}.sub .pill{animation-delay:1.5s}.proof-title b{animation-delay:.3s}
+
+/* Bordes con luz que gira: video y form */
+.vsl{border:3px solid transparent;background:linear-gradient(#1F1F1F,#1F1F1F) padding-box,conic-gradient(from var(--a),var(--yellow),var(--blue),var(--yellow),#fff,var(--yellow)) border-box;animation:spin 5s linear infinite,halo 3s ease-in-out infinite}
+.vsl-slot::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 40%);pointer-events:none}
+.vsl-slot .play{animation:playring 1.8s ease-out infinite}
+.form-card{border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--yellow),var(--blue),var(--yellow),#fff,var(--yellow)) border-box;animation:spin 6s linear infinite,halo 3.4s ease-in-out infinite}
+
+/* Detalles vivos */
+.live::before{animation:pulse 1.6s infinite,ping 1.6s ease-out infinite}
+.count-nums b{display:inline-block}
+.count-nums b.tick{animation:tick .45s ease-out}
+.progress-bar i{background-image:linear-gradient(100deg,var(--green) 40%,#7BE6AE 50%,var(--green) 60%);background-size:250% 100%;animation:fill .7s ease-out,shimmer 2.2s ease-in-out infinite}
+.stat{transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.stat:first-child{box-shadow:0 0 24px rgba(184,244,0,.55)}
+
+@media (min-width:768px){
+  :root{--top-h:52px}
+  .banner{flex-direction:row;gap:18px}
+  .hero{padding-top:30px}
+  .sub{margin-top:16px}
+  .form-zone{padding-top:28px}
+  .form-body{padding:22px 28px 24px}
+  .block{padding:44px 36px 40px;margin-top:24px}
+  .host{grid-template-columns:280px minmax(0,1fr);gap:40px}
+  .portrait{max-width:none;position:sticky;top:calc(var(--top-h) + 20px)}
+  .sticky{display:none}
+  footer{padding-bottom:60px}
+}
+@media (min-width:1120px){
+  .hero{padding-top:38px}
+}
+/* Compu: video y formulario lado a lado, así el registro se ve en la primera pantalla */
+@media (min-width:960px){
+  .hero-main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start;max-width:1040px;margin:20px auto 0}
+  .hero-main .vsl{margin:0;max-width:none}
+  .hero-main .form-zone{padding:0}
+  .hero-main .form-card{max-width:none}
+}
+</style>
+</head>
+<body>
+
+<div class="lp-page">
+<header class="top">
+  <div class="banner wrap">
+    <span class="b-date"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Jueves 10 de diciembre<span class="live">En vivo</span></span>
+    <span class="b-times">
+      <!-- Una línea por país. La bandera es un SVG 30x20 (la de abajo es Argentina): cambiarla si el horario es de otro país. -->
+      <span class="tz"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#f6b40e"/></svg><span class="h">19:00 hs, hora argentina</span></span>
+    </span>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="aura" aria-hidden="true"><span class="spark" style="top:4%;left:8%;--s:20px;--c:var(--yellow-deep);--w:0s;--d:2.6s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span><span class="spark" style="top:10%;left:88%;--s:16px;--c:var(--blue);--w:1.1s;--d:3s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span><span class="spark" style="top:38%;left:3%;--s:14px;--c:var(--blue);--w:1.8s;--d:2.4s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span><span class="spark" style="top:46%;left:94%;--s:22px;--c:var(--yellow-deep);--w:.6s;--d:2.8s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span><span class="spark" style="top:68%;left:12%;--s:12px;--c:var(--red);--w:2.2s;--d:3.2s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span><span class="spark" style="top:74%;left:84%;--s:14px;--c:var(--yellow-deep);--w:1.5s;--d:2.5s"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z"/></svg></span></div>
+    <!-- Resaltados del titular: <span class="hl hl-1">…</span> (acento), hl-2 (color de botones), hl-3 (rojo).
+         En la bajada: <span class="todo">…</span> (negrita fuerte) y <span class="pill">…</span> (pastilla de color). -->
+    <h1>El Sistema Que Usé Para Pasar De No Ser Rentable A <span class="hl hl-1">Vivir Del Trading</span> Con Solo 3 Confirmaciones</h1>
+    <p class="sub">Hace +3 años que lo uso y retiro más de 20K al mes, operando 1 hora al día.</p>
+
+    <div class="hero-main">
+
+    <div class="vsl" id="vsl">
+      <div class="vsl-slot" id="vsl-slot">
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <b>Espacio para el VSL</b>
+        <small>Video 16:9. Se carga desde VSL_EMBED_URL en el CONFIG.</small>
+      </div>
+    </div>
+
+  <div class="form-zone">
+    <form class="form-card" id="registro" novalidate>
+      <h2 class="form-head">Reservá tu lugar gratis</h2>
+      <div class="form-body">
+        <div class="step" id="step1">
+          <div class="field" id="f-name">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" autocomplete="given-name" placeholder="Tu nombre" required>
+          </div>
+          <div class="field" id="f-email">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">WhatsApp</label>
+            <div class="phone">
+              <div class="cc">
+                <select id="country" name="country" aria-label="Código de país">
+                  <option value="54" selected>🇦🇷 Argentina +54</option>
+                  <option value="598">🇺🇾 Uruguay +598</option>
+                  <option value="56">🇨🇱 Chile +56</option>
+                  <option value="57">🇨🇴 Colombia +57</option>
+                  <option value="52">🇲🇽 México +52</option>
+                  <option value="51">🇵🇪 Perú +51</option>
+                  <option value="593">🇪🇨 Ecuador +593</option>
+                  <option value="34">🇪🇸 España +34</option>
+                  <option value="1">🇺🇸 EEUU / Canadá +1</option>
+                  <option value="55">🇧🇷 Brasil +55</option>
+                  <option value="58">🇻🇪 Venezuela +58</option>
+                  <option value="591">🇧🇴 Bolivia +591</option>
+                  <option value="595">🇵🇾 Paraguay +595</option>
+                  <option value="506">🇨🇷 Costa Rica +506</option>
+                  <option value="507">🇵🇦 Panamá +507</option>
+                  <option value="502">🇬🇹 Guatemala +502</option>
+                  <option value="503">🇸🇻 El Salvador +503</option>
+                  <option value="504">🇭🇳 Honduras +504</option>
+                  <option value="505">🇳🇮 Nicaragua +505</option>
+                  <option value="1809">🇩🇴 República Dominicana +1 809</option>
+                  <option value="53">🇨🇺 Cuba +53</option>
+                </select>
+                <span class="cc-show" id="cc-show" aria-hidden="true"><span class="cc-flag">🇦🇷</span>+54</span>
+              </div>
+              <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="9 11 2345 6789" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="step" id="step2" hidden>
+          <div class="progress">
+            <div class="progress-top"><span>Tu lugar está casi listo</span><b>90%</b></div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          </div>
+          <fieldset class="opts" id="f-ventas">
+            <legend>Si encontrás el método indicado, <b>¿cuánto podrías invertir hoy en tu formación como trader?</b></legend>
+            <!-- value = piso numérico de la opción (es lo que se compara con CORTE_CALIFICADO, abajo en el CONFIG).
+                 El texto del <span> se guarda tal cual en ventas_dia y en GHL: tiene que ser IGUAL al de api/_lib/marca.js. -->
+            <label class="opt"><input type="radio" id="op1" name="ventas" value="0"><span>Menos de 500 dólares</span></label>
+            <label class="opt"><input type="radio" id="op2" name="ventas" value="500"><span>Entre 500 y 1.000 dólares</span></label>
+            <label class="opt"><input type="radio" id="op3" name="ventas" value="1000"><span>Entre 1.000 y 2.000 dólares</span></label>
+            <label class="opt"><input type="radio" id="op4" name="ventas" value="2000"><span>Más de 2.000 dólares</span></label>
+          </fieldset>
+        </div>
+
+        <div class="done" id="done" hidden>
+          <b>Listo, tu lugar está reservado.</b>
+          <p>Vista previa: en la página publicada, acá te lleva a la página de gracias.</p>
+        </div>
+
+        <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="cta" type="submit" id="submit">Reservá tu lugar gratis</button>
+        <p class="error" id="error" role="alert">No pudimos registrarte. Probá de nuevo en unos segundos.</p>
+        <p class="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>100% gratis y en vivo</p>
+        <div class="count" aria-label="Tiempo que falta para la clase">
+          <span class="count-label">La clase empieza en</span>
+          <div class="count-nums">
+            <span><b id="t-d">--</b><small>D</small></span>
+            <span><b id="t-h">--</b><small>H</small></span>
+            <span><b id="t-m">--</b><small>M</small></span>
+            <span><b id="t-s">--</b><small>S</small></span>
+          </div>
+        </div>
+        <p class="note-form">Sin costo. Los cupos son limitados. El acceso te llega por email.</p>
+        <p class="legal">Al registrarte aceptás que te contactemos por email y WhatsApp.</p>
+      </div>
+    </form>
+  </div>
+    </div>
+  </section>
+
+  <!-- Pruebas: retiros de Alan en img/retiros/. Una fila que se desliza sola.
+       Las imágenes van dos veces seguidas para que el loop no corte; la copia lleva aria-hidden. -->
+  <section class="proof" aria-label="Retiros de Alan en cuentas de fondeo">
+    <p class="proof-title small wrap">+200.000 retirados en cuentas de fondeo este año</p>
+    <div class="marquee"><div class="marquee-track"><figure class="pay"><img src="img/retiros/lucid-9134.jpg" alt="Certificado de pago de Lucid Trading a Alan Miqueas por 9.134" width="660" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/icmarkets-9000.jpg" alt="Solicitud de retiro de IC Markets de Alan Miqueas por 9.000" width="317" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/usdt-9449.jpg" alt="Depósito de 9.449,30 USDT" width="679" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/ftmo-6700.jpg" alt="Certificado de FTMO con el total de pagos de Alan Miqueas: 6.700,40" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/rise-5750.jpg" alt="Mail de Rise: Alan Miqueas recibió 5.750" width="487" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/7fund-4709.jpg" alt="Certificado de pago de 7Fund a Alan Miqueas por 4.709" width="789" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/neomaaa-4622.jpg" alt="Certificado de pago de Neomaaa a Alan Miqueas por 4.622,41" width="623" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/ftmo-4520.jpg" alt="Certificado de FTMO a Alan Miqueas por 4.520,80" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/ftmo-4400.jpg" alt="Certificado de FTMO a Alan Miqueas por 4.400,20" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/mt5-8000.jpg" alt="Historial de la cuenta con un retiro de 8.000" width="690" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/fx2-3712.jpg" alt="Certificado de pago de FX2 Funding a Alan Miqueas por 3.712,66" width="660" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/the5ers-3679.jpg" alt="Certificado de The5ers con el total de pagos de Alan Miqueas: 3.679" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/orion-3500.jpg" alt="Certificado de pago de Orion Funded a Alan Miqueas por 3.500,10" width="782" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/binance-2500.jpg" alt="Depósito en Binance de 2.500,59 USDT" width="728" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/ftmo-1680.jpg" alt="Certificado de FTMO a Alan Miqueas por 1.680,62" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay"><img src="img/retiros/orion-905.jpg" alt="Certificado de pago de Orion Funded a Alan Miqueas por 905,80" width="783" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/lucid-9134.jpg" alt="" width="660" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/icmarkets-9000.jpg" alt="" width="317" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/usdt-9449.jpg" alt="" width="679" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/ftmo-6700.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/rise-5750.jpg" alt="" width="487" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/7fund-4709.jpg" alt="" width="789" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/neomaaa-4622.jpg" alt="" width="623" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/ftmo-4520.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/ftmo-4400.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/mt5-8000.jpg" alt="" width="690" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/fx2-3712.jpg" alt="" width="660" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/the5ers-3679.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/orion-3500.jpg" alt="" width="782" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/binance-2500.jpg" alt="" width="728" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/ftmo-1680.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"></figure><figure class="pay" aria-hidden="true"><img src="img/retiros/orion-905.jpg" alt="" width="783" height="440" loading="lazy" decoding="async"></figure></div></div>
+  </section>
+
+  <div class="wrap">
+    <!-- Todo lo que incluye: diagramas en img/incluye/ (1280x800), sin números inventados.
+         10: regalos = bonos del webinar de CONTEXTO (copia y pega, mapa de resultados rápidos, fondeo rápido). -->
+    <section class="block incluye">
+      <h2>Todo Lo Que Incluye La <br><span class="nowrap"><span class="hl hl-1 hl-inc">Clase En Vivo</span> <span class="arrow" aria-hidden="true">↓</span></span></h2>
+      <div class="inc-grid">
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/01-confirmaciones.jpg" alt="Gráfico con las 3 confirmaciones marcadas" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">01</span>
+          <h3>Las 3 confirmaciones que opero hace +3 años</h3>
+        </article>
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/02-falta-una.jpg" alt="Gráfico con dos confirmaciones y una que falta" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">02</span>
+          <h3>Cuándo no entrar: si falta una, no opero</h3>
+        </article>
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/03-limpio-vs-lleno.jpg" alt="Gráfico lleno de líneas al lado de un gráfico con 3 marcas" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">03</span>
+          <h3>Por qué un gráfico limpio rinde más que uno lleno de líneas</h3>
+        </article>
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/04-fondeo.jpg" alt="Certificado de FTMO de Alan Miqueas" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">04</span>
+          <h3>Mi estrategia para pasar cuentas de fondeo</h3>
+        </article>
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/05-una-cuenta.jpg" alt="Cuatro cuentas quemadas contra una cuenta con plan" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">05</span>
+          <h3>Por qué comprar más cuentas no te acerca al retiro</h3>
+        </article>
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/06-bot.jpg" alt="Chat con el bot de psicotrading" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">06</span>
+          <h3>El bot de psicotrading que me frena cuando quiero sobreoperar</h3>
+        </article>
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/07-rutina.jpg" alt="Página de la rutina de Alan" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">07</span>
+          <h3>Mi rutina de 1 a 2 horas por día</h3>
+        </article>
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/08-calculadora.jpg" alt="Página de la calculadora de riesgo" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">08</span>
+          <h3>Calculadora de riesgo para fondeo</h3>
+        </article>
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/09-perfil.jpg" alt="Página del analizador de perfil de trader" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">09</span>
+          <h3>Analizador de perfil de trader</h3>
+        </article>
+        <article class="inc">
+          <div class="inc-img"><img src="img/incluye/10-regalos.jpg" alt="Caja de regalo con la lista de regalos" width="640" height="400" loading="lazy" decoding="async"></div>
+          <span class="inc-n">10</span>
+          <h3>Regalos para los que estén en vivo</h3>
+        </article>
+      </div>
+      <div class="block-cta"><a class="cta-soft" href="#registro">Quiero reservar mi lugar</a></div>
+    </section>
+
+    <!-- Testimonios de alumnos: capturas de la carpeta de Drive de Felipe, con el símbolo de dólar tapado en rojo (Meta). -->
+    <section class="block alumnos">
+      <h2>Personas como vos entraron a esta clase, aplicaron la estrategia y <span class="hl hl-1">esto nos contaron</span></h2>
+      <div class="testi-grid">
+        <button class="testi" type="button"><img src="img/alumnos/01-juanma.jpg" width="800" height="883" loading="lazy" decoding="async" alt="Mensaje de Juan Manuel, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/02-ricardo.jpg" width="800" height="924" loading="lazy" decoding="async" alt="Mensaje de Ricardo, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/03-nicolas.jpg" width="546" height="1040" loading="lazy" decoding="async" alt="Mensaje de Nicolás, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/04-roxana.jpg" width="800" height="1050" loading="lazy" decoding="async" alt="Mensaje de Roxana, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/05-nazareno.jpg" width="800" height="768" loading="lazy" decoding="async" alt="Mensaje de Nazareno, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/06-alonso.jpg" width="548" height="1050" loading="lazy" decoding="async" alt="Mensaje de Alonso, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/07-julia.jpg" width="800" height="888" loading="lazy" decoding="async" alt="Mensaje de Julia, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/08-sofia.jpg" width="579" height="1040" loading="lazy" decoding="async" alt="Mensaje de Sofía, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/09-bautista.jpg" width="800" height="849" loading="lazy" decoding="async" alt="Mensaje de Bautista, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/10-ivan.jpg" width="633" height="1180" loading="lazy" decoding="async" alt="Mensaje de Iván, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/11-guillermo.jpg" width="800" height="876" loading="lazy" decoding="async" alt="Mensaje de Guillermo, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/12-nelson.jpg" width="800" height="913" loading="lazy" decoding="async" alt="Mensaje de Nelson, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/13-erica.jpg" width="800" height="1006" loading="lazy" decoding="async" alt="Mensaje de Erica, alumno de Alan, contando su resultado"></button>
+        <button class="testi" type="button"><img src="img/alumnos/14-willy.jpg" width="800" height="765" loading="lazy" decoding="async" alt="Mensaje de Willy, alumno de Alan, contando su resultado"></button>
+      </div>
+      <p class="testi-hint">Tocá una captura para verla grande.</p>
+      <div class="block-cta"><a class="cta-soft" href="#registro">Quiero reservar mi lugar</a></div>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow">Tu anfitrión</span>
+      <div class="host">
+        <figure class="portrait">
+          <!-- Foto vertical 4:5 en img/ -->
+          <div class="ph" data-label="Foto de Alan"><img src="img/alan.jpg" alt="Alan, anfitrión de la clase" width="800" height="1000" loading="lazy"></div>
+          <figcaption>En el Institutional Experience, Buenos Aires 2026</figcaption>
+        </figure>
+        <div class="bio">
+          <h3>Soy Alan, y también estuve donde estás vos.</h3>
+          <p>Antes de vivir del trading, fui policía, trabajé en una pollería y fui albañil. Aprovechaba cada minuto libre para estudiar y operar.</p>
+          <p>Probé Smart Money, ICT, ondas de Elliott. Perdí plata, me estafaron y cambié tantas veces de estrategia que llegué a preguntarme si realmente servía para esto.</p>
+          <p>Hasta que entendí algo que me cambió la vida: <b>no me faltaba conocimiento, me sobraban cosas en el gráfico.</b></p>
+          <p>Me quedé con solo <b>3 confirmaciones.</b> Si están las tres, opero. Si falta una, no.</p>
+          <p>Hoy retiro <b>más de 20.000 dólares por mes, operando 1 a 2 horas por día,</b> y formé a más de <b>300 traders.</b></p>
+          <p>Esta clase es lo que me hubiera gustado que alguien me enseñara desde el primer día.</p>
+          <div class="stats">
+            <div class="stat"><b>+20.000</b><small>dólares por mes en retiros</small></div>
+            <div class="stat"><b>+300</b><small>alumnos</small></div>
+            <div class="stat"><b>+15</b><small>seminarios internacionales</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="block-cta"><a class="cta-soft" href="#registro">Quiero reservar mi lugar</a></div>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow">Antes de reservar</span>
+      <h2>Lo que más me preguntan</h2>
+      <div class="faq">
+        <!-- Una <details> por pregunta. data-faq = número de orden. -->
+        <details data-faq="1">
+          <summary>¿Cuánto cuesta la clase?</summary>
+          <p>Nada. Es una clase en vivo y 100% gratis.</p>
+          <a class="go" href="#registro">Reservar mi lugar</a>
+        </details>
+        <details data-faq="2">
+          <summary>Llevo años operando y no soy rentable. ¿Es para mí?</summary>
+          <p>Sí. La clase está pensada para quien ya opera o estudió trading y todavía no es consistente. El problema no es que sepas poco: es que lo estás haciendo complicado.</p>
+          <a class="go" href="#registro">Reservar mi lugar</a>
+        </details>
+        <details data-faq="3">
+          <summary>Ya probé muchas estrategias. ¿Qué tiene esta de distinto?</summary>
+          <p>No es una estrategia más con más cosas para mirar. Es sacar todo lo que sobra: si están las 3 confirmaciones, entrás; si falta una, no. En la clase te muestro en mi gráfico cómo las marco.</p>
+          <a class="go" href="#registro">Reservar mi lugar</a>
+        </details>
+        <details data-faq="4">
+          <summary>¿Necesito capital propio para operar?</summary>
+          <p>En la clase te muestro el plan para encarar una prueba de fondeo, que es la forma de operar una cuenta grande sin poner tu capital.</p>
+          <a class="go" href="#registro">Reservar mi lugar</a>
+        </details>
+        <details data-faq="5">
+          <summary>¿Cuánto tiempo por día necesito operar?</summary>
+          <p>Yo opero entre una y dos horas por día. No necesitás estar 8 horas frente a la pantalla: esperás tu escenario, si están las 3 confirmaciones entrás, y si no, cerrás el gráfico y seguís con tu día.</p>
+          <a class="go" href="#registro">Reservar mi lugar</a>
+        </details>
+        <details data-faq="6">
+          <summary>¿Qué activos operan?</summary>
+          <p>Mayormente operamos el oro y el Nasdaq. Pero la estrategia sirve para cualquier activo, porque está basada en patrones del mercado, no en un activo en particular.</p>
+          <a class="go" href="#registro">Reservar mi lugar</a>
+        </details>
+        <details data-faq="7">
+          <summary>¿Me van a vender algo?</summary>
+          <p>La clase es gratis y te llevás el sistema igual. Al final te cuento cómo trabajar conmigo si querés que te acompañe.</p>
+          <a class="go" href="#registro">Reservar mi lugar</a>
+        </details>
+      </div>
+    </section>
+
+    <section class="block final">
+      <span class="eyebrow">Último paso</span>
+      <h2>El Sistema Que Usé Para Pasar De No Ser Rentable A Vivir Del Trading Con Solo 3 Confirmaciones</h2>
+      <p>Una clase abierta y en vivo, el <b>jueves 10 de diciembre a las 19 hs (ARG)</b>. 100% gratis.</p>
+      <a class="cta" href="#registro">Reservá tu lugar gratis</a>
+      <small>Registrate en menos de 30 segundos.</small>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <!-- Logo de texto: la parte del <span> va resaltada -->
+  <span class="wordmark">Trading<span>AM</span></span>
+  © 2026 Trading AM<br>
+  El trading implica riesgo de pérdida. Los resultados mostrados son casos individuales y no garantizan resultados futuros. Este sitio no forma parte de Meta ni de Facebook.
+</footer>
+
+<div class="sticky off" id="sticky"><a class="cta" href="#registro">Reservá tu lugar gratis</a></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  function pad(n){ return String(n).padStart(2,"0"); }
+
+  /* Countdown */
+  function startCountdown(){
+    var target = new Date(CONFIG.EVENT_DATE).getTime();
+    var ids = ["t-d","t-h","t-m","t-s"].map(function(id){ return document.getElementById(id); });
+    function tick(){
+      var diff = Math.max(0, target - Date.now());
+      var d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24,
+          m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
+      [d,h,m,s].forEach(function(v,i){ ids[i].textContent = pad(v); });
+      ids[3].classList.remove("tick"); void ids[3].offsetWidth; ids[3].classList.add("tick");
+    }
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* Inserta un código de inserción (vturb u otro con script) y ejecuta sus scripts */
+  function mountEmbedHtml(box, html){
+    box.innerHTML = html;
+    box.style.aspectRatio = "auto";
+    box.style.overflow = "visible";
+    var w = box.querySelector("[id$='_wrapper']");
+    if (w && w.style.maxWidth) box.style.maxWidth = w.style.maxWidth;
+    Array.prototype.forEach.call(box.querySelectorAll("script"), function(old){
+      var s = document.createElement("script");
+      Array.prototype.forEach.call(old.attributes, function(a){ s.setAttribute(a.name, a.value); });
+      s.text = old.text;
+      old.parentNode.replaceChild(s, old);
+    });
+  }
+
+  /* VSL: código de inserción (vturb) o URL de embed; reemplaza el espacio reservado */
+  function initVsl(){
+    var box = document.getElementById("vsl");
+    if (CONFIG.VSL_EMBED_HTML) { mountEmbedHtml(box, CONFIG.VSL_EMBED_HTML); return; }
+    if (!CONFIG.VSL_EMBED_URL) return;
+    var f = document.createElement("iframe");
+    f.src = CONFIG.VSL_EMBED_URL;
+    var pv = /[?&]v=([\w-]+)/.exec(f.src); if (pv) f.id = "panda-" + pv[1];
+    f.setAttribute("fetchpriority", "high");
+    f.title = "Video: qué vas a ver en la clase";
+    f.allow = "accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture";
+    f.allowFullscreen = true;
+    box.innerHTML = "";
+    box.appendChild(f);
+  }
+
+  /* Tracking: UTMs, fbclid, sl, cookies de Meta y referrer */
+  function getCookie(name){
+    var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  function newEventId(){
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+  function getTracking(){
+    var out = {}, p = new URLSearchParams(location.search);
+    p.forEach(function(val, key){
+      if (key.indexOf("utm_") === 0 || key === "fbclid" || key === "sl") out[key] = val;
+    });
+    var fbp = getCookie("_fbp"), fbc = getCookie("_fbc");
+    if (!fbc && out.fbclid) fbc = "fb.1." + Date.now() + "." + out.fbclid;
+    if (fbp) out.fbp = fbp;
+    if (fbc) out.fbc = fbc;
+    if (!out.utm_source && document.referrer) out.referrer = document.referrer;
+    return out;
+  }
+  function post(data){
+    if (CONFIG.PREVIEW) return Promise.resolve();
+    return fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true });
+  }
+
+  /* Formulario: los datos arriba y la pregunta aparece abajo, sin cambiar de pantalla */
+  function initForm(){
+    var $ = function(id){ return document.getElementById(id); };
+    var form = $("registro"), btn = $("submit"), err = $("error");
+    var step1 = $("step1"), step2 = $("step2");
+    var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    /* Dígitos mínimos por país para pasar solo al paso 2 (así no salta mientras escriben el número) */
+    var MIN_DIGITS = { "54":10, "598":8, "56":9, "57":10, "52":10, "51":9, "593":9, "34":9, "1":10, "55":10, "58":10,
+      "591":8, "595":9, "506":8, "507":8, "502":8, "503":8, "504":8, "505":8, "1809":7, "53":8 };
+
+    function mark(id, bad){ $(id).classList.toggle("bad", bad); }
+    function digitsOf(){ return $("phone").value.replace(/\D/g, "").replace(/^0+/, ""); }
+    function checkStep1(min){
+      return { name: $("name").value.trim().length >= 2, email: emailRe.test($("email").value.trim()), phone: digitsOf().length >= min };
+    }
+    function inStep2(){ return !step2.hidden; }
+
+    /* Número completo para WhatsApp. Arregla los errores más comunes: el código de país escrito
+       a mano (+54 54…), otro código con Argentina elegida (+54 57…), el 0 y el 15 de Argentina,
+       y el 9 que llevan los celulares argentinos en WhatsApp. */
+    function fullPhone(){
+      var raw = $("phone").value.trim();
+      var cc = $("country").value;
+      var d = raw.replace(/\D/g, "");
+      var intl = /^(\+|00)/.test(raw);
+      if (/^00/.test(raw)) d = d.slice(2); else if (!intl) d = d.replace(/^0+/, "");
+      var codes = Object.keys(MIN_DIGITS).sort(function(a, b){ return b.length - a.length; });
+      var i, c;
+      if (intl) {
+        for (i = 0; i < codes.length; i++) { if (d.indexOf(codes[i]) === 0) { cc = codes[i]; d = d.slice(cc.length); break; } }
+      } else if (d.indexOf(cc) === 0 && d.length - cc.length >= (MIN_DIGITS[cc] || 8)) {
+        d = d.slice(cc.length);
+      } else if (d.length >= (MIN_DIGITS[cc] || 8) + 2) {
+        for (i = 0; i < codes.length; i++) {
+          c = codes[i];
+          if (c !== cc && d.indexOf(c) === 0 && d.length - c.length === MIN_DIGITS[c]) { cc = c; d = d.slice(c.length); break; }
+        }
+      }
+      d = d.replace(/^0+/, "");
+      if (cc === "54") {
+        var nine = d.length === 13 && d.charAt(0) === "9";
+        var n = nine ? d.slice(1) : d;
+        if (n.length === 12) {
+          for (i = 2; i <= 4; i++) { if (n.substr(i, 2) === "15") { n = n.slice(0, i) + n.slice(i + 2); break; } }
+        }
+        d = n.length === 10 && n.charAt(0) !== "9" ? "9" + n : (nine ? "9" + n : n);
+      }
+      return "+" + cc + d;
+    }
+
+    /* Registro parcial: al completar el paso 1 se mandan nombre, mail y WhatsApp,
+       por si después no contesta la pregunta. Si cambia los datos, se vuelve a mandar. */
+    var lastPartial = "";
+    function savePartial(){
+      if ($("website").value) return;
+      var data = { parcial: true, name: $("name").value.trim(), email: $("email").value.trim(), phone: fullPhone() };
+      var k = data.email + "|" + data.phone + "|" + data.name;
+      if (k === lastPartial) return;
+      lastPartial = k;
+      data.tracking = getTracking();
+      data.page = location.href.split("?")[0];
+      try { post(data).catch(function(){}); } catch(e) {}
+    }
+
+    /* Apenas nombre, mail y WhatsApp están completos, aparece la pregunta debajo (sin botón) */
+    function goStep2(){
+      if (inStep2()) return;
+      step2.hidden = false;
+      savePartial();
+      err.classList.remove("on");
+      /* La pregunta aparece debajo de los datos, en la misma vista: si queda fuera de pantalla, se acerca */
+      var r = step2.getBoundingClientRect();
+      if (r.bottom > window.innerHeight) step2.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    var auto;
+    function maybeAdvance(wait){
+      clearTimeout(auto);
+      var ok = checkStep1(MIN_DIGITS[$("country").value] || 8);
+      if (!(ok.name && ok.email && ok.phone)) return;
+      auto = setTimeout(function(){
+        var again = checkStep1(MIN_DIGITS[$("country").value] || 8);
+        if (again.name && again.email && again.phone) goStep2();
+      }, wait);
+    }
+    ["name","email","phone"].forEach(function(id){
+      $(id).addEventListener("input", function(){ mark("f-" + id, false); maybeAdvance(900); });
+    });
+    $("phone").addEventListener("blur", function(){ maybeAdvance(150); });
+
+    /* El select se ve corto (bandera + código); al abrirlo muestra los nombres completos */
+    function showCountry(){
+      var sel = $("country");
+      var o = sel.options[sel.selectedIndex];
+      var flag = o.textContent.trim().split(" ")[0];
+      var code = "+" + sel.value.replace(/^1809$/, "1 809");
+      $("cc-show").innerHTML = '<span class="cc-flag">' + flag + "</span>" + code;
+    }
+    /* País por zona horaria: el que entra desde Colombia o México no queda con +54 sin darse cuenta */
+    var TZ_CC = { "America/Buenos_Aires":"54", "America/Montevideo":"598", "America/Santiago":"56", "America/Punta_Arenas":"56",
+      "America/Bogota":"57", "America/Lima":"51", "America/Guayaquil":"593", "Europe/Madrid":"34", "Atlantic/Canary":"34",
+      "America/Sao_Paulo":"55", "America/Caracas":"58", "America/La_Paz":"591", "America/Asuncion":"595",
+      "America/Costa_Rica":"506", "America/Panama":"507", "America/Guatemala":"502", "America/El_Salvador":"503",
+      "America/Tegucigalpa":"504", "America/Managua":"505", "America/Santo_Domingo":"1809", "America/Havana":"53" };
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      var ccTz = tz.indexOf("America/Argentina/") === 0 ? "54" : TZ_CC[tz];
+      if (!ccTz && /^America\/(Mexico_City|Monterrey|Merida|Cancun|Chihuahua|Ciudad_Juarez|Tijuana|Hermosillo|Mazatlan|Matamoros|Bahia_Banderas|Ojinaga)$/.test(tz)) ccTz = "52";
+      if (!ccTz && /^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+|Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Puerto_Rico)|Pacific\/Honolulu)$/.test(tz)) ccTz = "1";
+      if (ccTz && $("country").querySelector('option[value="' + ccTz + '"]')) $("country").value = ccTz;
+    } catch (e) {}
+    showCountry();
+    $("country").addEventListener("change", function(){ showCountry(); maybeAdvance(600); });
+
+    /* Paso 2: tocar una opción ya registra */
+    form.querySelectorAll('input[name="ventas"]').forEach(function(r){
+      r.addEventListener("change", function(){
+        mark("f-ventas", false);
+        setTimeout(function(){ if (form.requestSubmit) form.requestSubmit(btn); else btn.click(); }, 250);
+      });
+    });
+
+    function finish(){
+      if (CONFIG.PREVIEW) {
+        step1.hidden = true; step2.hidden = true; $("done").hidden = false; btn.hidden = true;
+        return;
+      }
+      /* Marca de registro: la página de gracias (y el botón del grupo) solo se abre con ella */
+      try { localStorage.setItem("reg10dic", String(Date.now())); } catch (e) {}
+      try { document.cookie = "reg10dic=1; path=/; max-age=2592000; SameSite=Lax"; } catch (e) {}
+      location.href = CONFIG.THANK_YOU_URL;
+    }
+
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      if (btn.disabled) return;
+      err.classList.remove("on");
+
+      var ok = checkStep1(6);
+      mark("f-name", !ok.name); mark("f-email", !ok.email); mark("f-phone", !ok.phone);
+      if (!ok.name || !ok.email || !ok.phone) return;
+      if (!inStep2()) { clearTimeout(auto); goStep2(); return; }
+
+      var checked = form.querySelector('input[name="ventas"]:checked');
+      mark("f-ventas", !checked);
+      if (!checked) return;
+
+      btn.disabled = true;
+      btn.textContent = "Reservando tu lugar...";
+
+      /* Anti-spam: si el campo oculto viene lleno, no se registra */
+      if ($("website").value) { finish(); return; }
+
+      var floor = Number(checked.value);
+      var calificado = floor >= CONFIG.CORTE_CALIFICADO;
+      var eventId = newEventId();
+      var tracking = getTracking();
+      tracking.event_id = eventId;
+      var payload = {
+        name: $("name").value.trim(),
+        email: $("email").value.trim(),
+        phone: fullPhone(),
+        ventas_dia: checked.parentNode.textContent.trim(),
+        ventas_dia_piso: floor,
+        calificado: calificado,
+        tracking: tracking,
+        page: location.href.split("?")[0]
+      };
+
+      /* Lead en el botón (hay pregunta de calificación): en la thank you NO se define Lead por URL.
+         Si pasa el corte, LeadCalificado: es la conversión para optimizar campañas. */
+      onPixelReady(function(){
+        try { fbq("track", "Lead", { content_name: payload.ventas_dia }, { eventID: eventId }); } catch(e) {}
+        if (calificado) {
+          try { fbq("trackCustom", "LeadCalificado", { content_name: payload.ventas_dia }, { eventID: eventId + "_q" }); } catch(e) {}
+        }
+      });
+      loadTracking();
+
+      /* Redirige cuando el registro responde, o a los 1,5 s como máximo: da tiempo a que salgan los eventos del píxel */
+      var go = function(){ if (go.done) return; go.done = true; finish(); };
+      setTimeout(go, CONFIG.PREVIEW ? 400 : 1500);
+      try {
+        post(payload).then(go, go);
+      } catch(e) {
+        go.done = true;
+        btn.disabled = false;
+        btn.textContent = "Reservá tu lugar gratis";
+        err.classList.add("on");
+      }
+    });
+  }
+
+  /* CTA sticky: visible desde la primera pantalla; se esconde mientras se ve el form,
+     así nunca hay dos botones juntos */
+  function initSticky(){
+    var sticky = document.getElementById("sticky");
+    var targets = [document.getElementById("registro")].filter(Boolean);
+    if (!("IntersectionObserver" in window)) return;
+    var seen = new Map();
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ seen.set(e.target, e.isIntersecting); });
+      var anyVisible = false; seen.forEach(function(v){ if (v) anyVisible = true; });
+      sticky.classList.toggle("off", anyVisible);
+    }, { threshold: 0 });
+    targets.forEach(function(t){ io.observe(t); });
+  }
+
+  /* Fotos que todavía no se subieron: muestran qué falta */
+  function initImages(){
+    document.querySelectorAll(".ph img").forEach(function(img){
+      function miss(){ img.parentNode.classList.add("missing"); }
+      if (img.complete && img.naturalWidth === 0) miss();
+      img.addEventListener("error", miss);
+    });
+  }
+
+  /* Eventos del píxel: esperan a que el píxel esté inicializado (si no, Meta los descarta) */
+  var pixelReady = false, pixelQueue = [];
+  function onPixelReady(fn){ if (pixelReady) fn(); else pixelQueue.push(fn); }
+
+  /* ID del píxel: el del CONFIG si está escrito; si no, el de Vercel (META_PIXEL_ID) vía /api/config */
+  function withPixelId(cb){
+    if (CONFIG.META_PIXEL_ID) return cb(CONFIG.META_PIXEL_ID);
+    fetch("/api/config")
+      .then(function(r){ return r.ok ? r.json() : {}; })
+      .then(function(c){ cb((c && c.metaPixelId) || ""); }, function(){ cb(""); });
+  }
+
+  /* Tracking: el script del píxel carga async, sin frenar la página */
+  function loadTracking(){
+    if (loadTracking.done) return; loadTracking.done = true;
+    if (CONFIG.PREVIEW) return;
+    withPixelId(function(id){
+      if (!id) return;
+      var s = document.createElement("script");
+      s.async = true; s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(s);
+      fbq("init", id);
+      fbq("track", "PageView");
+      pixelReady = true;
+      while (pixelQueue.length) pixelQueue.shift()();
+    });
+    if (CONFIG.HYROS_SCRIPT_URL) {
+      var h = document.createElement("script");
+      h.async = true; h.src = CONFIG.HYROS_SCRIPT_URL;
+      document.head.appendChild(h);
+    }
+  }
+
+  /* Testimonios: tocar una captura la abre grande */
+  function initLightbox(){
+    var shots = document.querySelectorAll(".testi");
+    if (!shots.length) return;
+    var lb = document.createElement("div");
+    lb.className = "lb"; lb.hidden = true;
+    lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Testimonio ampliado");
+    lb.innerHTML = '<button class="lb-x" type="button" aria-label="Cerrar">×</button><img alt="">';
+    document.body.appendChild(lb);
+    var big = lb.querySelector("img"), x = lb.querySelector(".lb-x"), last = null;
+    function close(){ lb.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); }
+    shots.forEach(function(b){
+      b.addEventListener("click", function(){
+        var img = b.querySelector("img");
+        big.src = img.currentSrc || img.src; big.alt = img.alt;
+        last = b; lb.hidden = false; document.body.style.overflow = "hidden"; x.focus();
+      });
+    });
+    lb.addEventListener("click", close);
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !lb.hidden) close(); });
+  }
+
+  function init(){
+    startCountdown();
+    initVsl();
+    initForm();
+    initSticky();
+    initImages();
+    initLightbox();
+    /* El PageView sale apenas se arma la página: Meta cuenta la visita aunque se vaya rápido */
+    loadTracking();
+  }
+
+  /* =========================== CONFIG ===========================
+     EVENT_DATE        Fecha y hora de la clase con offset de zona. Ej: "2026-03-15T19:00:00-03:00" = 15/3, 19:00 Argentina.
+     EVENT_TZ_LABEL    Etiqueta de la zona base que se muestra en la página.
+     THANK_YOU_URL     Adónde redirige después de registrarse. /gracias-<slug> es un rewrite de vercel.json a /gracias.
+     META_PIXEL_ID     Dejarlo vacío: el ID se toma de Vercel (META_PIXEL_ID) vía /api/config. Si se escribe acá, pisa al de Vercel.
+     HYROS_SCRIPT_URL  URL del script universal de Hyros. Vacío = no carga Hyros.
+     VSL_EMBED_URL     URL del embed del VSL (Panda, Vimeo, YouTube). Vacío = se ve el espacio reservado.
+                       Panda: Configuración del video → Embed → la URL del src del iframe.
+     VSL_EMBED_HTML    Código de inserción completo (vturb). Si tiene algo, se usa este y se ignora VSL_EMBED_URL.
+     CORTE_CALIFICADO  Número desde el que una respuesta es calificada (value de la opción >= corte): dispara LeadCalificado,
+                       la etiqueta "calificado" de GHL y la entrada al War Room. Las opciones que pasan el corte tienen que ser las P1 y P2 de marca.js.
+     PREVIEW           true = vista previa: no manda datos, no carga tracking y no redirige. En la versión publicada va false.
+     AB_TEST, HEADLINE_A, HEADLINE_B  Test A/B del titular. Apagado: el titular es el del HTML.
+     La URL del webhook de GHL NO va acá: va en Vercel como GHL_WEBHOOK_URL.
+  ================================================================ */
+  var CONFIG = {
+    EVENT_DATE: "2026-12-10T19:00:00-03:00",
+    EVENT_TZ_LABEL: "ARG",
+    THANK_YOU_URL: "/gracias-10dic",
+    META_PIXEL_ID: "1494522192027468",
+    HYROS_SCRIPT_URL: "",
+    VSL_EMBED_URL: "",
+    VSL_EMBED_HTML: "<script type=\"text/javascript\"> var s=document.createElement(\"script\"); s.src=\"https://scripts.converteai.net/lib/js/smartplayer-wc/v4/sdk.js\", s.async=!0,document.head.appendChild(s); <\/script> <div id=\"ifr_6b11d725cf1efdac5efd76ed_wrapper\" style=\"margin: 0 auto; width: 100%; \"> <div style=\"position: relative; padding: 56.25% 0 0 0;\" id=\"ifr_6b11d725cf1efdac5efd76ed_aspect\"> <iframe frameborder=\"0\" allowfullscreen src=\"about:blank\" id=\"ifr_6b11d725cf1efdac5efd76ed\" style=\"position: absolute; top: 0; left: 0; width: 100%; height: 100%;\" referrerpolicy=\"origin\" onload=\" this.onload=null, this.src='https://scripts.converteai.net/a6675774-57d6-488e-b595-aceba772485f/players/6b11d725cf1efdac5efd76ed/v4/embed.html' +(location.search||'?') +'&vl=' +encodeURIComponent(location.href)\"><\/iframe> <\/div> <\/div>",
+    CORTE_CALIFICADO: Number("1000"),
+    PREVIEW: false,
+    AB_TEST: false,
+    HEADLINE_A: "",
+    HEADLINE_B: ""
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+</body>
+</html>

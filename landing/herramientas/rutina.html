@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B8F400">
+<title>Mi rutina de 1 a 2 horas · Alan Miqueas</title>
+<meta name="description" content="La rutina con la que opero el oro en 1 o 2 horas por día, sin estar todo el día frente a la pantalla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<link rel="stylesheet" href="/herramientas/estilo.css">
+<style>
+.horario{background:var(--negro);color:#fff;border-radius:var(--radius);padding:22px}
+.horario .k{font-size:13px;font-weight:900;color:var(--lima);text-transform:uppercase;letter-spacing:.06em}
+.horario .v{font-size:clamp(30px,8vw,44px);font-weight:900;line-height:1.1;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.horario .d{color:#cfcfcf;margin:0 0 14px}
+.paises{display:flex;flex-wrap:wrap;gap:8px}
+.pais{background:#262626;color:#fff;border:2px solid #333;border-radius:99px;padding:7px 12px;font:800 14px/1 var(--font);cursor:pointer}
+.pais.sel{background:var(--lima);border-color:var(--lima);color:var(--ink-strong)}
+.fase{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 4px}
+.fase h2{margin:0}
+.dur{font-size:13px;font-weight:900;background:var(--lima-soft);color:var(--ink-strong);border-radius:99px;padding:5px 10px;white-space:nowrap}
+.check{display:grid;gap:4px;margin-top:10px}
+.it{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer}
+.it:first-child{border-top:0}
+.it input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid #BFBFBF;border-radius:8px;margin:0;display:grid;place-items:center;cursor:pointer;background:#fff}
+.it input:checked{background:var(--lima);border-color:var(--lima-deep)}
+.it input:checked::after{content:"✓";font-weight:900;color:var(--ink-strong);font-size:16px}
+.it b{display:block;color:var(--ink-strong);font-size:16.5px;line-height:1.35}
+.it span{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+.it span a{color:var(--ink-strong);font-weight:800}
+.it.done b{text-decoration:line-through;text-decoration-color:var(--lima-deep);text-decoration-thickness:3px}
+.estado{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.estado .n{font-weight:900;color:var(--ink-strong);font-size:18px}
+.no{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.no li{padding-left:30px;position:relative}
+.no li::before{content:"✕";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--rojo-soft);color:var(--rojo);font-weight:900;font-size:13px;display:grid;place-items:center}
+.quote{border-left:4px solid var(--lima);padding:4px 0 4px 14px;margin:0;font-weight:700;color:var(--ink-strong)}
+</style>
+</head>
+<body>
+<div class="top">Clase en vivo y gratis · Jueves 10/12 · 19 hs (Argentina) · <a href="/calendario">Agendala</a></div>
+
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Herramienta 3 de 3 · Alan Miqueas</div>
+    <h1>Mi rutina de <mark>1 a 2 horas</mark> para operar</h1>
+    <p class="lead">Opero el oro en la sesión de Nueva York. Busco siempre el mismo escenario: aparece o no aparece. <b>Después cierro el gráfico y sigo con mi día.</b></p>
+  </header>
+
+  <section class="horario" aria-labelledby="t-hor">
+    <div class="k" id="t-hor">Mi horario: la sesión de Nueva York</div>
+    <div class="v" id="h-rango">—</div>
+    <p class="d" id="h-pais">—</p>
+    <div class="paises" id="paises" role="group" aria-label="Elegí tu país"></div>
+  </section>
+
+  <section class="card estado" aria-live="polite">
+    <div><div class="n" id="progreso">0 de 8 pasos hoy</div><div class="muted small">Tildá cada paso a medida que lo hacés. Se reinicia solo cada día.</div></div>
+    <button class="btn ghost" id="reset" type="button">Empezar de nuevo</button>
+  </section>
+
+  <section class="card">
+    <div class="fase"><h2>Antes</h2><span class="dur">5 a 10 minutos</span></div>
+    <div class="check">
+      <label class="it"><input type="checkbox" data-k="1"><div><b>Abrí el gráfico del oro antes de que abra Nueva York.</b><span>Solo el oro (XAUUSD). Un solo activo, un solo horario.</span></div></label>
+      <label class="it"><input type="checkbox" data-k="2"><div><b>Calculá tu riesgo y tu lotaje.</b><span>El mismo riesgo de siempre, antes de entrar. Usá la <a href="/calculadora">calculadora de riesgo</a>.</span></div></label>
+      <label class="it"><input type="checkbox" data-k="3"><div><b>Repasá tus reglas.</b><span>Una sola operación. Si falta una confirmación, no entro.</span></div></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="fase"><h2>Durante</h2><span class="dur">1 a 2 horas</span></div>
+    <div class="check">
+      <label class="it"><input type="checkbox" data-k="4"><div><b>Esperá tu escenario. No lo busques.</b><span>Yo busco siempre lo mismo: mis 3 confirmaciones. Cuáles son y cómo las marco, te lo muestro en la clase.</span></div></label>
+      <label class="it"><input type="checkbox" data-k="5"><div><b>Si están todas, entrás. Si falta una, no.</b><span>Antes de entrar ya sabés cuánto arriesgás, dónde salís si te equivocaste y qué movimiento buscás.</span></div></label>
+      <label class="it"><input type="checkbox" data-k="6"><div><b>Una operación y se terminó.</b><span>Hiciste tu operación, ganada o perdida: listo por hoy. Sin revancha.</span></div></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="fase"><h2>Después</h2><span class="dur">5 minutos</span></div>
+    <div class="check">
+      <label class="it"><input type="checkbox" data-k="7"><div><b>Anotala en tu bitácora.</b><span>Qué viste, por qué entraste y cómo terminó. Si no hubo escenario, también se anota: no operar es parte del plan.</span></div></label>
+      <label class="it"><input type="checkbox" data-k="8"><div><b>Cerrá el gráfico y seguí con tu día.</b><span>Si apareció tu escenario, ya operaste. Si no apareció, no se fuerza.</span></div></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Lo que no hago</h2>
+    <ul class="no">
+      <li>Operar fuera de mi horario porque “veo otra oportunidad”.</li>
+      <li>Abrir otra operación para recuperar la que perdí.</li>
+      <li>Cambiar el riesgo según lo buena que se ve la entrada.</li>
+      <li>Quedarme horas mirando el gráfico. Si operás más de dos horas al día, ya sé por qué no sos rentable.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <p class="quote">Hoy miro el gráfico una o dos horas, busco siempre el mismo escenario y después sigo con mi día tranquilo.</p>
+  </section>
+
+  <section class="clase" aria-labelledby="t-clase">
+    <div class="eyebrow">Clase en vivo y gratis</div>
+    <h2 id="t-clase">El jueves abro mi gráfico y te muestro cómo opero</h2>
+    <ul>
+      <li>Mis 3 confirmaciones, las que opero hace más de 3 años, marcadas en un gráfico real.</li>
+      <li>Mi estrategia para pasar cuentas de fondeo de forma simple.</li>
+      <li>Mi bot de psicotrading, el que evita que sobreopere.</li>
+    </ul>
+    <div class="when">📅 Jueves 10 de diciembre · 19 hs (Argentina)</div>
+    <div class="times">🇦🇷🇨🇱🇺🇾 19 hs · 🇵🇪🇨🇴🇪🇨 17 hs · 🇲🇽 16 hs · 🇪🇸 23 hs</div>
+    <div class="row">
+      <a class="btn lima" href="/calendario">Agendar la clase</a>
+      <a class="btn ghost" style="color:#fff;border-color:#444" href="/">¿No te registraste? Registrate</a>
+    </div>
+  </section>
+
+  <p class="foot">Herramienta educativa. No es una recomendación de inversión.</p>
+</main>
+
+<script>
+(function () {
+  // Ventana de operación, en hora de Nueva York (lo que se toca si cambia el horario).
+  var VENTANA_NY = { desde: [9, 30], hasta: [11, 30] };
+  // Diferencia con Nueva York en diciembre (Nueva York en horario de invierno, UTC-5).
+  var PAISES = [
+    { id: "ar", n: "🇦🇷 Argentina", d: 2 }, { id: "cl", n: "🇨🇱 Chile", d: 2 }, { id: "uy", n: "🇺🇾 Uruguay", d: 2 },
+    { id: "pe", n: "🇵🇪 Perú", d: 0 }, { id: "co", n: "🇨🇴 Colombia", d: 0 }, { id: "ec", n: "🇪🇨 Ecuador", d: 0 },
+    { id: "mx", n: "🇲🇽 México", d: -1 }, { id: "es", n: "🇪🇸 España", d: 6 }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  function hhmm(h, m, d) { var x = ((h + d) % 24 + 24) % 24; return x + ":" + (m < 10 ? "0" : "") + m; }
+  var pais = "ar";
+  try { pais = localStorage.getItem("a1012-rutina-pais") || "ar"; } catch (e) {}
+  function pintarPais() {
+    var p = PAISES.filter(function (x) { return x.id === pais; })[0] || PAISES[0];
+    $("h-rango").textContent = hhmm(VENTANA_NY.desde[0], VENTANA_NY.desde[1], p.d) + " a " + hhmm(VENTANA_NY.hasta[0], VENTANA_NY.hasta[1], p.d) + " hs";
+    $("h-pais").textContent = "Hora de " + p.n.replace(/^\S+\s/, "") + ". En Nueva York: " + hhmm(VENTANA_NY.desde[0], VENTANA_NY.desde[1], 0) + " a " + hhmm(VENTANA_NY.hasta[0], VENTANA_NY.hasta[1], 0) + ".";
+    Array.prototype.forEach.call($("paises").children, function (b) { b.classList.toggle("sel", b.dataset.id === p.id); b.setAttribute("aria-pressed", b.dataset.id === p.id); });
+  }
+  PAISES.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pais"; b.dataset.id = p.id; b.textContent = p.n;
+    b.addEventListener("click", function () { pais = p.id; try { localStorage.setItem("a1012-rutina-pais", pais); } catch (e) {} pintarPais(); });
+    $("paises").appendChild(b);
+  });
+  pintarPais();
+
+  // Checklist del día: se guarda por fecha y se reinicia solo al día siguiente.
+  var hoy = new Date().toISOString().slice(0, 10);
+  var KEY = "a1012-rutina-" + hoy;
+  var marcados = {};
+  try { marcados = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  var cajas = document.querySelectorAll(".it input");
+  function actualizar() {
+    var n = 0;
+    Array.prototype.forEach.call(cajas, function (c) { c.closest(".it").classList.toggle("done", c.checked); if (c.checked) n++; });
+    $("progreso").textContent = n === cajas.length ? "Listo por hoy. Cerrá el gráfico. ✅" : n + " de " + cajas.length + " pasos hoy";
+  }
+  Array.prototype.forEach.call(cajas, function (c) {
+    c.checked = !!marcados[c.dataset.k];
+    c.addEventListener("change", function () {
+      marcados[c.dataset.k] = c.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(marcados)); } catch (e) {}
+      actualizar();
+    });
+  });
+  $("reset").addEventListener("click", function () {
+    marcados = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    Array.prototype.forEach.call(cajas, function (c) { c.checked = false; });
+    actualizar();
+  });
+  actualizar();
+})();
+</script>
+</body>
+</html>

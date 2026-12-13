@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B8F400">
+<title>Calculadora de riesgo para fondeo · Alan Miqueas</title>
+<meta name="description" content="Cuánto arriesgar por operación y qué lotaje usar en el oro para no quemar tu cuenta de fondeo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<link rel="stylesheet" href="/herramientas/estilo.css">
+<style>
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:4px}
+@media (max-width:520px){.res{grid-template-columns:1fr}}
+.kpi{background:var(--lima-soft);border-radius:12px;padding:14px 16px}
+.kpi .k{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-size:30px;font-weight:900;color:var(--ink-strong);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:14px;color:var(--muted)}
+.kpi.big{grid-column:1/-1;background:var(--negro);color:#fff}
+.kpi.big .k{color:var(--lima)}
+.kpi.big .v{color:#fff;font-size:40px}
+.kpi.big .d{color:#cfcfcf}
+.alerta{display:none;margin-top:12px;background:var(--rojo-soft);border-left:4px solid var(--rojo);border-radius:8px;padding:12px 14px;color:#7a0d18;font-weight:700}
+.alerta.on{display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{text-align:right;padding:10px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:900}
+tr.sel td{background:var(--lima-soft);font-weight:900;color:var(--ink-strong)}
+.quote{border-left:4px solid var(--lima);padding:4px 0 4px 14px;margin:0 0 12px;font-weight:700;color:var(--ink-strong)}
+</style>
+</head>
+<body>
+<div class="top">Clase en vivo y gratis · Jueves 10/12 · 19 hs (Argentina) · <a href="/calendario">Agendala</a></div>
+
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Herramienta 1 de 3 · Alan Miqueas</div>
+    <h1>Mi <mark>calculadora de riesgo</mark> para fondeo</h1>
+    <p class="lead">Cuánto arriesgar por operación y qué lotaje usar en el oro, <b>antes de entrar</b>. Y cuántas pérdidas seguidas aguanta tu cuenta antes de quemarla.</p>
+  </header>
+
+  <section class="card" aria-labelledby="t-datos">
+    <h2 id="t-datos">1. Los datos de tu cuenta</h2>
+    <p class="muted small">Los límites los encontrás en las reglas de tu empresa de fondeo.</p>
+    <div class="grid2">
+      <div>
+        <label class="f" for="cuenta">Tamaño de la cuenta</label>
+        <div class="field"><span class="u">USD</span><input id="cuenta" inputmode="decimal" autocomplete="off" value="10000"></div>
+      </div>
+      <div>
+        <label class="f" for="riesgo">Riesgo por operación<span class="hint">Lo que estás dispuesto a perder si salta el stop.</span></label>
+        <div class="field"><input id="riesgo" inputmode="decimal" autocomplete="off" value="1"><span class="u">%</span></div>
+      </div>
+      <div>
+        <label class="f" for="diario">Pérdida máxima diaria<span class="hint">Si no tiene, dejala vacía.</span></label>
+        <div class="field"><input id="diario" inputmode="decimal" autocomplete="off" value="5"><span class="u">%</span></div>
+      </div>
+      <div>
+        <label class="f" for="total">Pérdida máxima total</label>
+        <div class="field"><input id="total" inputmode="decimal" autocomplete="off" value="10"><span class="u">%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-stop">
+    <h2 id="t-stop">2. Dónde va tu stop</h2>
+    <p class="muted small">La distancia entre tu entrada y tu stop en el oro (XAUUSD).</p>
+    <label class="f" for="stop">Distancia del stop</label>
+    <div class="field">
+      <input id="stop" inputmode="decimal" autocomplete="off" value="5">
+      <select id="unidad" aria-label="Unidad del stop">
+        <option value="usd">dólares de precio</option>
+        <option value="pips">pips (0,10)</option>
+      </select>
+    </div>
+    <span class="hint">Ejemplo: si el stop está 5 dólares por debajo de tu entrada, poné 5 en "dólares de precio" (son 50 pips).</span>
+    <details style="margin-top:12px">
+      <summary class="small" style="cursor:pointer;font-weight:800">Valor del contrato (avanzado)</summary>
+      <p class="small muted" style="margin:8px 0">Por defecto, 1 lote = 100 onzas: cada dólar que se mueve el oro son 100 dólares por lote. Si tu empresa usa otro contrato, cambialo.</p>
+      <div class="field" style="max-width:280px"><span class="u">USD</span><input id="contrato" inputmode="decimal" autocomplete="off" value="100" aria-label="Dólares por lote por cada dólar de movimiento"><span class="u">por lote</span></div>
+    </details>
+  </section>
+
+  <section class="card" aria-live="polite" aria-labelledby="t-res">
+    <h2 id="t-res">3. Tu operación</h2>
+    <div class="res">
+      <div class="kpi big"><div class="k">Lotaje</div><div class="v" id="r-lotes">—</div><div class="d" id="r-lotes-d"></div></div>
+      <div class="kpi"><div class="k">Si salta el stop perdés</div><div class="v" id="r-usd">—</div><div class="d" id="r-usd-d"></div></div>
+      <div class="kpi"><div class="k">Pérdidas seguidas que aguantás</div><div class="v" id="r-seguidas">—</div><div class="d" id="r-seguidas-d"></div></div>
+    </div>
+    <div class="alerta" id="alerta"></div>
+  </section>
+
+  <section class="card" aria-labelledby="t-tabla">
+    <h2 id="t-tabla">El mismo stop, con distintos riesgos</h2>
+    <p class="muted small">Con tu cuenta y tu stop. La última columna es cuántas pérdidas seguidas aguanta la cuenta antes de tocar la pérdida máxima total.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Riesgo</th><th>Lotaje</th><th>Perdés</th><th>Pérdidas seguidas</th></tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Cómo la uso yo</h2>
+    <p class="quote">Antes de entrar, ya sé cuánto estoy arriesgando, dónde salgo si estoy equivocado y qué movimiento estoy buscando.</p>
+    <p>El problema casi nunca es la estrategia. Es improvisar: un día arriesgás 1%, al otro ves una entrada "demasiado buena" y arriesgás 3%. Perdés, abrís otra para recuperarla, y así.</p>
+    <p>Eso no es ejecutar una estrategia. Es apostar. Por eso: <b>el mismo riesgo en cada operación</b>, calculado antes de entrar, y una sola operación por día.</p>
+  </section>
+
+  <section class="clase" aria-labelledby="t-clase">
+    <div class="eyebrow">Clase en vivo y gratis</div>
+    <h2 id="t-clase">El jueves abro mi gráfico y te muestro cómo opero</h2>
+    <ul>
+      <li>Mis 3 confirmaciones, las que opero hace más de 3 años, marcadas en un gráfico real.</li>
+      <li>Mi estrategia para pasar cuentas de fondeo de forma simple.</li>
+      <li>Mi bot de psicotrading, el que evita que sobreopere.</li>
+    </ul>
+    <div class="when">📅 Jueves 10 de diciembre · 19 hs (Argentina)</div>
+    <div class="times">🇦🇷🇨🇱🇺🇾 19 hs · 🇵🇪🇨🇴🇪🇨 17 hs · 🇲🇽 16 hs · 🇪🇸 23 hs</div>
+    <div class="row">
+      <a class="btn lima" href="/calendario">Agendar la clase</a>
+      <a class="btn ghost" style="color:#fff;border-color:#444" href="/">¿No te registraste? Registrate</a>
+    </div>
+  </section>
+
+  <p class="foot">Herramienta educativa. No es una recomendación de inversión. Revisá siempre las reglas de tu empresa de fondeo.</p>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function num(id) {
+    var v = String($(id).value || "").trim().replace(/\s/g, "");
+    if (v.indexOf(",") !== -1) v = v.replace(/\./g, "").replace(",", ".");
+    var n = parseFloat(v);
+    return isFinite(n) ? n : NaN;
+  }
+  function fmt(n, d) { return n.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function usd(n) { return "USD " + fmt(n, n >= 100 ? 0 : 2); }
+  function lotes(cuenta, riesgoPct, stopUsd, contrato) {
+    var l = Math.floor((cuenta * riesgoPct / 100) / (stopUsd * contrato) * 100 + 1e-9) / 100;
+    return l;
+  }
+  function calc() {
+    var cuenta = num("cuenta"), riesgo = num("riesgo"), diario = num("diario"), total = num("total"),
+        contrato = num("contrato"), stop = num("stop");
+    if ($("unidad").value === "pips") stop = stop / 10;
+    var ok = cuenta > 0 && riesgo > 0 && stop > 0 && contrato > 0;
+    var al = $("alerta"); al.className = "alerta"; al.textContent = "";
+    if (!ok) {
+      ["r-lotes", "r-usd", "r-seguidas"].forEach(function (i) { $(i).textContent = "—"; });
+      ["r-lotes-d", "r-usd-d", "r-seguidas-d"].forEach(function (i) { $(i).textContent = ""; });
+      $("tabla").innerHTML = "";
+      return;
+    }
+    var l = lotes(cuenta, riesgo, stop, contrato);
+    var perdida = l * stop * contrato;
+    $("r-lotes").textContent = fmt(l, 2);
+    $("r-lotes-d").textContent = l > 0 ? "Redondeado hacia abajo, para no pasarte del riesgo." : "";
+    $("r-usd").textContent = perdida > 0 ? usd(perdida) : "—";
+    $("r-usd-d").textContent = perdida > 0 ? fmt(perdida / cuenta * 100, 2) + "% de la cuenta" : "";
+    var segTotal = total > 0 && perdida > 0 ? Math.floor(cuenta * total / 100 / perdida + 1e-9) : null;
+    var segDia = diario > 0 && perdida > 0 ? Math.floor(cuenta * diario / 100 / perdida + 1e-9) : null;
+    $("r-seguidas").textContent = segTotal === null ? "—" : String(segTotal);
+    $("r-seguidas-d").textContent = segTotal === null ? "Completá la pérdida máxima total." :
+      "antes de la pérdida máxima total" + (segDia !== null ? " · " + segDia + " en un mismo día" : "");
+
+    if (l <= 0) {
+      al.className = "alerta on";
+      al.textContent = "Con este stop, ni el lote mínimo (0,01) entra en tu riesgo. Achicá el stop o subí el riesgo.";
+    } else if (segDia !== null && segDia < 1) {
+      al.className = "alerta on";
+      al.textContent = "Con una sola operación perdida te pasás de la pérdida máxima diaria. Así se quema la cuenta en un día.";
+    } else if (segDia === 1) {
+      al.className = "alerta on";
+      al.textContent = "Con una sola operación perdida tocás la pérdida máxima diaria. No te queda margen para un error.";
+    }
+
+    var filas = [0.25, 0.5, 1, 2];
+    if (filas.indexOf(riesgo) === -1) filas.push(riesgo);
+    filas.sort(function (a, b) { return a - b; });
+    $("tabla").innerHTML = filas.map(function (r) {
+      var lx = lotes(cuenta, r, stop, contrato), px = lx * stop * contrato;
+      var sx = total > 0 && px > 0 ? Math.floor(cuenta * total / 100 / px + 1e-9) : "—";
+      return '<tr' + (r === riesgo ? ' class="sel"' : '') + '><td>' + fmt(r, r % 1 ? 2 : 0) + '%</td><td>' + fmt(lx, 2) +
+        '</td><td>' + (px > 0 ? usd(px) : "—") + '</td><td>' + sx + '</td></tr>';
+    }).join("");
+  }
+  ["cuenta", "riesgo", "diario", "total", "stop", "unidad", "contrato"].forEach(function (id) {
+    $(id).addEventListener("input", calc);
+    $(id).addEventListener("change", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

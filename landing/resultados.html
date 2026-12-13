@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#B8F400">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Resultados · Clase 10/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap">
+<style>
+:root{
+  --yellow:#B8F400; --blue:#151515; --blue-dark:#000000;
+  --ink:#333; --ink-strong:#111; --muted:#6B6B6B; --line:#E6E6E6;
+  --bg:#EDEDED; --card:#fff; --red:#E0352B; --green:#00A650;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05);
+  font-family:"Nunito Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:var(--yellow);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.top-in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:900;color:var(--ink-strong)}
+.brand small{font-weight:700;color:#3D5200;margin-left:6px}
+.link{margin-left:auto;background:none;border:0;padding:0;color:var(--blue-dark);font-weight:700;text-decoration:underline;font-size:14px}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 16px 60px}
+.login{max-width:360px;margin:12vh auto 0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.login h1{margin:0 0 4px;font-size:20px;font-weight:900;color:var(--ink-strong)}
+.login p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.input{width:100%;padding:10px 12px;border:1px solid #CFCFCF;border-radius:8px;background:#fff}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:800;background:var(--blue);color:#fff;margin-top:10px;width:100%}
+.err{color:var(--red);font-weight:700;font-size:13.5px;min-height:18px;margin-top:8px}
+
+.filtros{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.chip{border:1px solid #CFCFCF;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink-strong);border-color:var(--ink-strong);color:#fff}
+.rango{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rango input{width:auto;padding:6px 8px}
+.meta{color:var(--muted);font-size:12.5px;margin:4px 0 14px}
+
+h2{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.kpi{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px}
+.kpi .lbl{font-size:13px;font-weight:800;color:var(--muted)}
+.kpi .big{font-size:26px;font-weight:900;color:var(--ink-strong);line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .raw{font-size:13px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi.dest{border-top:4px solid var(--yellow)}
+.nota{font-size:13px;color:var(--muted);margin:8px 2px 0}
+
+.tabla{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+th{font-size:12px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:#FAFAFA}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:inherit}
+tr:last-child td{border-bottom:0}
+tr.top1 td{background:#F3FBDD}
+tr.top1 td:first-child::after{content:" 🏆"}
+td small{color:var(--muted);font-size:12px;margin-left:4px}
+.vacio{padding:24px;text-align:center;color:var(--muted)}
+details{margin-top:24px;color:var(--muted);font-size:13.5px}
+details summary{cursor:pointer;font-weight:800}
+details li{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><span class="brand">Resultados<small>Clase 10/12 · Trading AM</small></span><button class="link" id="salir" hidden>Salir</button></div></header>
+
+<section class="login" id="login" hidden>
+  <h1>Resultados de ventas</h1>
+  <p>Pantalla del dueño. Tiene una clave distinta a la del equipo.</p>
+  <form id="f"><input class="input" id="key" type="password" placeholder="Clave de resultados" autocomplete="current-password" required><button class="btn">Entrar</button></form>
+  <div class="err" id="err"></div>
+</section>
+
+<main class="wrap" id="app" hidden>
+  <div class="filtros" role="group" aria-label="Período">
+    <button class="chip" data-p="hoy">Hoy</button>
+    <button class="chip" data-p="ayer">Ayer</button>
+    <button class="chip" data-p="7d">Últimos 7 días</button>
+    <button class="chip" data-p="todo">Todo</button>
+    <span class="rango"><input class="input" type="date" id="desde" aria-label="Desde"> a <input class="input" type="date" id="hasta" aria-label="Hasta"></span>
+  </div>
+  <div class="meta" id="meta"></div>
+
+  <h2>Registros de la landing</h2>
+  <div class="grid" id="registros"></div>
+
+  <h2>Embudo de ventas</h2>
+  <div class="grid" id="embudo"></div>
+  <p class="nota" id="afuera"></p>
+
+  <h2>Actividad del equipo en el período</h2>
+  <div class="grid" id="actividad"></div>
+
+  <h2>Por SDR</h2>
+  <div class="tabla" id="sdr"></div>
+
+  <h2>Por closer</h2>
+  <div class="tabla" id="closer"></div>
+
+  <h2>Por persona: actividad del período</h2>
+  <div class="tabla" id="personas"></div>
+
+  <details>
+    <summary>Cómo se calcula cada número</summary>
+    <ul>
+      <li><b>Embudo:</b> los leads calificados que entraron en el período y todo lo que pasó con ellos, aunque haya pasado después.</li>
+      <li><b>Actividad:</b> lo que el equipo hizo en el período (llamadas, agendas, presentes, ventas), sea del lead que sea.</li>
+      <li><b>Contactados:</b> leads con al menos 1 llamada o que contestaron. <b>Tasa de contacto</b> = contactados / leads.</li>
+      <li><b>Pickup</b> = contestaron / contactados. <b>Llamadas promedio</b> = llamadas / contactados.</li>
+      <li><b>Conversación</b> = charlas de +2 min / contestaron. <b>Agenda</b> = agendados / contestaron.</li>
+      <li><b>Show-up</b> = se presentaron / agendados. <b>Cierre</b> = ventas / se presentaron.</li>
+      <li><b>Cash</b> = suma de montos cobrados de las ventas. <b>Ticket promedio</b> = cash / ventas.</li>
+      <li>Embudo acumulativo: si agendó, cuenta como contactado y como que contestó aunque el SDR no lo haya marcado. Ninguna tasa pasa del 100%.</li>
+      <li>Los marcados «No contar» y los que no pasaron el corte de calificación quedan afuera de las tasas y se informan aparte.</li>
+      <li>Los días son en hora de Argentina.</li>
+    </ul>
+  </details>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var TZ = "America/Argentina/Buenos_Aires", KEY = "", P = "hoy";
+  var $ = function(id){ return document.getElementById(id); };
+  var dia = new Intl.DateTimeFormat("en-CA", { timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit" });
+  var hora = new Intl.DateTimeFormat("es-AR", { timeZone:TZ, hour:"2-digit", minute:"2-digit", hour12:false });
+  function hoy(off){ return dia.format(new Date(Date.now() - (off || 0) * 864e5)); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+  function num(n){ return n == null ? "—" : Number(n).toLocaleString("es-AR"); }
+  function usd(n){ return n == null ? "—" : "USD " + Number(n).toLocaleString("es-AR", { maximumFractionDigits:0 }); }
+  function pct(t){ return t && t.pct != null ? String(t.pct).replace(".", ",") + "%" : "—"; }
+  function guardar(){ try { localStorage.setItem("resultados", JSON.stringify({ key:KEY, p:P })); } catch(e){} }
+  try { var v = JSON.parse(localStorage.getItem("resultados") || "{}"); KEY = v.key || ""; P = v.p || "hoy"; } catch(e){}
+
+  function rango(){
+    if (P === "hoy") return [hoy(0), hoy(0)];
+    if (P === "ayer") return [hoy(1), hoy(1)];
+    if (P === "7d") return [hoy(6), hoy(0)];
+    if (P === "todo") return [null, null];
+    return [$("desde").value || null, $("hasta").value || null];
+  }
+  function cargar(){
+    var r = rango(), qs = [];
+    if (r[0]) qs.push("desde=" + r[0]); if (r[1]) qs.push("hasta=" + r[1]);
+    document.querySelectorAll("[data-p]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.p === P)); });
+    if (P !== "rango") { $("desde").value = r[0] || ""; $("hasta").value = r[1] || ""; }
+    return fetch("/api/resultados" + (qs.length ? "?" + qs.join("&") : ""), { headers:{ "x-dash-key":KEY } })
+      .then(function(res){ return res.json().catch(function(){ return { ok:false }; }).then(function(j){ j.status = res.status; return j; }); })
+      .then(function(j){
+        if (j.status === 401) { KEY = ""; guardar(); return login(j.error); }
+        if (!j.ok) return falla(j.error || "No se pudo leer los datos (error " + j.status + ").");
+        $("login").hidden = true; $("app").hidden = false; $("salir").hidden = false;
+        pintar(j, r);
+      }).catch(function(){ falla("El servidor no respondió. Probá de nuevo en un minuto; si sigue, revisá los Logs de Vercel."); });
+  }
+  function kpi(lbl, big, raw, dest){
+    return '<div class="kpi' + (dest ? " dest" : "") + '"><div class="lbl">' + lbl + '</div><div class="big">' + big + "</div>" + (raw ? '<div class="raw">' + raw + "</div>" : "") + "</div>";
+  }
+  function deTxt(t){ return t ? num(t.n) + " de " + num(t.d) : ""; }
+  function pintar(j, r){
+    var per = !r[0] && !r[1] ? "Todo" : (r[0] === r[1] ? r[0] : (r[0] || "…") + " a " + (r[1] || "…"));
+    $("meta").textContent = "Período: " + per + " · actualizado " + hora.format(new Date()) + " · se actualiza solo cada 60 s";
+    var g = j.registros, e = j.embudo, a = j.actividad;
+    $("registros").innerHTML =
+      kpi("Registros completos", num(g.optins), g.incompletos ? num(g.incompletos) + " dejaron el formulario a la mitad" : "") +
+      kpi("Calificados", g.pctCalificado == null ? "—" : String(g.pctCalificado).replace(".", ",") + "%", num(g.calificados) + " de " + num(g.optins), true) +
+      kpi("No calificados", num(g.noCalificados), "Quedan afuera del War Room");
+    $("embudo").innerHTML =
+      kpi("Leads calificados", num(e.leads), j.sinAsignar ? num(j.sinAsignar) + " sin asignar" : "Todos asignados") +
+      kpi("Tasa de contacto", pct(e.tasas.contacto), deTxt(e.tasas.contacto) + " contactados") +
+      kpi("Pickup", pct(e.tasas.pickup), deTxt(e.tasas.pickup) + " contestaron") +
+      kpi("Llamadas promedio", e.dialsProm == null ? "—" : String(e.dialsProm).replace(".", ","), num(e.dials) + " llamadas a contactados") +
+      kpi("Conversación +2 min", pct(e.tasas.conversacion), deTxt(e.tasas.conversacion)) +
+      kpi("Tasa de agenda", pct(e.tasas.agenda), deTxt(e.tasas.agenda) + " agendaron", true) +
+      kpi("Show-up", pct(e.tasas.showup), deTxt(e.tasas.showup) + " se presentaron") +
+      kpi("Cierre", pct(e.tasas.cierre), deTxt(e.tasas.cierre) + " compraron", true) +
+      kpi("Cash cobrado", usd(e.cash), num(e.ventas) + (e.ventas === 1 ? " venta" : " ventas"), true) +
+      kpi("Ticket promedio", usd(e.aov), "");
+    $("afuera").textContent = e.noContar ? num(e.noContar) + " marcados «No contar» quedaron afuera de las tasas." : "";
+    $("actividad").innerHTML =
+      kpi("Llamadas hechas", num(a.dials)) + kpi("Agendas", num(a.agendas)) + kpi("Se presentaron", num(a.shows)) +
+      kpi("Ventas", num(a.ventas), usd(a.cash) + " cobrados", true);
+
+    $("sdr").innerHTML = tabla(j.porSdr, [["Leads","leads"],["Contactados","contacto"],["Pickup","pickup"],["Llam. prom.","dialsProm"],["Agenda","agenda"],["Show-up","showup"],["Cierre","cierre"],["Ventas","ventas"],["Cash","cash"]]);
+    $("closer").innerHTML = tabla(j.porCloser, [["Agendados","agendados"],["Show-up","showup"],["Cierre","cierre"],["Ventas","ventas"],["Cash","cash"],["Ticket prom.","aov"]]);
+    var pers = Object.keys(a.porPersona).map(function(n){ return Object.assign({ nombre:n }, a.porPersona[n]); }).sort(function(x, y){ return y.cash - x.cash || y.agendas - x.agendas; });
+    $("personas").innerHTML = pers.length ? "<table><thead><tr><th>Persona</th><th>Llamadas</th><th>Agendas</th><th>Presentes cargados</th><th>Ventas</th><th>Cash</th></tr></thead><tbody>" +
+      pers.map(function(p){ return "<tr><td>" + esc(p.nombre) + "</td><td>" + num(p.dials) + "</td><td>" + num(p.agendas) + "</td><td>" + num(p.shows) + "</td><td>" + num(p.ventas) + "</td><td>" + usd(p.cash) + "</td></tr>"; }).join("") + "</tbody></table>"
+      : '<div class="vacio">Sin actividad en el período.</div>';
+  }
+  function celda(row, k){
+    if (row.tasas[k]) return pct(row.tasas[k]) + "<small>" + num(row.tasas[k].n) + "/" + num(row.tasas[k].d) + "</small>";
+    if (k === "cash" || k === "aov") return usd(row[k]);
+    if (k === "dialsProm") return row.dialsProm == null ? "—" : String(row.dialsProm).replace(".", ",");
+    return num(row[k]);
+  }
+  function tabla(rows, cols){
+    if (!rows.length) return '<div class="vacio">Sin datos en el período.</div>';
+    return "<table><thead><tr><th>Nombre</th>" + cols.map(function(c){ return "<th>" + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function(r, i){ return '<tr class="' + (i === 0 && r.ventas > 0 ? "top1" : "") + '"><td>' + esc(r.nombre) + "</td>" + cols.map(function(c){ return "<td>" + celda(r, c[1]) + "</td>"; }).join("") + "</tr>"; }).join("") +
+      "</tbody></table>";
+  }
+  // Si algo falla, se ve en pantalla (antes quedaba escrito en una parte oculta)
+  function falla(msg){
+    if (!$("app").hidden) { $("meta").textContent = msg; return; }
+    login(msg);
+  }
+  function login(msg){ $("app").hidden = true; $("salir").hidden = true; $("login").hidden = false; $("err").textContent = msg || ""; $("key").focus(); }
+
+  $("f").addEventListener("submit", function(e){ e.preventDefault(); KEY = $("key").value.trim(); guardar(); cargar(); });
+  $("salir").addEventListener("click", function(){ KEY = ""; guardar(); login(); });
+  document.querySelectorAll("[data-p]").forEach(function(b){ b.addEventListener("click", function(){ P = b.dataset.p; guardar(); cargar(); }); });
+  ["desde","hasta"].forEach(function(id){ $(id).addEventListener("change", function(){ P = "rango"; guardar(); cargar(); }); });
+  setInterval(function(){ if (!$("app").hidden && !document.hidden) cargar(); }, 60000);
+  if (KEY) cargar(); else login();
+})();
+</script>
+</body>
+</html>

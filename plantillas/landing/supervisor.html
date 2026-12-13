@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Supervisión War Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&display=swap">
+<style>
+:root{
+  --yellow:#FFE600; --blue:#3483FA; --blue-dark:#2968C8;
+  --ink:#333; --ink-strong:#111; --muted:#737373; --line:#E6E6E6;
+  --bg:#EDEDED; --card:#fff; --red:#E0352B; --red-bg:#FDECEA; --green:#00A650; --green-bg:#E6F7EE;
+  --amber:#B26B00; --amber-bg:#FFF4D6; --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05);
+  font-family:"Nunito Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:var(--yellow);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:900;color:var(--ink-strong)}
+.brand small{font-weight:700;color:#5c5200;margin-left:6px}
+.right{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:13px;color:#5c5200;font-weight:700}
+.link{background:none;border:0;padding:0;color:var(--blue-dark);font-weight:800;text-decoration:underline;font-size:14px;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 80px}
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.login h1{margin:0 0 4px;font-size:20px;font-weight:900;color:var(--ink-strong)}
+.login p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.input{width:100%;padding:10px 12px;border:1px solid #CFCFCF;border-radius:8px;background:#fff}
+.btn{border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:800;padding:10px 16px;cursor:pointer}
+.full{width:100%;margin-top:10px}
+.err{color:var(--red);font-weight:700;font-size:14px;margin-top:8px}
+h2{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+.kpi b{display:block;font-size:28px;font-weight:900;color:var(--ink-strong);font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted);font-weight:700}
+.kpi.hot b{color:var(--red)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:800;background:#FAFAFA}
+td.n,th.n{text-align:right}
+tr.sel td{background:#FFFBD6}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#F7F7F7}
+.hot{color:var(--red);font-weight:900}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;background:#F0F0F0;color:#444}
+.tag.p1{background:var(--red);color:#fff}.tag.p2{background:var(--yellow);color:#111}.tag.p3{background:#E0E0E0;color:#444}
+.tag.red{background:var(--red-bg);color:var(--red)}.tag.green{background:var(--green-bg);color:var(--green)}.tag.amber{background:var(--amber-bg);color:var(--amber)}.tag.blue{background:#E8F1FE;color:var(--blue-dark)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters .input{width:auto;min-width:170px;flex:1}
+.notas{max-width:320px;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.sub{font-size:12px;color:var(--muted)}
+.foot{font-size:12px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="brand">Supervisión<small>War Room · {{NOMBRE_LANZAMIENTO}}</small></div>
+  <div class="right" id="right" hidden><span id="upd"></span><a class="link" href="/warroom">Ir al War Room</a><button class="link" id="salir">Salir</button></div>
+</div></div>
+
+<form class="login" id="login" hidden>
+  <h1>Supervisión del War Room</h1>
+  <p>Ves todos los leads y cuántos tiene cada uno. Solo lectura: acá no se cambia nada. Entrás con la clave de Resultados.</p>
+  <input class="input" id="key" type="password" placeholder="Clave de Resultados" autocomplete="current-password" required>
+  <button class="btn full">Entrar</button>
+  <div class="err" id="lerr"></div>
+</form>
+
+<main class="wrap" id="app" hidden>
+  <div class="kpis" id="kpis"></div>
+
+  <h2>SDR · quién tiene qué</h2>
+  <div class="card"><table id="t-sdr"></table></div>
+  <div class="foot">Tocá una fila para ver solo sus leads abajo. «Sin contactar» se pone en rojo cuando lleva más de 2 h asignado sin contacto.</div>
+
+  <h2>Closers · reuniones</h2>
+  <div class="card"><table id="t-closer"></table></div>
+
+  <h2>Leads</h2>
+  <div class="filters">
+    <select class="input" id="f-quien"></select>
+    <select class="input" id="f-estado">
+      <option value="">Todos los estados</option>
+      <option value="sin_asignar">Sin asignar</option>
+      <option value="sin_contactar">Sin contactar</option>
+      <option value="en_progreso">En progreso</option>
+      <option value="agendado">Agendado</option>
+      <option value="nutricion">Nutrición</option>
+      <option value="no_calificado">No calificado</option>
+      <option value="no_cuenta">No cuenta</option>
+    </select>
+    <input class="input" id="f-q" placeholder="Buscar nombre, mail, teléfono o notas">
+  </div>
+  <div class="card"><table id="t-leads"></table></div>
+  <div class="foot" id="cuenta"></div>
+</main>
+
+<script>
+(function(){
+  var TZ = "America/Argentina/Buenos_Aires";
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var fDia = new Intl.DateTimeFormat("en-CA", { timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit" });
+  var fCorta = new Intl.DateTimeFormat("es-AR", { timeZone:TZ, weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" });
+  var fHora = new Intl.DateTimeFormat("es-AR", { timeZone:TZ, hour:"2-digit", minute:"2-digit" });
+  var S = { key:"", leads:[], equipo:{ sdrs:[], closers:[] }, marca:{ opciones:[] }, quien:"", estado:"", q:"" };
+  try { var v = JSON.parse(localStorage.getItem("resultados") || "{}"); S.key = v.key || ""; } catch(e){}
+
+  function minutos(iso){ return (Date.now() - new Date(iso)) / 60000; }
+  function hace(iso){
+    if (!iso) return "—";
+    var m = Math.max(0, Math.round(minutos(iso)));
+    if (m < 60) return "hace " + m + " min";
+    var h = Math.floor(m / 60); if (h < 24) return "hace " + h + " h";
+    return "hace " + Math.floor(h / 24) + " d";
+  }
+  // Mismas reglas que el War Room
+  // Prioridad: sale de las opciones de api/_lib/marca.js (llegan con los leads, en j.marca).
+  // Busca en orden de prioridad (P1 primero) si la respuesta contiene el texto de la opción o un alias. Sin coincidencia: P3.
+  function prioridad(l){
+    var v = String(l.ventas_dia || "").toLowerCase();
+    var ops = ((S.marca && S.marca.opciones) || []).slice().sort(function(a, b){ return a.prioridad - b.prioridad; });
+    for (var i = 0; i < ops.length; i++) {
+      var textos = [ops[i].texto].concat(ops[i].alias || []);
+      for (var k = 0; k < textos.length; k++) {
+        var t = String(textos[k] || "").trim().toLowerCase();
+        if (t && v.indexOf(t) !== -1) return ops[i].prioridad;
+      }
+    }
+    return 3;
+  }
+  function noCuenta(l){ return !!(l.tracking || {}).no_contar; }
+  function agendado(l){ return l.agendo === true && !!l.assigned_closer && !!l.call_at; }
+  function estado(l){
+    if (noCuenta(l)) return "no_cuenta";
+    if (!l.assigned_sdr) return "sin_asignar";
+    if (l.calificado_real === false) return "no_calificado";
+    if (l.sdr_qualification === "nutricion") return "nutricion";
+    if (agendado(l)) return "agendado";
+    if (l.contacted !== true) return "sin_contactar";
+    return "en_progreso";
+  }
+  var EST = { sin_asignar:["Sin asignar","red"], sin_contactar:["Sin contactar","red"], en_progreso:["En progreso","blue"], agendado:["Agendado","green"],
+    nutricion:["Nutrición","amber"], no_calificado:["No calificado",""], no_cuenta:["No cuenta",""] };
+  function presento(l){ return l.show_up === true || ((l.tracking || {}).asistencia || {}).estado === "si"; }
+  function cerrada(l){ return l.outcome === "cerrado" || l.outcome === "no_cerrado" || l.show_up === false; }
+  function sinCargar(l){ return l.call_at && new Date(l.call_at) < Date.now() - 15 * 60000 && l.show_up == null && !presento(l); }
+  function vendido(l){ return l.outcome === "cerrado" && Number(l.monto) > 0; }
+  function llamadasHoy(l, quien){
+    var hoy = fDia.format(new Date());
+    return ((l.tracking || {}).dials_log || []).filter(function(d){ return d && d.at && fDia.format(new Date(d.at)) === hoy && (!quien || d.by === quien); }).length;
+  }
+
+  function cargar(){
+    return fetch("/api/supervisor", { headers:{ "x-dash-key":S.key } }).then(function(r){ return r.json().then(function(j){ return { r:r, j:j }; }); }).then(function(x){
+      if (!x.j.ok) throw new Error(x.j.error || "No se pudo leer");
+      S.leads = x.j.leads || []; S.equipo = x.j.equipo || S.equipo; S.marca = x.j.marca || S.marca;
+      $("upd").textContent = "actualizado " + fHora.format(new Date()) + " · se actualiza solo cada 60 s";
+      render();
+    });
+  }
+
+  function render(){
+    var L = S.leads, cuentan = L.filter(function(l){ return !noCuenta(l); });
+    var sinDueno = cuentan.filter(function(l){ return !l.assigned_sdr; });
+    var tarde = sinDueno.filter(function(l){ return minutos(l.created_at) > 30; }).length;
+    var prox = cuentan.filter(function(l){ return agendado(l) && !cerrada(l) && new Date(l.call_at) > Date.now(); }).length;
+    var ventas = cuentan.filter(vendido), cash = ventas.reduce(function(s, l){ return s + Number(l.monto || 0); }, 0);
+    var porP = [1,2,3].map(function(p){ return sinDueno.filter(function(l){ return prioridad(l) === p; }).length; });
+    $("kpis").innerHTML =
+      kpi(cuentan.length, "leads en el War Room") +
+      kpi(sinDueno.length, "sin asignar · P1 " + porP[0] + " · P2 " + porP[1] + " · P3 " + porP[2], sinDueno.length > 0) +
+      kpi(tarde, "sin dueño hace más de 30 min", tarde > 0) +
+      kpi(cuentan.filter(agendado).length, "agendados") +
+      kpi(prox, "reuniones por venir") +
+      kpi(ventas.length + " · USD " + cash.toLocaleString("es-AR"), "ventas y cash");
+
+    // SDR
+    var sdrs = S.equipo.sdrs.slice();
+    cuentan.forEach(function(l){ if (l.assigned_sdr && sdrs.indexOf(l.assigned_sdr) === -1) sdrs.push(l.assigned_sdr); });
+    var filasSdr = sdrs.map(function(n){
+      var m = cuentan.filter(function(l){ return l.assigned_sdr === n; });
+      var c = function(e){ return m.filter(function(l){ return estado(l) === e; }).length; };
+      var atrasados = m.filter(function(l){ return estado(l) === "sin_contactar" && minutos(l.assigned_at || l.created_at) > 120; }).length;
+      var ult = m.reduce(function(x, l){ return !x || l.updated_at > x ? l.updated_at : x; }, null);
+      return { n:n, total:m.length, sinc:c("sin_contactar"), atras:atrasados, prog:c("en_progreso"), ag:c("agendado"), nut:c("nutricion"), noc:c("no_calificado"),
+        contesto:m.filter(function(l){ return l.contacted === true; }).length, conv:m.filter(function(l){ return l.meaningful === true; }).length,
+        llam:m.reduce(function(s, l){ return s + (l.dials || 0); }, 0), hoy:L.reduce(function(s, l){ return s + llamadasHoy(l, n); }, 0), ult:ult };
+    });
+    $("t-sdr").innerHTML = "<tr><th>SDR</th><th class='n'>Asignados</th><th class='n'>Sin contactar</th><th class='n'>En progreso</th><th class='n'>Contestaron</th><th class='n'>Conv. +2 min</th><th class='n'>Agendados</th><th class='n'>Nutrición</th><th class='n'>No calif.</th><th class='n'>Llamadas</th><th class='n'>Llamadas hoy</th><th>Último movimiento</th></tr>" +
+      filasSdr.map(function(f){
+        return "<tr class='click" + (S.quien === f.n ? " sel" : "") + "' data-quien='" + esc(f.n) + "'><td><b>" + esc(f.n) + "</b></td><td class='n'>" + f.total + "</td><td class='n" + (f.atras ? " hot" : "") + "'>" + f.sinc + (f.atras ? " (" + f.atras + " +2 h)" : "") +
+          "</td><td class='n'>" + f.prog + "</td><td class='n'>" + f.contesto + "</td><td class='n'>" + f.conv + "</td><td class='n'>" + f.ag + "</td><td class='n'>" + f.nut + "</td><td class='n'>" + f.noc +
+          "</td><td class='n'>" + f.llam + "</td><td class='n'>" + f.hoy + "</td><td>" + hace(f.ult) + "</td></tr>";
+      }).join("") +
+      "<tr class='click" + (S.quien === "__libre" ? " sel" : "") + "' data-quien='__libre'><td><b>Sin asignar</b></td><td class='n" + (sinDueno.length ? " hot" : "") + "'>" + sinDueno.length + "</td><td colspan='10' class='sub'>P1 " + porP[0] + " · P2 " + porP[1] + " · P3 " + porP[2] + "</td></tr>";
+
+    // Closers
+    var closers = S.equipo.closers.slice();
+    cuentan.forEach(function(l){ if (l.assigned_closer && closers.indexOf(l.assigned_closer) === -1) closers.push(l.assigned_closer); });
+    $("t-closer").innerHTML = "<tr><th>Closer</th><th class='n'>Agendadas</th><th class='n'>Por venir</th><th>Próxima</th><th class='n'>Pasadas sin cargar</th><th class='n'>Se presentaron</th><th class='n'>No-show</th><th class='n'>Ventas</th><th class='n'>Cash (USD)</th></tr>" +
+      closers.map(function(n){
+        var m = cuentan.filter(function(l){ return l.assigned_closer === n && l.agendo === true; });
+        var futuras = m.filter(function(l){ return l.call_at && !cerrada(l) && new Date(l.call_at) > Date.now(); }).sort(function(a, b){ return a.call_at < b.call_at ? -1 : 1; });
+        var pend = m.filter(sinCargar).length, v = m.filter(vendido);
+        return "<tr><td><b>" + esc(n) + "</b></td><td class='n'>" + m.length + "</td><td class='n'>" + futuras.length + "</td><td>" + (futuras[0] ? esc(fCorta.format(new Date(futuras[0].call_at))) + " · " + esc(futuras[0].name) : "—") +
+          "</td><td class='n" + (pend ? " hot" : "") + "'>" + pend + "</td><td class='n'>" + m.filter(presento).length + "</td><td class='n'>" + m.filter(function(l){ return l.show_up === false; }).length +
+          "</td><td class='n'>" + v.length + "</td><td class='n'>" + v.reduce(function(s, l){ return s + Number(l.monto || 0); }, 0).toLocaleString("es-AR") + "</td></tr>";
+      }).join("");
+
+    // Filtro de quién
+    var opts = "<option value=''>Todo el equipo</option><option value='__libre'>Sin asignar</option>" + sdrs.map(function(n){ return "<option value='" + esc(n) + "'>SDR: " + esc(n) + "</option>"; }).join("") +
+      closers.map(function(n){ return "<option value='c:" + esc(n) + "'>Closer: " + esc(n) + "</option>"; }).join("");
+    if ($("f-quien").innerHTML !== opts) $("f-quien").innerHTML = opts;
+    $("f-quien").value = S.quien;
+
+    // Lista
+    var q = S.q.toLowerCase();
+    var lista = L.filter(function(l){
+      if (S.quien === "__libre" && l.assigned_sdr) return false;
+      if (S.quien && S.quien !== "__libre") {
+        if (S.quien.indexOf("c:") === 0) { if (l.assigned_closer !== S.quien.slice(2)) return false; }
+        else if (l.assigned_sdr !== S.quien) return false;
+      }
+      if (S.estado && estado(l) !== S.estado) return false;
+      if (q && [l.name, l.email, l.phone, l.notas].join(" ").toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    }).sort(function(a, b){ return prioridad(a) - prioridad(b) || (a.created_at < b.created_at ? 1 : -1); });
+    $("t-leads").innerHTML = "<tr><th>Lead</th><th>P</th><th>Respuesta</th><th>SDR</th><th>Estado</th><th class='n'>Llamadas</th><th>Closer · reunión</th><th>Entró</th><th>Notas</th></tr>" +
+      (lista.length ? lista.map(function(l){
+        var e = EST[estado(l)], t = l.tracking || {};
+        var tardeL = (estado(l) === "sin_asignar" && minutos(l.created_at) > 30) || (estado(l) === "sin_contactar" && minutos(l.assigned_at || l.created_at) > 120);
+        return "<tr><td><b>" + esc(l.name) + "</b><div class='sub'>" + esc(l.phone || "") + "</div></td><td><span class='tag p" + prioridad(l) + "'>P" + prioridad(l) + "</span></td><td>" + esc(l.ventas_dia || "—") + (t.p3 ? "<div class='sub'>P3: " + esc(t.p3.detalle || t.p3.origen || "") + "</div>" : "") +
+          "</td><td>" + esc(l.assigned_sdr || "—") + "</td><td><span class='tag " + e[1] + "'>" + e[0] + "</span>" + (tardeL ? " <span class='hot'>!</span>" : "") + (vendido(l) ? " <span class='tag green'>Vendido</span>" : "") +
+          "</td><td class='n'>" + (l.dials || 0) + "</td><td>" + (l.assigned_closer ? esc(l.assigned_closer) + (l.call_at ? "<div class='sub'>" + esc(fCorta.format(new Date(l.call_at))) + "</div>" : "") : "—") +
+          "</td><td>" + hace(l.created_at) + "</td><td class='notas' title='" + esc(l.notas || "") + "'>" + esc(l.notas || "") + "</td></tr>";
+      }).join("") : "<tr><td colspan='9' class='sub'>No hay leads con esos filtros.</td></tr>");
+    $("cuenta").textContent = lista.length + (lista.length === 1 ? " lead" : " leads") + " con estos filtros. Los «No cuenta» no suman en los números de arriba.";
+  }
+  function kpi(v, t, hot){ return "<div class='kpi" + (hot ? " hot" : "") + "'><b>" + esc(v) + "</b><span>" + esc(t) + "</span></div>"; }
+
+  function entrar(){
+    $("login").hidden = true; $("app").hidden = false; $("right").hidden = false;
+    cargar().catch(function(e){ salir(); $("lerr").textContent = e.message; });
+  }
+  function salir(){ $("app").hidden = true; $("right").hidden = true; $("login").hidden = false; }
+
+  $("login").addEventListener("submit", function(e){
+    e.preventDefault(); S.key = $("key").value.trim(); $("lerr").textContent = "";
+    cargar().then(function(){
+      try { var v = JSON.parse(localStorage.getItem("resultados") || "{}"); v.key = S.key; localStorage.setItem("resultados", JSON.stringify(v)); } catch(err){}
+      $("login").hidden = true; $("app").hidden = false; $("right").hidden = false;
+    }).catch(function(err){ $("lerr").textContent = err.message; });
+  });
+  $("salir").addEventListener("click", function(){ S.key = ""; try { var v = JSON.parse(localStorage.getItem("resultados") || "{}"); delete v.key; localStorage.setItem("resultados", JSON.stringify(v)); } catch(e){} salir(); });
+  $("t-sdr").addEventListener("click", function(e){ var tr = e.target.closest("tr[data-quien]"); if (!tr) return; S.quien = S.quien === tr.dataset.quien ? "" : tr.dataset.quien; render(); $("t-leads").scrollIntoView({ behavior:"smooth", block:"start" }); });
+  $("f-quien").addEventListener("change", function(){ S.quien = this.value; render(); });
+  $("f-estado").addEventListener("change", function(){ S.estado = this.value; render(); });
+  $("f-q").addEventListener("input", function(){ S.q = this.value; render(); });
+  setInterval(function(){ if (!$("app").hidden && !document.hidden) cargar().catch(function(){}); }, 60000);
+
+  if (S.key) entrar(); else $("login").hidden = false;
+})();
+</script>
+</body>
+</html>

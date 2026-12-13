@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Atribución · {{NOMBRE_LANZAMIENTO}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap">
+<style>
+:root{
+  --yellow:#FFE600; --blue:#3483FA; --blue-dark:#2968C8;
+  --ink:#333; --ink-strong:#111; --muted:#6B6B6B; --line:#E6E6E6;
+  --bg:#EDEDED; --card:#fff; --red:#E0352B; --amber-bg:#FFF4D6; --amber:#8A5300;
+  --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05);
+  font-family:"Nunito Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:var(--yellow);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:900;color:var(--ink-strong)}
+.brand small{font-weight:700;color:#5c5200;margin-left:6px}
+.link{margin-left:auto;background:none;border:0;padding:0;color:var(--blue-dark);font-weight:700;text-decoration:underline;font-size:14px}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 60px}
+.login{max-width:360px;margin:12vh auto 0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.login h1{margin:0 0 4px;font-size:20px;font-weight:900;color:var(--ink-strong)}
+.login p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.input{width:100%;padding:10px 12px;border:1px solid #CFCFCF;border-radius:8px;background:#fff}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:800;background:var(--blue);color:#fff;margin-top:10px;width:100%}
+.err{color:var(--red);font-weight:700;font-size:13.5px;min-height:18px;margin-top:8px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.chip{border:1px solid #CFCFCF;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink-strong);border-color:var(--ink-strong);color:#fff}
+.rango{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rango input{width:auto;padding:6px 8px}
+.meta{color:var(--muted);font-size:12.5px;margin:4px 0 12px}
+.aviso{background:var(--amber-bg);color:var(--amber);border-radius:var(--radius);padding:10px 14px;font-size:14px;margin-bottom:10px}
+.aviso b{color:#5C3700}
+h2{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px}
+.kpi .lbl{font-size:13px;font-weight:800;color:var(--muted)}
+.kpi .big{font-size:24px;font-weight:900;color:var(--ink-strong);line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .raw{font-size:13px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi.dest{border-top:4px solid var(--yellow)}
+.tabla{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line);font-size:13.5px;white-space:nowrap}
+th{font-size:11.5px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;background:#FAFAFA;cursor:pointer;user-select:none}
+th[aria-sort="descending"]::after{content:" ↓"} th[aria-sort="ascending"]::after{content:" ↑"}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff;max-width:300px;white-space:normal;min-width:180px}
+th:first-child{background:#FAFAFA}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--muted);font-size:11.5px}
+td.hi{background:#FFFBD6}
+.vacio{padding:24px;text-align:center;color:var(--muted)}
+details{margin-top:24px;color:var(--muted);font-size:13.5px}
+details summary{cursor:pointer;font-weight:800}
+details li{margin:4px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><span class="brand">Atribución<small>{{NOMBRE_LANZAMIENTO}} · {{NOMBRE_MARCA}}</small></span><button class="link" id="salir" hidden>Salir</button></div></header>
+
+<section class="login" id="login" hidden>
+  <h1>Atribución de anuncios</h1>
+  <p>Qué anuncio trae leads con plata, agendas y ventas. Misma clave que Resultados.</p>
+  <form id="f"><input class="input" id="key" type="password" placeholder="Clave" autocomplete="current-password" required><button class="btn">Entrar</button></form>
+  <div class="err" id="err"></div>
+</section>
+
+<main class="wrap" id="app" hidden>
+  <div class="filtros" role="group" aria-label="Período">
+    <button class="chip" data-p="hoy">Hoy</button>
+    <button class="chip" data-p="ayer">Ayer</button>
+    <button class="chip" data-p="7d">Últimos 7 días</button>
+    <button class="chip" data-p="todo">Todo</button>
+    <span class="rango"><input class="input" type="date" id="desde" aria-label="Desde"> a <input class="input" type="date" id="hasta" aria-label="Hasta"></span>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div id="avisos"></div>
+
+  <h2>Totales de pauta</h2>
+  <div class="grid" id="totales"></div>
+
+  <h2>Día por día</h2>
+  <div class="tabla" id="dias"></div>
+
+  <h2>Por anuncio</h2>
+  <div class="tabla" id="anuncios"></div>
+
+  <h2>Por campaña</h2>
+  <div class="tabla" id="campanas"></div>
+
+  <h2>Por fuente (todos los leads)</h2>
+  <div class="tabla" id="fuentes"></div>
+
+  <details>
+    <summary>Cómo leer este panel</summary>
+    <ul>
+      <li><b>CPL calificado</b> (gasto / calificados de pauta) es la métrica que manda: escalá lo que la baja.</li>
+      <li><b>% calificado por día</b> es la alarma temprana: si cae y el CPL sigue bien, Meta está trayendo gente que no vende.</li>
+      <li>CPL, CPL calificado, % calificado y conversión se calculan <b>solo sobre leads de pauta</b> (utm_medium=paid o de Meta), igual que Ads Manager. Los que no vienen de pauta y los manuales están en «Por fuente».</li>
+      <li>Agendas, ventas y cash son de los leads calificados que entraron en el período, aunque hayan comprado después.</li>
+      <li>Diferencias de 10 a 30% con Ads Manager en cantidad de leads son normales: Meta cuenta solo lo que atribuye a un anuncio; esta base cuenta todos.</li>
+      <li>«Sin anuncio identificable»: leads de pauta sin <code>utm_content={{ad.id}}</code>. Revisá los parámetros de URL de los anuncios.</li>
+      <li>El gasto se suma solo de las campañas que contienen el prefijo cargado en <code>META_CAMPAIGN_PREFIX</code>.</li>
+    </ul>
+  </details>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var TZ = "America/Argentina/Buenos_Aires", KEY = "", P = "todo", DATA = null, ORDEN = {};
+  var $ = function(id){ return document.getElementById(id); };
+  var dia = new Intl.DateTimeFormat("en-CA", { timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit" });
+  var hora = new Intl.DateTimeFormat("es-AR", { timeZone:TZ, hour:"2-digit", minute:"2-digit", hour12:false });
+  function hoy(off){ return dia.format(new Date(Date.now() - (off || 0) * 864e5)); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+  function num(n, d){ return n == null ? "—" : Number(n).toLocaleString("es-AR", { maximumFractionDigits: d == null ? 0 : d }); }
+  function usd(n, d){ return n == null ? "—" : "USD " + num(n, d == null ? 2 : d); }
+  function pct(n){ return n == null ? "—" : num(n, 1) + "%"; }
+  function x(n){ return n == null ? "—" : num(n, 2) + "x"; }
+  function guardar(){ try { localStorage.setItem("atribucion", JSON.stringify({ key:KEY, p:P })); } catch(e){} }
+  try { var v = JSON.parse(localStorage.getItem("atribucion") || localStorage.getItem("resultados") || "{}"); KEY = v.key || ""; P = v.p || "todo"; } catch(e){}
+
+  function rango(){
+    if (P === "hoy") return [hoy(0), hoy(0)];
+    if (P === "ayer") return [hoy(1), hoy(1)];
+    if (P === "7d") return [hoy(6), hoy(0)];
+    if (P === "todo") return [null, null];
+    return [$("desde").value || null, $("hasta").value || null];
+  }
+  function cargar(){
+    var r = rango(), qs = [];
+    if (r[0]) qs.push("desde=" + r[0]); if (r[1]) qs.push("hasta=" + r[1]);
+    document.querySelectorAll("[data-p]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.p === P)); });
+    return fetch("/api/atribucion" + (qs.length ? "?" + qs.join("&") : ""), { headers:{ "x-dash-key":KEY } })
+      .then(function(res){ return res.json().catch(function(){ return { ok:false }; }).then(function(j){ j.status = res.status; return j; }); })
+      .then(function(j){
+        if (j.status === 401) { KEY = ""; guardar(); return login(j.error); }
+        if (!j.ok) return falla(j.error || "No se pudo leer los datos (error " + j.status + ").");
+        $("login").hidden = true; $("app").hidden = false; $("salir").hidden = false;
+        if (P !== "rango") { $("desde").value = j.periodo.desde || ""; $("hasta").value = j.periodo.hasta || ""; }
+        DATA = j; pintar();
+      }).catch(function(){ falla("El servidor no respondió. Probá de nuevo en un minuto; si sigue, revisá los Logs de Vercel."); });
+  }
+  function kpi(lbl, big, raw, dest){
+    return '<div class="kpi' + (dest ? " dest" : "") + '"><div class="lbl">' + lbl + '</div><div class="big">' + big + "</div>" + (raw ? '<div class="raw">' + raw + "</div>" : "") + "</div>";
+  }
+  function pintar(){
+    var j = DATA, t = j.totales, m = j.meta;
+    $("meta").textContent = "Período: " + j.periodo.desde + " a " + j.periodo.hasta + " · cuentas " + m.cuenta + (m.prefijo ? " · campañas con «" + m.prefijo + "»" : "") + (m.cambio ? " · gasto en pesos pasado a USD a $" + Math.round(m.cambio.valor).toLocaleString("es-AR") + " (" + m.cambio.fuente + ")" : "") + " · actualizado " + hora.format(new Date());
+    var av = "";
+    if (!m.conectado) av += '<div class="aviso"><b>Sin datos de gasto de Meta.</b> ' + esc(m.motivo) + ". El panel agrupa leads, agendas y ventas igual; las columnas de gasto aparecen cuando esté conectado.</div>";
+    if (m.conectado && m.aviso) av += '<div class="aviso"><b>Falta una cuenta.</b> ' + esc(m.aviso) + "</div>";
+    if (!m.conectado) {} else if (!m.prefijo) av += '<div class="aviso"><b>Sin prefijo de campañas:</b> se está sumando el gasto de <b>toda</b> la cuenta publicitaria. Cargá <code>META_CAMPAIGN_PREFIX</code> en Vercel.</div>';
+    if (t.sinAnuncio) av += '<div class="aviso"><b>' + num(t.sinAnuncio) + (t.sinAnuncio === 1 ? " lead" : " leads") + " de pauta sin anuncio identificable.</b> Revisá que los anuncios tengan <code>utm_content={{ad.id}}</code> en los parámetros de URL.</div>";
+    $("avisos").innerHTML = av;
+    $("totales").innerHTML =
+      kpi("Inversión", usd(t.gasto), m.conectado ? num(t.impresiones) + " impresiones" : "Sin conectar") +
+      kpi("CPM", usd(t.cpm), "") + kpi("CTR", pct(t.ctr), "clics al link / impresiones") +
+      kpi("Conversión de landing", pct(t.conversion), num(t.leadsPauta) + " leads / " + num(t.vistas) + " vistas") +
+      kpi("Leads de pauta", num(t.leadsPauta), num(t.leadsTotales) + " leads en total") +
+      kpi("CPL", usd(t.cpl), "") +
+      kpi("% calificado", pct(t.pctCalificado), num(t.calificadosPauta) + " de " + num(t.leadsPauta), true) +
+      kpi("CPL calificado", usd(t.cplCalificado), "La que manda", true) +
+      kpi("Costo por agenda", usd(t.costoAgenda), num(t.agendas) + (t.agendas === 1 ? " agenda" : " agendas")) +
+      kpi("CPA (costo por venta)", usd(t.cpa), num(t.ventas) + (t.ventas === 1 ? " venta" : " ventas"), true) +
+      kpi("ROAS", x(t.roas), usd(t.cash, 0) + " cobrados", true);
+    $("dias").innerHTML = tabla("dias", j.porDia, [
+      ["Día","dia","t"],["Inversión","gasto","usd"],["Leads","leads","n"],["CPL","cpl","usd"],["Calificados","calificados","n"],["% calif.","pctCalificado","pct"],
+      ["CPL calif.","cplCalificado","usd"],["CPM","cpm","usd"],["CTR","ctr","pct"],["Conv. landing","conversion","pct"]], "dia");
+    var colsAd = [["Anuncio","anuncio","ad"],["Inversión","gasto","usd"],["Leads","leads","n"],["CPL","cpl","usd"],["Calif.","calificados","n"],["CPL calif.","cplCalificado","usd"],
+      ["% calif.","pctCalificado","pct"],["Agendas","agendas","n"],["Costo agenda","costoAgenda","usd"],["Ventas","ventas","n"],["CPA","cpa","usd"],["Cash","cash","usd0"],["ROAS","roas","x"]];
+    $("anuncios").innerHTML = tabla("anuncios", j.porAnuncio, colsAd, "gasto");
+    $("campanas").innerHTML = tabla("campanas", j.porCampana, [["Campaña","campana","t"]].concat(colsAd.slice(1)), "gasto");
+    $("fuentes").innerHTML = tabla("fuentes", j.porFuente, [["Fuente","fuente","t"],["Leads","leads","n"],["Calificados","calificados","n"],["% calif.","pctCalificado","pct"],["Agendas","agendas","n"],["Ventas","ventas","n"],["Cash","cash","usd0"]], "leads");
+  }
+  function celda(r, c){
+    var v = r[c[1]];
+    if (c[2] === "ad") {
+      if (r.ad_id === "sin-anuncio") return "<b>Sin anuncio identificable</b><small>leads de pauta sin utm_content</small>";
+      return "<b>" + esc(r.anuncio || "Anuncio " + r.ad_id) + "</b><small>" + esc((r.campana || "") + (r.ad_id ? " · " + r.ad_id : "")) + "</small>";
+    }
+    if (c[2] === "t") return esc(v);
+    if (c[2] === "usd") return usd(v); if (c[2] === "usd0") return usd(v, 0);
+    if (c[2] === "pct") return pct(v); if (c[2] === "x") return x(v);
+    return num(v);
+  }
+  function tabla(id, rows, cols, def){
+    if (!rows.length) return '<div class="vacio">Sin datos en el período.</div>';
+    var o = ORDEN[id] || { k:def, dir: id === "dias" ? 1 : -1 };
+    var arr = rows.slice().sort(function(a, b){
+      var x1 = a[o.k], x2 = b[o.k];
+      if (x1 == null && x2 == null) return 0; if (x1 == null) return 1; if (x2 == null) return -1;
+      return (x1 < x2 ? -1 : x1 > x2 ? 1 : 0) * o.dir;
+    });
+    // Mejor CPL calificado del grupo (solo filas con calificados) resaltado
+    var mejor = null;
+    rows.forEach(function(r){ if (r.cplCalificado != null && (mejor == null || r.cplCalificado < mejor)) mejor = r.cplCalificado; });
+    return '<table><thead><tr>' + cols.map(function(c){
+      return '<th data-t="' + id + '" data-k="' + c[1] + '"' + (o.k === c[1] ? ' aria-sort="' + (o.dir > 0 ? "ascending" : "descending") + '"' : "") + ">" + c[0] + "</th>";
+    }).join("") + "</tr></thead><tbody>" + arr.map(function(r){
+      return "<tr>" + cols.map(function(c){ return '<td' + (c[1] === "cplCalificado" && mejor != null && r.cplCalificado === mejor && rows.length > 1 ? ' class="hi"' : "") + ">" + celda(r, c) + "</td>"; }).join("") + "</tr>";
+    }).join("") + "</tbody></table>";
+  }
+  // Si algo falla, se ve en pantalla (antes quedaba escrito en una parte oculta)
+  function falla(msg){
+    if (!$("app").hidden) { $("meta").textContent = msg; return; }
+    login(msg);
+  }
+  function login(msg){ $("app").hidden = true; $("salir").hidden = true; $("login").hidden = false; $("err").textContent = msg || ""; $("key").focus(); }
+
+  document.addEventListener("click", function(e){
+    var th = e.target.closest("th[data-k]"); if (!th || !DATA) return;
+    var id = th.dataset.t, k = th.dataset.k, o = ORDEN[id];
+    ORDEN[id] = { k:k, dir: o && o.k === k ? -o.dir : -1 };
+    pintar();
+  });
+  $("f").addEventListener("submit", function(e){ e.preventDefault(); KEY = $("key").value.trim(); guardar(); cargar(); });
+  $("salir").addEventListener("click", function(){ KEY = ""; guardar(); login(); });
+  document.querySelectorAll("[data-p]").forEach(function(b){ b.addEventListener("click", function(){ P = b.dataset.p; guardar(); cargar(); }); });
+  ["desde","hasta"].forEach(function(id){ $(id).addEventListener("change", function(){ P = "rango"; guardar(); cargar(); }); });
+  setInterval(function(){ if (!$("app").hidden && !document.hidden) cargar(); }, 120000);
+  if (KEY) cargar(); else login();
+})();
+</script>
+</body>
+</html>
