@@ -1,85 +1,45 @@
-# Reel — Así logro retirar operando solo una hora al día
+# Reel: así logro retirar operando solo una hora al día
 
-**Formato:** Pizarra / Alan graba la pantalla de TradingView (Nasdaq) → cierre en selfie · ~55 s
-**Tipo:** Solución · **Ángulo:** Poco tiempo + estrategia simple de 3 confirmaciones
-**CTA:** HORA
+Formato: Alan graba la pantalla de TradingView (Nasdaq) y cierra en selfie, ~50 s.
+Tipo: Solución. Ángulo: poco tiempo + estrategia de 3 confirmaciones. CTA: HORA.
+Versión 3 (13/12/26), reescrita con el skill humanizer a pedido del usuario.
 
-## Hooks alternativos
-1. Así logro retirar todos los días operando solo una hora al día. (el pedido)
-2. Abro el gráfico a las 9:30. A las 10:30 lo cierro. Y retiro igual.
-3. Si operás más de una hora al día, ya sé por qué no retirás.
+```
+CARTEL EN PANTALLA: ASÍ RETIRO OPERANDO SOLO 1 HORA AL DÍA ⏱️
 
-## Guion
+[FORMATO: ALAN GRABANDO LA PANTALLA DE TRADINGVIEW CON EL CELULAR]
 
-CARTEL: ASÍ RETIRO OPERANDO 1 HORA AL DÍA ⏱️
-[EDITOR: CRONÓMETRO DE 60:00 EN LA ESQUINA, CORRIENDO HACIA ATRÁS TODO EL VIDEO]
+Así logro retirar todos los días operando solamente una hora al día.
 
-HOOK
-Así logro retirar todos los días operando solo una hora al día.
+Abro el gráfico a las 9:30 de Nueva York, lo cierro a las 10:30 y sigo con mi día.
 
-PICO
-Abro el gráfico a las 9:30.
-A las 10:30 lo cierro.
-Y en el medio pasa esto.
-[EDITOR: COMPROBANTES DE RETIRO, UNO POR GOLPE, SFX KA-CHING EN CADA UNO]
-Este retiro de X dólares.
-Este de X.
-Este de X.
-Sin Smart Money. Sin ICT. Sin ocho horas mirando velas.
+Con eso hice retiros como este de X dólares, este de X y este otro de X.
 
-VALOR
-Busco tres cosas. Solo tres.
-Si falta una, cierro la compu.
+[EDITOR: MOSTRAR LOS COMPROBANTES MIENTRAS LOS NOMBRA + SFX KA-CHING]
 
-Una.
-Que el Nasdaq se encierre.
-Marco el techo. Marco el piso.
-[ALAN: MARCAR EL RANGO EN TRADINGVIEW]
-Acá la mayoría ya entró.
-Yo no toco nada.
-Porque falta la trampa.
+No uso Smart Money ni ICT. En el Nasdaq busco tres cosas, y si falta una no opero.
 
-Dos.
-El precio rompe un extremo…
-parece que se va…
-y vuelve para adentro.
-[ALAN: SEÑALAR LA FALSA RUPTURA]
-Manipulación.
-Acá es donde a vos te saca por stop.
-Y yo todavía no entro.
+Primero espero que el precio se quede encerrado en una zona. Marco el máximo y el mínimo y me quedo quieto, aunque la mayoría ya está entrando.
 
-Tres. La que cambia todo.
-Quiero ver al precio salir disparado para el lado contrario.
-Expansión.
-Ahí sí.
-Stop detrás de la trampa. Take profit a cuatro veces lo que arriesgo.
-[MOSTRAR TRADE CORRIENDO HASTA EL TP + SFX KA-CHING]
-[EDITOR: FRENAR EL CRONÓMETRO EN PANTALLA]
+[ALAN MARCA EL RANGO EN TRADINGVIEW]
 
-No necesito más horas.
-Necesito menos decisiones.
-Cada hora de más frente al gráfico es una entrada que no tenías que tomar.
+Después espero que rompa uno de los extremos y vuelva para adentro. Esa falsa ruptura es la manipulación, y es donde a casi todos los saca por stop.
 
-Ahora, ojo.
-Hay un detalle en la primera vela de las 9:30
-que si no lo filtrás, te come la cuenta.
+[ALAN SEÑALA LA FALSA RUPTURA]
 
-CTA
+Ahí tampoco entro. Espero que el precio salga con fuerza para el lado contrario, que es la expansión, y recién en ese momento busco la entrada: stop detrás de la falsa ruptura y take profit a cuatro veces lo que arriesgo.
+
+[MOSTRAR LA OPERACIÓN LLEGANDO AL TP + SFX KA-CHING]
+
+Si me quedo más tiempo frente al gráfico, termino tomando entradas que no cumplen las tres. Por eso opero una hora y cierro.
+
+Hay un detalle más en la primera vela de las 9:30. Si no lo filtrás, te come la cuenta.
+
 [ALAN PASA A MODO SELFIE]
-Grabé una clase con ese filtro y el horario exacto que uso.
-Comentá HORA y te la mando por privado.
 
-## Por qué cada bloque engancha
-- **Cronómetro en pantalla:** el espectador mira cuánto le queda a Alan; es una cuenta regresiva que lo mantiene hasta el final.
-- **"Abro a las 9:30 / cierro a las 10:30":** convierte "una hora" en una imagen concreta.
-- **Retiros por golpe con SFX:** tres recompensas seguidas en los primeros 10 segundos.
-- **"Si falta una, cierro la compu":** regla corta y mecánica; deja esperando cuáles son las tres.
-- **Open loops entre pasos:** "Porque falta la trampa" / "Y yo todavía no entro" / "La que cambia todo". Ninguno cierra hasta el siguiente.
-- **"Acá es donde a vos te saca por stop":** le habla de su dolor en el medio del valor.
-- **"Más horas / menos decisiones":** la creencia nueva en dos líneas.
-- **Hueco concreto:** "la primera vela de las 9:30". El recurso de la CTA lo cierra.
+Grabé una clase donde explico ese filtro y el horario exacto que uso. Comentá HORA y te la mando por privado en menos de un minuto.
+```
 
-## A confirmar con Alan
-- "Retirar **todos los días**": ¿es literal? Si los retiros son semanales, cambiar a "todas las semanas". En el Sheet los reels dicen "retiros todas las semanas".
-- Horario 9:30–10:30 (apertura de NY) y ratio 1:4: salen del reel de NQ de Nov Sem 4.
-- El "detalle de la primera vela" tiene que existir y estar en la clase que se manda: el reel de Nov Sem 4 dice que no opera la primera ruptura de las 9:30.
+Descripción: Comenta HORA ⤵️
+
+A confirmar con Alan: si "retirar todos los días" es literal (en el Sheet los reels dicen "todas las semanas"), el horario 9:30 a 10:30, el ratio 1:4 y el detalle de la primera vela.
