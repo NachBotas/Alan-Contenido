@@ -100,3 +100,5 @@ nunca un número, caso ni ejemplo.
 - Nunca reemplazar contenido existente: solo completar las filas vacías de la semana indicada en la columna A (ej. "Dic Sem 3").
 - 2 contenidos por día, de lunes a domingo (columna B, valores del desplegable: Lunes, Martes, Miercoles, Jueves, Viernes, Sabado, Domingo).
 - Horas (columna C) en formato 24 h: primer contenido del día 17:00, segundo 21:00. Siempre en **negrita** y con fuente **Poppins**.
+- No alterar el alto de las filas ni el ancho de las columnas. Escribir solo valores; si una escritura cambia el alto, devolverlo a 22 px.
+- Si el equipo corrigió el texto de una celda, no reescribirlo: solo agregar lo que se pida.

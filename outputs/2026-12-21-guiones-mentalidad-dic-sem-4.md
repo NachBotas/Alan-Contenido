@@ -1,3 +1,5 @@
+> Nota: la fila 404 la corrigió el equipo en el Sheet; la versión final es la del Sheet.
+
 # Guiones de mentalidad · Dic Sem 4 (formato Clip)
 
 ## Fila 401
@@ -32,7 +34,7 @@ Yo llevo más de tres años operando la misma estrategia. No es la única que fu
 
 Así que si pasaron años y seguís igual, no te falta otra estrategia. Te falta quedarte con una.
 
-Si querés ver cuál es la que uso yo, comentá GUÍA y te la mando.
+[EDITOR: AL FINAL, PANTALLA NEGRA CON EL TEXTO: "No estás solo. Si querés unirte a la comunidad, andá a la bio de mi perfil."]
 
 ---
 
@@ -74,7 +76,7 @@ Hoy busco tres cosas en el gráfico. Si están las tres, entro. Si falta una, no
 
 Así que antes de trabajar tu psicotrading, fijate si tu estrategia te deja estar tranquilo.
 
-Si querés ver las tres cosas que busco, comentá GUÍA y te las mando.
+[EDITOR: AL FINAL, PANTALLA NEGRA CON EL TEXTO: "No estás solo. Si querés unirte a la comunidad, andá a la bio de mi perfil."]
 
 ---
 
@@ -106,7 +108,7 @@ Si la frase es "entré sin que se cumplieran mis reglas", el problema es tu disc
 
 Ninguna cuenta nueva te va a dar lo que te falta. Te lo da una estrategia que sepas repetir.
 
-Si querés la mía, comentá GUÍA y te la mando.
+[EDITOR: AL FINAL, PANTALLA NEGRA CON EL TEXTO: "No estás solo. Si querés unirte a la comunidad, andá a la bio de mi perfil."]
 
 ---
 
@@ -138,6 +140,8 @@ Si alguna de esas tres cosas no te la puede mostrar, no le pagues. Así de simpl
 
 Y si te las muestra todas y aun así no te animás, ya no es miedo a la estafa. Es miedo a comprometerte. Y esa es otra conversación.
 
+[EDITOR: AL FINAL, PANTALLA NEGRA CON EL TEXTO: "No estás solo. Si querés unirte a la comunidad, andá a la bio de mi perfil."]
+
 ---
 
 ## Fila 409
@@ -168,7 +172,7 @@ No me tengo que aguantar las ganas, porque no hay nada que tomar.
 
 Dejar de sobreoperar no es aprender a frenarte. Es saber qué estás esperando.
 
-Si querés ver cuáles son esas tres cosas, comentá GUÍA y te las mando.
+[EDITOR: AL FINAL, PANTALLA NEGRA CON EL TEXTO: "No estás solo. Si querés unirte a la comunidad, andá a la bio de mi perfil."]
 
 ---
 
@@ -208,4 +212,4 @@ Si está, entro. Si no está, cierro.
 
 Eso es tener claridad. No es un don. Es tener reglas.
 
-Si querés ver las reglas que uso yo, comentá GUÍA y te las mando.
+[EDITOR: AL FINAL, PANTALLA NEGRA CON EL TEXTO: "No estás solo. Si querés unirte a la comunidad, andá a la bio de mi perfil."]
