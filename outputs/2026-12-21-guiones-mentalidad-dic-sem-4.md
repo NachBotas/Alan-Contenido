@@ -58,11 +58,19 @@ Y yo siempre les pregunto lo mismo: ¿qué estrategia usás?
 
 Ahí está. O sea, tenés cinco cosas para mirar y cada una te puede decir algo distinto. ¿Cómo no vas a dudar?
 
-Eso no es miedo. Es tu cabeza haciendo bien su trabajo, porque no sabe si esa entrada es buena o no.
+Y te lo digo porque a mí me pasó exactamente lo mismo.
 
-Y entonces te pasás meses leyendo libros de psicotrading, escribiendo afirmaciones, mirando videos de mentalidad… y el problema sigue ahí. Porque la confianza no se entrena. Aparece cuando sabés exactamente qué estás buscando y ya lo viste funcionar muchas veces.
+Cada vez que abría una operación me agarraba una ansiedad de la puta madre. Si el precio iba en contra, me desesperaba. Si iba a favor, cerraba antes por miedo a perder lo que había ganado.
 
-Yo busco tres cosas en el gráfico. Si están las tres, entro. Si falta una, no opero. No hay nada que dudar.
+Y yo estaba convencido de que mi problema era el psicotrading.
+
+Había aprendido de todo: Smart Money, ICT, indicadores, confirmaciones. Y pensaba que mientras más supiera, mejor trader iba a ser. Pero me pasó al revés. Tenía tantas cosas para mirar que cada vez que aparecía una entrada encontraba una razón para dudar.
+
+Eso no era miedo. Era mi cabeza haciendo bien su trabajo, porque no sabía si esa entrada era buena o no.
+
+La confianza no se entrena. Aparece cuando sabés exactamente qué estás buscando y ya lo viste funcionar muchas veces.
+
+Hoy busco tres cosas en el gráfico. Si están las tres, entro. Si falta una, no opero. No hay nada que dudar.
 
 Así que antes de trabajar tu psicotrading, fijate si tu estrategia te deja estar tranquilo.
 
