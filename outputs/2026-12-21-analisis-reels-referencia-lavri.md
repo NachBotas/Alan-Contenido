@@ -53,3 +53,14 @@ Se toma el criterio (estructura y mecanismo de persuasión), nunca datos, montos
   - Cuando empieces a retirar, pocos te van a aplaudir: tu entorno te dice "casino" (vende comunidad/sala).
   - El que no paga por aprender, paga con cuentas quemadas (estándar de invertir en uno).
   - Yo no opero si falta una de las 3. Esto siempre. (estándar personal, molde del reel 3).
+
+## Dos reels más (transcriptos después)
+
+**DUiVSIQCltn · "Esto aplica a cada nicho"** (24.484 likes, 985 comentarios)
+- Compara al creador que "escupe teoría" (los 3 trucos, el ejercicio) con el que cuenta su historia y su dolor ("así me sentía yo cuando…", "perdí, pero no me rendí").
+- Conclusión: los más grandes de cada nicho cuentan historias y transmiten el dolor; el resto dice todos lo mismo.
+- Para Alan: en mentalidad, contar momentos propios (cuentas quemadas, querer dejar, el entorno que no le creía) pesa más que explicar conceptos.
+
+**DYpSK2mtWvP · "Espacio mental"** (1.351 likes, 501 comentarios)
+- Resultado propio al principio, después un único concepto ("espacio mental": estar presente todos los días en historias).
+- Creencia final: la gente le compra a una persona que le cae bien, no a un producto.
