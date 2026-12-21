@@ -114,31 +114,25 @@ Ninguna cuenta nueva te va a dar lo que te falta. Te lo da una estrategia que se
 
 ## Fila 408
 
-TÍTULO: Antes de pagarle a cualquier mentor de trading, pedile esto
+Ángulo cambiado: de "Miedo a la estafa" a "ganás y devolvés todo / revancha" (F: Tu psicotrading no es el problema).
+Dato de base: "Logro ganar pero después pierdo lo ganado" es la respuesta más repetida en el formulario de alumnos.
+"A mí me pasaba igual" sale del guion de Alan de Nov Sem 1 (fila 340).
 
-ACLARACIONES PARA EL EDITOR
+TÍTULO: Por esto ganás un día y al otro devolvés todo
 
-Poner barras negras arriba y abajo durante todo el video.
-En la barra negra de arriba, poner el título en letras blancas:
-"Antes de pagarle a cualquier mentor de trading, pedile esto"
+Si un día terminás en verde y al otro devolvés todo lo que ganaste, escuchame.
 
-Alan lee a partir de acá👇
+Porque sé cómo es. Te toca un stop, te calentás y entrás de nuevo "para recuperarla". Sale mal otra vez. Y a la tercera ya entrás con bronca, sin mirar nada. Cerrás la compu con un nudo en la panza y la cuenta más chica que ayer.
 
-Si te da miedo que te estafen con un curso de trading, te entiendo. Y tenés razón en desconfiar.
+A mí me pasaba igual. Si perdía, quería entrar de nuevo a recuperar la plata. Mis emociones decidían por mí.
 
-Hay muchísimo vendehumo. Gente que te muestra un auto alquilado, te vende señales y desaparece.
+La clave está en esto: el stop no es el problema. El problema es la operación que viene después.
 
-Así que te voy a decir qué pedirle a cualquiera antes de pagarle un peso. A mí también.
+Porque la pérdida que respetó tus reglas es parte del sistema. La de revancha no la tomó tu estrategia, la tomó tu bronca.
 
-Primero, que te muestre su estrategia con reglas. No "yo leo el mercado" ni "es intuición". Reglas que vos puedas anotar en un papel y repetir.
+Y sé lo que me vas a decir: "Si no la recupero hoy, pierdo el mes". No. El mes lo perdés por las tres de revancha, no por el stop.
 
-Segundo, resultados de alumnos. Los suyos no alcanzan. Que alguien gane plata no significa que sepa enseñar.
-
-Y tercero, preguntale qué pasa cuando te trabás. ¿Quién te corrige? ¿O te dan cincuenta videos y te largan solo?
-
-Si alguna de esas tres cosas no te la puede mostrar, no le pagues. Así de simple.
-
-Y si te las muestra todas y aun así no te animás, ya no es miedo a la estafa. Es miedo a comprometerte. Y esa es otra conversación.
+Así que la próxima vez que te toque uno, cerrá el gráfico. Mañana el mercado sigue ahí.
 
 [EDITOR: AL FINAL, PANTALLA NEGRA CON EL TEXTO: "No estás solo. Si querés unirte a la comunidad, andá a la bio de mi perfil."]
 
